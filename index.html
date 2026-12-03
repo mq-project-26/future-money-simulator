@@ -255,7 +255,7 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
 .stamp-title-box h3 { margin: 0; font-size: 19px; font-weight: 900; color: var(--purple-dark); }
 .stamp-progress-bar { flex: 1; max-width: 240px; height: 14px; background: #ede9fe; border-radius: 99px; overflow: hidden; border: 2px solid var(--purple); }
 .stamp-progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--pink)); width: 0%; transition: width .4s ease; }
-.stamp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.stamp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
 
 .stamp-item {
   background: #fff;
@@ -298,8 +298,9 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
   justify-content: center;
   gap: 8px;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(2px); }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: translateY(2px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-primary { background: var(--yellow); color: #5f3e02; box-shadow: 0 6px 0 var(--yellow-dark); }
 .btn-ghost { background: rgba(255,255,255,0.2); color: #fff; border: 2px solid rgba(255,255,255,0.5); }
 .btn-outline { background: #fff; color: var(--green-dark); border: 2px solid var(--green); box-shadow: 0 4px 0 var(--green); }
@@ -312,7 +313,7 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
 .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
 .section-tag { font-size: 11px; font-weight: 900; color: #fff; background: var(--purple); padding: 6px 14px; border-radius: 99px; display: inline-block; }
 
-.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .tile {
   border: 3px solid var(--tile-border);
   background: var(--paper);
@@ -416,21 +417,232 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
 .chart-axis-text { fill: var(--muted); font-size: 11px; font-weight: 800; font-family: sans-serif; }
 
 /* GAME SPECIFIC */
-.game-container { background: #fff; border: 3px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow-pop); margin-bottom: 24px; }
+.game-container { background: #fff; border: 3px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow-pop); margin-bottom: 24px; transition: background 0.6s ease, border-color 0.6s ease; }
 .slot-machine { background: linear-gradient(135deg, #2d3436, #1e272e); border-radius: 24px; padding: 24px; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
 .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
 .slot-col { background: rgba(255,255,255,0.08); border-radius: 20px; padding: 14px; text-align: center; border: 2px solid rgba(255,255,255,0.15); }
 .slot-col.pink { border-color: var(--pink); }
 .slot-col.yellow { border-color: var(--yellow); }
 .slot-col.blue { border-color: var(--blue); }
-.slot-box { background: #fff; color: var(--ink); border-radius: 16px; padding: 16px 10px; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: inset 0 4px 10px rgba(0,0,0,0.15); overflow: hidden; }
-.slot-box.stopped { border: 4px solid var(--green); background: var(--green-light); animation: bounce .25s ease; }
+.slot-box { background: #fff; color: var(--ink); border-radius: 18px; padding: 14px 10px; min-height: 175px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: inset 0 4px 10px rgba(0,0,0,0.12); overflow: hidden; transition: background .2s; }
+.slot-box.stopped { border: 4px solid var(--green); background: linear-gradient(180deg, #ffffff 0%, var(--green-light) 100%); animation: bounce .25s ease; }
+.slot-illus { width: 78px; height: 78px; border-radius: 20px; display: grid; place-items: center; margin-bottom: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+.slot-sub { font-size: 11px; font-weight: 900; padding: 2px 10px; border-radius: 99px; margin-top: 5px; background: var(--paper); color: var(--muted); border: 1.5px solid #e2e8f0; }
+.slot-box.stopped .slot-sub { background: #fff; color: var(--green-dark); border-color: var(--green); }
 @keyframes bounce { 0% { transform: scale(0.92); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
 
-.dashboard { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; background: linear-gradient(135deg, var(--green), var(--blue)); color: #fff; padding: 16px; border-radius: 22px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(59,130,246,0.2); }
+.dashboard { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; background: linear-gradient(135deg, var(--green), var(--blue)); color: #fff; padding: 16px; border-radius: 22px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(59,130,246,0.2); }
 .dash-item { background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2); }
 .dash-item label { display: block; font-size: 10.5px; color: #e0eeff; font-weight: 900; margin-bottom: 2px; }
 .dash-item .val { font-size: 16px; font-weight: 900; }
+
+/* LIFE STATUS & COLD REALITY OVERLAY (一攫千金の怖さ・失われた日常の可視化) */
+.life-status-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  transition: all .4s ease;
+}
+.life-status-bar.downgraded {
+  background: #e2e8f0;
+  border-color: #64748b;
+}
+.life-status-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  border: 1.5px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all .4s ease;
+}
+.life-status-bar.downgraded .life-status-item {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #334155;
+}
+.life-status-icon { font-size: 24px; }
+.life-status-info small { display: block; font-size: 10px; font-weight: 900; color: var(--muted); }
+.life-status-info strong { font-size: 12.5px; font-weight: 900; }
+
+/* 冷徹な破綻・大損演出モード（派手さゼロ・無音の重み） */
+.game-container.cold-shock {
+  background: #e2e8f0 !important;
+  border-color: #475569 !important;
+  box-shadow: none !important;
+}
+.cold-receipt-box {
+  background: #f8fafc;
+  border: 2px solid #64748b;
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-family: "Courier New", Consolas, monospace;
+  color: #1e293b;
+  margin-bottom: 14px;
+  line-height: 1.75;
+}
+.cold-receipt-header {
+  border-bottom: 1.5px dashed #94a3b8;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  font-weight: 900;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+/* 結果発表の文章カード（安全・注意・危険が一目でわかる色分け＆見やすいレイアウト） */
+.turn-result-box {
+  border-radius: 22px;
+  padding: 20px;
+  margin-top: 18px;
+  border: 3px solid var(--green);
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: all .3s ease;
+}
+.turn-result-box.status-safe {
+  border-color: var(--green);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+}
+.turn-result-box.status-warn {
+  border-color: var(--orange);
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+}
+.turn-result-box.status-danger {
+  border-color: #dc2626;
+  background: linear-gradient(180deg, #fef2f2 0%, #f1f5f9 100%);
+}
+.res-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 2px dashed rgba(0,0,0,0.1);
+}
+.res-danger-pill {
+  font-size: 13px;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 99px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.res-danger-pill.safe { background: var(--green); box-shadow: 0 3px 0 var(--green-dark); }
+.res-danger-pill.warn { background: var(--orange); box-shadow: 0 3px 0 var(--orange-dark); }
+.res-danger-pill.danger { background: #dc2626; box-shadow: 0 3px 0 #991b1b; }
+
+.res-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.res-metric-card {
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.res-metric-card small { display: block; font-size: 11px; font-weight: 900; color: var(--muted); }
+.res-metric-card strong { font-size: 16px; font-weight: 900; }
+
+.res-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.res-log-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 11px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-left-width: 6px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.res-log-item.plus { border-left-color: var(--green); background: #f8fffb; }
+.res-log-item.warn { border-left-color: var(--orange); background: #fffdf7; }
+.res-log-item.danger { border-left-color: #dc2626; background: #fff8f8; }
+.res-log-item.neutral { border-left-color: var(--blue); background: #f8fbff; }
+.res-log-icon { font-size: 18px; line-height: 1.4; flex-shrink: 0; }
+.res-log-text { flex: 1; }
+
+.inline-term-link {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  border: 1.5px solid var(--purple);
+  border-radius: 8px;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.inline-term-link:hover { background: var(--purple); color: #fff; }
+
+/* 取り返しのつかない重くて退屈なペナルティ（借金返済アルバイト作業） */
+.debt-labor-box {
+  background: #cbd5e1;
+  border: 2px solid #475569;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 14px;
+  color: #0f172a;
+}
+.labor-progress-wrap {
+  background: #94a3b8;
+  height: 18px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0;
+  border: 1.5px solid #334155;
+}
+.labor-progress-bar {
+  background: #334155;
+  height: 100%;
+  width: 0%;
+  transition: width 0.15s linear;
+}
+.btn-labor {
+  background: #334155;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: 900;
+  font-size: 14px;
+  width: 100%;
+  box-shadow: 0 3px 0 #0f172a;
+}
+.btn-labor:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0f172a;
+}
+.btn-labor:disabled {
+  background: #64748b;
+  cursor: not-allowed;
+  box-shadow: none;
+}
 
 .board-track { display: flex; justify-content: space-between; align-items: center; position: relative; margin: 25px 10px 35px; }
 .board-line { position: absolute; top: 50%; left: 25px; right: 25px; height: 8px; background: #dfe6e9; border-radius: 4px; z-index: 0; transform: translateY(-50%); }
@@ -487,11 +699,8 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
 .card-cat.shield { background: var(--purple); }
 .card-cat.study { background: var(--orange); }
 
-
 /* EVENT HINT FLIP */
-.hint-flip-wrap {
-  margin-top: 10px;
-}
+.hint-flip-wrap { margin-top: 10px; }
 .hint-flip-btn {
   background: #fff;
   border: 2px dashed var(--purple);
@@ -506,10 +715,7 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
   transition: .18s;
   box-shadow: 0 3px 0 var(--purple-light);
 }
-.hint-flip-btn:hover {
-  background: var(--purple-light);
-  transform: translateY(-1px);
-}
+.hint-flip-btn:hover { background: var(--purple-light); transform: translateY(-1px); }
 .hint-flip-card {
   display: none;
   margin-top: 8px;
@@ -522,9 +728,7 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
   color: var(--ink);
   animation: flipReveal .25s ease;
 }
-.hint-flip-card.open {
-  display: block;
-}
+.hint-flip-card.open { display: block; }
 
 /* QUIZ SPECIFIC */
 .quiz-theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -669,7 +873,7 @@ h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 12px; l
 footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 32px; line-height: 1.8; }
 
 @media(max-width:960px){
-  .grid { grid-template-columns: repeat(3, 1fr); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
   .quiz-theme-grid { grid-template-columns: repeat(2, 1fr); }
   .system-select-grid { grid-template-columns: repeat(2, 1fr); }
   .invest-compare-grid { grid-template-columns: repeat(2, 1fr); }
@@ -688,39 +892,11 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
   .compare-bars-grid { grid-template-columns: 1fr; }
   .slot-grid, .mystery-cards-grid { grid-template-columns: 1fr; }
   .dashboard { grid-template-columns: repeat(2, 1fr); }
+  .life-status-bar { grid-template-columns: 1fr; }
   .links-grid { grid-template-columns: 1fr; }
   .stamp-grid { grid-template-columns: repeat(2, 1fr); }
   .bottom-grid { grid-template-columns: 1fr; }
 }
-
-/* REAL DEFENSE MINIGAMES (SCAM & SOLO LIVING) */
-.phone-frame {
-  max-width: 460px;
-  margin: 0 auto;
-  background: #1e293b;
-  border-radius: 36px;
-  padding: 14px;
-  box-shadow: 0 16px 35px rgba(0,0,0,0.25);
-  border: 4px solid #334155;
-}
-.phone-screen {
-  background: #f1f5f9;
-  border-radius: 26px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.phone-topbar {
-  background: #0f172a;
-  color: #fff;
-  padding: 10px 18px;
-  font-size: 12px;
-  font-weight: 900;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 </style>
 </head>
 <body>
@@ -733,7 +909,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
     <div>MONEY QUEST<small>LEARN · EXPERIENCE · CHOOSE</small></div>
   </div>
   <div class="header-right">
-    <button class="dict-btn-head" onclick="openDictModal()">📖 用語辞典 (32語) <span class="tap-badge">TAP!</span></button>
+    <button class="dict-btn-head" onclick="openDictModal()">📖 用語辞典 (35語) <span class="tap-badge">TAP!</span></button>
     <div class="top-pill">🎮 お金の冒険をはじめよう</div>
   </div>
 </header>
@@ -763,18 +939,18 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
     </div>
   </section>
 
-  <!-- ZONE 1: MAIN 5 QUESTS (TOP PRIORITY ZONE) -->
+  <!-- ZONE 1: MAIN 6 QUESTS -->
   <section class="main-quest-zone">
     <span class="zone-badge-main">STEP 1：まずはここから体験しよう！（メインメニュー）</span>
     <div class="section-head">
       <div>
-        <h2>👇 下の5つから好きなカードを1つタップしてスタート！</h2>
+        <h2>👇 下の6つから好きなカードを1つタップしてスタート！</h2>
         <p>どれから遊んでもOK！体験すると下のスタンプが自動で貯まります。</p>
       </div>
       <span class="tap-badge">どれを押してもOK！👆</span>
     </div>
 
-    <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="grid">
       <button class="tile green" id="tile-lab" onclick="showView('lab')">
         <span class="tile-clear-badge">CLEAR! ⭐</span><span class="go tap-badge">TAP! 👆</span>
         <div>
@@ -790,7 +966,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
         <div>
           <div class="tile-icon">🃏</div>
           <h3>人生お金ゲーム</h3>
-          <p>職業の弱点と罠を見極めろ！最後に人生ターニングポイント診断！</p>
+          <p>職業の弱点と一攫千金の罠をリアル体験！人生ターニングポイント診断！</p>
         </div>
         <div class="tile-cta">ここを押して遊ぶ ▶</div>
       </button>
@@ -836,7 +1012,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       </button>
     </div>
 
-    <!-- STAMP BOARD INSIDE MAIN ZONE -->
+    <!-- STAMP BOARD -->
     <div class="stamp-board">
       <div class="stamp-header">
         <div class="stamp-title-box">
@@ -855,7 +1031,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
         </div>
       </div>
 
-      <div class="stamp-grid" style="grid-template-columns: repeat(6, 1fr);">
+      <div class="stamp-grid">
         <div class="stamp-item" id="stamp-lab"><span class="stamp-check">✓</span><div class="stamp-icon">📈</div><div class="stamp-name">長期投資ラボ</div></div>
         <div class="stamp-item" id="stamp-game"><span class="stamp-check">✓</span><div class="stamp-icon">🃏</div><div class="stamp-name">人生お金ゲーム</div></div>
         <div class="stamp-item" id="stamp-guard"><span class="stamp-check">✓</span><div class="stamp-icon">🛡️</div><div class="stamp-name">防衛サバイバル</div></div>
@@ -870,7 +1046,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
     </div>
   </section>
 
-  <!-- ZONE 2: GUIDE, SECRET WORD & OFFICIAL SUPPORT LINKS (SEPARATE SUB-AREA) -->
+  <!-- ZONE 2: GUIDE & OFFICIAL SUPPORT LINKS -->
   <section class="sub-support-zone">
     <span class="zone-badge-sub">📌 ガイド・合言葉・公的相談窓口（サポート情報）</span>
 
@@ -1000,7 +1176,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       </div>
     </div>
 
-    <!-- 暴落時の運命の2択パネル（ズーム時のみ出現） -->
+    <!-- 暴落時の運命の2択パネル -->
     <div id="crashChoiceBox" style="display:none;background:linear-gradient(135deg,#fff0f3,#ffe3ea);border:3px solid var(--pink);border-radius:22px;padding:18px 20px;margin-top:16px">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
         <span class="tap-badge" style="background:var(--pink);box-shadow:0 2px 0 var(--pink-dark)">緊急2択シミュレーション！👆</span>
@@ -1094,13 +1270,13 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
   </div>
 </section>
 
-<!-- GAME VIEW (SLOT + FATE CARD FLIP + REALISTIC BRANCHING + TURNING POINT GRAPH) -->
+<!-- GAME VIEW (SLOT + FATE CARD FLIP + REALISTIC CONSEQUENCE + TURNING POINT GRAPH) -->
 <section id="game" class="view">
   <button class="back" onclick="showView('home')">← ホームに戻る</button>
-  <div class="guide-banner"><span>👇 操作ガイド：まずはスロットを3つ止めてキャラ決定！職業ごとの「弱点」と「罠」に気をつけながら70歳を目指そう！</span></div>
+  <div class="guide-banner"><span>👇 操作ガイド：まずはスロットを3つ止めてキャラ決定！職業ごとの「弱点」と一攫千金の罠を見極めながら70歳を目指そう！</span></div>
   <div class="section-tag" style="background:var(--yellow);color:#5f3e02">02 · LIFE MONEY GAME</div>
   <h2 class="page-title">🃏 人生お金ゲーム（波乱の選択＆ターニングポイント診断）</h2>
-  <p class="lead">職業ごとのメリット・弱点を見極めよう！欲張りすぎや現金不足は「★1 破産転落」に直結。最後にあなたの人生グラフを自動診断します。</p>
+  <p class="lead">職業のメリット・弱点や、序盤の甘い成功体験（ビギナーズラック）の後に潜むレバレッジの罠をリアルに体験！お金と信用を失うと、住まい・食事・時間といった日常の現実が変化します。</p>
 
   <div id="gameSlot" class="game-container" style="text-align:center">
     <div style="font-size:40px;margin-bottom:4px">🎰</div>
@@ -1110,32 +1286,36 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
     <div class="slot-machine">
       <div class="slot-grid">
         <div class="slot-col pink">
-          <div style="font-size:12px;font-weight:900;color:var(--pink);margin-bottom:6px">REEL 1 · スタート</div>
+          <div style="font-size:12px;font-weight:900;color:var(--pink);margin-bottom:6px">REEL 1 · スタート（全7種）</div>
           <div class="slot-box" id="slotBox0">
-            <div style="font-size:36px" id="slotIcon0">🎂</div>
-            <div style="font-size:15px;font-weight:900;margin-top:4px" id="slotTitle0">回転中...</div>
+            <div class="slot-illus" id="slotIllus0" style="background:#ffe3ea"></div>
+            <div style="font-size:15.5px;font-weight:900;line-height:1.25" id="slotTitle0">回転中...</div>
+            <div class="slot-sub" id="slotSub0">スタート年齢</div>
           </div>
           <button class="btn btn-stop" id="stopBtn0" onclick="stopReel(0)">🛑 ストップ！ 👆</button>
         </div>
 
         <div class="slot-col yellow">
-          <div style="font-size:12px;font-weight:900;color:var(--yellow);margin-bottom:6px">REEL 2 · 職業（特性あり）</div>
+          <div style="font-size:12px;font-weight:900;color:var(--yellow);margin-bottom:6px">REEL 2 · 職業（全12種）</div>
           <div class="slot-box" id="slotBox1">
-            <div style="font-size:36px" id="slotIcon1">💼</div>
-            <div style="font-size:15px;font-weight:900;margin-top:4px" id="slotTitle1">回転中...</div>
+            <div class="slot-illus" id="slotIllus1" style="background:#fff4cc"></div>
+            <div style="font-size:15.5px;font-weight:900;line-height:1.25" id="slotTitle1">回転中...</div>
+            <div class="slot-sub" id="slotSub1">職業タイプ</div>
           </div>
           <button class="btn btn-stop" id="stopBtn1" onclick="stopReel(1)">🛑 ストップ！ 👆</button>
         </div>
 
         <div class="slot-col blue">
-          <div style="font-size:12px;font-weight:900;color:var(--blue);margin-bottom:6px">REEL 3 · 初期資金</div>
+          <div style="font-size:12px;font-weight:900;color:var(--blue);margin-bottom:6px">REEL 3 · 初期資金（全7種）</div>
           <div class="slot-box" id="slotBox2">
-            <div style="font-size:36px" id="slotIcon2">💰</div>
-            <div style="font-size:15px;font-weight:900;margin-top:4px" id="slotTitle2">回転中...</div>
+            <div class="slot-illus" id="slotIllus2" style="background:#e0eeff"></div>
+            <div style="font-size:15.5px;font-weight:900;line-height:1.25" id="slotTitle2">回転中...</div>
+            <div class="slot-sub" id="slotSub2">スタート貯金</div>
           </div>
           <button class="btn btn-stop" id="stopBtn2" onclick="stopReel(2)">🛑 ストップ！ 👆</button>
         </div>
       </div>
+      <div style="font-size:12px;color:#cbd5e1;font-weight:800">🎲 毎回ランダムなスピード＆位置から回転！誰と遊んでも違う人生が楽しめます</div>
     </div>
 
     <div id="confirmedProf" style="display:none;background:var(--green-light);border:3px solid var(--green);border-radius:24px;padding:20px;margin-top:20px;text-align:left">
@@ -1173,6 +1353,22 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       <div class="dash-item"><label>❤️ 安心度</label><div class="val" id="dashHearts">❤️❤️❤️❤️❤️</div></div>
     </div>
 
+    <!-- 生活レベル・信用の視覚化ステータス（失ったお金で失われる日常） -->
+    <div class="life-status-bar" id="lifeStatusBar">
+      <div class="life-status-item">
+        <div class="life-status-icon" id="lsHomeIcon">🏠</div>
+        <div class="life-status-info"><small>現在の住まい</small><strong id="lsHomeText">標準的な1LDKマンション</strong></div>
+      </div>
+      <div class="life-status-item">
+        <div class="life-status-icon" id="lsMealIcon">🍱</div>
+        <div class="life-status-info"><small>日々の食卓</small><strong id="lsMealText">栄養バランスの良い食事</strong></div>
+      </div>
+      <div class="life-status-item">
+        <div class="life-status-icon" id="lsCreditIcon">💳</div>
+        <div class="life-status-info"><small>社会的信用（クレヒス）</small><strong id="lsCreditText">正常（ローン・カード利用可）</strong></div>
+      </div>
+    </div>
+
     <div id="fixedCostAlert" style="display:none;background:#fff1f2;border:2px solid var(--pink);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;font-weight:900;color:var(--pink-dark)">
       ⚠️ 見栄の固定費ペナルティ発動中：毎ターン生活費が +600万円 増加しています！
     </div>
@@ -1181,7 +1377,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
     <div id="fatePickArea" class="fate-pick-area">
       <span class="tap-badge" style="font-size:12px;padding:4px 14px;">STEP 2：運命カードめくり 👆</span>
       <h3 style="font-size:21px;margin:10px 0 4px;font-weight:900" id="fatePickTitle">🔮 20代の運命カードを1枚タップしてめくろう！</h3>
-      <p style="margin:0;font-size:13px;color:var(--muted)">選んだカードによって、絶好調の波か、破産につながる大ピンチかが決まります！</p>
+      <p style="margin:0;font-size:13px;color:var(--muted)">選んだカードによって、絶好調の波か、人生を揺るがす大ピンチかが決まります！</p>
       <div class="mystery-cards-grid">
         <div class="mystery-card" onclick="flipFateCard(0)">
           <div style="font-size:40px;margin-bottom:6px">🃏</div>
@@ -1232,12 +1428,12 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       </div>
     </div>
 
-    <div id="turnResult" style="display:none;background:var(--green-light);border:3px solid var(--green);border-radius:20px;padding:18px;margin-top:16px">
-      <h4 style="margin:0 0 6px;font-size:18px;font-weight:900" id="resTitle">20代の結果発表！</h4>
-      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65" id="resBody">解説が入ります。</p>
-      <div style="text-align:right">
-        <button class="btn btn-secondary" onclick="nextTurn()">次の10年へ進む ➔ 👆</button>
+    <div id="turnResult" class="turn-result-box status-safe" style="display:none">
+      <div class="res-status-header">
+        <h4 style="margin:0;font-size:19px;font-weight:900" id="resTitle">20代の結果発表！</h4>
+        <span class="res-danger-pill safe" id="resDangerBadge">🟢 安全・順調ペース</span>
       </div>
+      <div id="resBody">解説が入ります。</div>
     </div>
   </div>
 
@@ -1271,12 +1467,12 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
 
       <div class="compare-bars-grid" style="margin-top:14px">
         <div class="bar-box has-system">
-          <small>🌟 一番資産が増えた「神判断」</small><br>
+          <small>🌟 一番資産が増えた「最良の判断」</small><br>
           <strong id="tpBestTitle" style="font-size:14.5px">分析中...</strong>
           <p id="tpBestDesc" style="margin:4px 0 0;font-size:12.5px;line-height:1.55"></p>
         </div>
         <div class="bar-box no-system">
-          <small>💥 一番ピンチを招いた「反省ポイント」</small><br>
+          <small>📉 一番試練となった「最大の転機」</small><br>
           <strong id="tpWorstTitle" style="font-size:14.5px">分析中...</strong>
           <p id="tpWorstDesc" style="margin:4px 0 0;font-size:12.5px;line-height:1.55"></p>
         </div>
@@ -1665,24 +1861,17 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       <div style="font-weight:900;font-size:14px;color:var(--purple-dark)" id="scamStageCounter">STAGE 1 / 3</div>
     </div>
 
-    <!-- スマホ風UIフレーム -->
     <div style="max-width:520px;margin:0 auto;background:#1e293b;border-radius:36px;padding:14px;box-shadow:0 14px 30px rgba(0,0,0,0.2)">
       <div style="background:#f8fafc;border-radius:26px;overflow:hidden;border:2px solid #334155">
-        <!-- スマホ上部バー -->
         <div style="background:#0f172a;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900">
           <span id="phoneAppTitle">💬 SNSダイレクトメッセージ</span>
           <span>📶 5G 🔋 88%</span>
         </div>
-
-        <!-- メッセージ／広告画面 -->
         <div id="phoneScreenBody" style="padding:18px;min-height:240px;display:flex;flex-direction:column;gap:12px"></div>
-
-        <!-- アクション選択肢 -->
         <div id="phoneChoicesArea" style="background:#fff;border-top:2px solid #e2e8f0;padding:14px;display:flex;flex-direction:column;gap:8px"></div>
       </div>
     </div>
 
-    <!-- 解説・結果パネル -->
     <div id="scamFeedbackBox" style="display:none;max-width:640px;margin:20px auto 0;border-radius:22px;padding:20px;border:3px solid var(--green)">
       <h4 id="scamFbTitle" style="margin:0 0 8px;font-size:19px;font-weight:900"></h4>
       <p id="scamFbDesc" style="margin:0 0 12px;font-size:13.5px;line-height:1.7"></p>
@@ -1701,7 +1890,6 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       <p style="margin:0;font-size:13px;color:var(--muted)">最初に毎月の「固定費」を決めたあと、4週間のリアルな誘惑・トラブルをやりくりしよう！</p>
     </div>
 
-    <!-- STEP 1: 固定費セットアップ -->
     <div id="livingSetupBox" style="background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px">
       <h4 style="margin:0 0 12px;font-size:17px;font-weight:900;color:var(--blue-dark)">📋 STEP 1：毎月の固定費を選ぼう（手取り 180,000円 から引かれます）</h4>
 
@@ -1739,7 +1927,6 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       </div>
     </div>
 
-    <!-- STEP 2: 4週間サバイバル進行 -->
     <div id="livingPlayBox" style="display:none">
       <div class="dashboard" style="grid-template-columns: repeat(4, 1fr);">
         <div class="dash-item"><label>📅 現在の週</label><div class="val" id="livWeek">第1週 / 4週</div></div>
@@ -1759,7 +1946,6 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
       </div>
     </div>
 
-    <!-- STEP 3: 1ヶ月結果発表 -->
     <div id="livingResultBox" style="display:none;text-align:center;background:var(--paper);border:3px solid var(--purple);border-radius:24px;padding:24px">
       <div style="font-size:48px" id="livEndEmoji">🎉</div>
       <h3 style="font-size:24px;margin:8px 0;font-weight:900" id="livEndTitle">1ヶ月サバイバル結果！</h3>
@@ -1792,24 +1978,24 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
 <!-- FLOATING DICTIONARY BUTTON -->
 <button class="float-dict-btn" onclick="openDictModal()">
   <span>📖</span>
-  <span class="txt">用語辞典 (32語)</span>
+  <span class="txt">用語辞典 (35語)</span>
 </button>
 
 <!-- DICTIONARY MODAL -->
 <div class="modal-overlay" id="dictModalOverlay" onclick="closeDictOnOverlay(event)">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 class="modal-title">📖 お金の用語ミニ辞典 (全32語)</h3>
+      <h3 class="modal-title">📖 お金の用語ミニ辞典 (全35語)</h3>
       <button class="modal-close" onclick="closeDictModal()">✕</button>
     </div>
 
     <div class="modal-body">
       <div class="dict-search-box">
-        <input type="text" class="dict-input" id="dictSearchInput" placeholder="キーワードで検索 (例: 積立, インデックス, 債券, FX, 金)..." oninput="filterDict()">
+        <input type="text" class="dict-input" id="dictSearchInput" placeholder="キーワードで検索 (例: レバレッジ, 追証, ロスカット, NISA)..." oninput="filterDict()">
       </div>
 
       <div class="dict-cat-pills">
-        <button class="dict-cat-pill active" onclick="filterDictCat('all', this)">すべて (32)</button>
+        <button class="dict-cat-pill active" onclick="filterDictCat('all', this)">すべて (35)</button>
         <button class="dict-cat-pill" onclick="filterDictCat('tax', this)">基本・税金</button>
         <button class="dict-cat-pill" onclick="filterDictCat('invest', this)">投資・NISA</button>
         <button class="dict-cat-pill" onclick="filterDictCat('credit', this)">カード・契約</button>
@@ -1820,6 +2006,7 @@ footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top:
     </div>
   </div>
 </div>
+
 <script>
 /* STAMP & PROGRESS SYSTEM */
 let userStamps = { lab: false, game: false, guard: false, quiz: false, life: false, start: false };
@@ -2251,65 +2438,150 @@ function renderFutureChart(){
   }
 }
 
-/* 2. GAME (CAREER TRAITS + TRAP ROUTES + DYNAMIC HINTS + TURNING POINT GRAPH) */
+/* 2. GAME (SLOT + COLD REALITY SHOCK + IRREVERSIBLE LABOR PENALTY + BEGINNER'S LUCK TRAP) */
+function getSlotArtSVG(key){
+  const wrap = (bg, inner) => `<svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" rx="18" fill="${bg}"/>${inner}</svg>`;
+  const arts = {
+    highschool: wrap('#ffe4e6', `<rect x="16" y="34" width="48" height="32" rx="4" fill="#fb7185"/><polygon points="12,34 40,18 68,34" fill="#e11d48"/><circle cx="40" cy="28" r="5" fill="#fff"/><rect x="34" y="48" width="12" height="18" fill="#ffe4e6"/><text x="40" y="14" text-anchor="middle" font-size="11" font-weight="900" fill="#be123c">18歳</text>`),
+    vocational: wrap('#fef3c7', `<rect x="20" y="28" width="40" height="34" rx="8" fill="#f59e0b"/><path d="M30 28 V22 Q40 16 50 22 V28" fill="none" stroke="#b45309" stroke-width="4"/><rect x="26" y="40" width="28" height="6" rx="3" fill="#fff"/><text x="40" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309">20歳</text>`),
+    univ: wrap('#dbeafe', `<polygon points="40,18 14,30 40,42 66,30" fill="#2563eb"/><path d="M24 36 V48 Q40 56 56 48 V36" fill="#3b82f6"/><line x1="62" y1="31" x2="62" y2="48" stroke="#f59e0b" stroke-width="3"/><text x="40" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#1d4ed8">22歳大卒</text>`),
+    grad: wrap('#ede9fe', `<rect x="22" y="20" width="36" height="44" rx="6" fill="#7c3aed"/><line x1="30" y1="32" x2="50" y2="32" stroke="#fff" stroke-width="3"/><line x1="30" y1="40" x2="46" y2="40" stroke="#ddd6fe" stroke-width="3"/><circle cx="54" cy="54" r="11" fill="#f59e0b"/><text x="54" y="58" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">24</text>`),
+    jobchange: wrap('#dcfce7', `<path d="M18 46 H52 L44 36 M52 46 L44 56" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="26" r="8" fill="#22c55e"/><text x="52" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">25歳</text>`),
+    working_student: wrap('#ffedd5', `<rect x="16" y="26" width="26" height="34" rx="4" fill="#ea580c"/><circle cx="54" cy="44" r="12" fill="#facc15"/><text x="54" y="48" text-anchor="middle" font-size="13" font-weight="900" fill="#854d0e">¥</text><text x="40" y="17" text-anchor="middle" font-size="10.5" font-weight="900" fill="#c2410c">バイト貯金派</text>`),
+    late_start: wrap('#e0f2fe', `<circle cx="40" cy="42" r="20" fill="#0284c7"/><path d="M40 30 V42 L49 47" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="40" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">27歳再挑戦</text>`),
+
+    it: wrap('#dbeafe', `<rect x="16" y="20" width="48" height="32" rx="5" fill="#1e293b"/><rect x="20" y="24" width="40" height="24" fill="#38bdf8"/><path d="M28 36 L34 31 M28 36 L34 41 M52 36 L46 31 M52 36 L46 41" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="12" y="54" width="56" height="6" rx="3" fill="#64748b"/>`),
+    gov: wrap('#e0e7ff', `<polygon points="40,14 14,28 66,28" fill="#3730a3"/><rect x="20" y="28" width="8" height="26" fill="#4f46e5"/><rect x="36" y="28" width="8" height="26" fill="#4f46e5"/><rect x="52" y="28" width="8" height="26" fill="#4f46e5"/><rect x="14" y="54" width="52" height="8" rx="2" fill="#312e81"/>`),
+    freelance: wrap('#fef3c7', `<rect x="18" y="26" width="44" height="28" rx="4" fill="#d97706"/><rect x="22" y="30" width="36" height="20" fill="#fef08a"/><path d="M52 16 C56 16 58 20 55 22 L46 22 C43 20 45 16 52 16" fill="#92400e"/><rect x="12" y="56" width="56" height="5" rx="2" fill="#78350f"/>`),
+    founder: wrap('#ffe4e6', `<path d="M40 12 C52 24 54 42 48 54 H32 C26 42 28 24 40 12 Z" fill="#e11d48"/><circle cx="40" cy="34" r="6" fill="#fff"/><polygon points="28,46 18,58 32,54" fill="#fb7185"/><polygon points="52,46 62,58 48,54" fill="#fb7185"/><polygon points="35,54 40,68 45,54" fill="#f59e0b"/>`),
+    medical_pro: wrap('#dcfce7', `<rect x="18" y="20" width="44" height="42" rx="10" fill="#10b981"/><rect x="35" y="28" width="10" height="26" rx="2" fill="#fff"/><rect x="27" y="36" width="26" height="10" rx="2" fill="#fff"/>`),
+    creator: wrap('#f3e8ff', `<circle cx="38" cy="40" r="22" fill="#a855f7"/><circle cx="30" cy="32" r="4" fill="#fde047"/><circle cx="44" cy="30" r="4" fill="#fb7185"/><circle cx="48" cy="43" r="4" fill="#38bdf8"/><circle cx="32" cy="48" r="5" fill="#fff"/>`),
+    maker: wrap('#e2e8f0', `<circle cx="40" cy="40" r="16" fill="none" stroke="#334155" stroke-width="8" stroke-dasharray="7 5"/><circle cx="40" cy="40" r="8" fill="#0ea5e9"/>`),
+    shop: wrap('#ffedd5', `<rect x="18" y="34" width="44" height="28" rx="4" fill="#f97316"/><path d="M14 34 L20 20 H60 L66 34 Z" fill="#dc2626"/><rect x="33" y="44" width="14" height="18" fill="#fff7ed"/>`),
+    sales: wrap('#fef9c3', `<rect x="20" y="24" width="40" height="36" rx="6" fill="#eab308"/><polyline points="26,50 36,38 44,44 54,30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><polygon points="54,30 46,30 54,38" fill="#fff"/>`),
+    teacher: wrap('#d1fae5', `<rect x="14" y="20" width="52" height="34" rx="4" fill="#065f46" stroke="#b45309" stroke-width="4"/><line x1="24" y1="32" x2="48" y2="32" stroke="#fff" stroke-width="3"/><line x1="24" y1="42" x2="54" y2="42" stroke="#fde047" stroke-width="3"/><rect x="26" y="58" width="28" height="5" rx="2" fill="#92400e"/>`),
+    logistics: wrap('#e0f2fe', `<rect x="14" y="28" width="34" height="24" rx="4" fill="#0284c7"/><polygon points="48,34 62,34 66,44 66,52 48,52" fill="#38bdf8"/><circle cx="24" cy="55" r="6" fill="#1e293b"/><circle cx="56" cy="55" r="6" fill="#1e293b"/>`),
+    finance: wrap('#fae8ff', `<polygon points="40,14 14,28 66,28" fill="#86198f"/><rect x="18" y="28" width="44" height="30" fill="#a21caf"/><circle cx="40" cy="43" r="10" fill="#fde047"/><text x="40" y="48" text-anchor="middle" font-size="14" font-weight="900" fill="#86198f">¥</text>`),
+
+    cash_0: wrap('#f1f5f9', `<ellipse cx="40" cy="44" rx="20" ry="14" fill="#94a3b8"/><path d="M24 38 Q40 48 56 38" fill="none" stroke="#475569" stroke-width="3"/><text x="40" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="#475569">0万円</text>`),
+    cash_20: wrap('#ffedd5', `<circle cx="40" cy="44" r="16" fill="#f97316"/><circle cx="40" cy="44" r="11" fill="none" stroke="#ffedd5" stroke-width="2"/><text x="40" y="49" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">¥</text><text x="40" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">20万円</text>`),
+    cash_50: wrap('#fef3c7', `<circle cx="33" cy="46" r="13" fill="#eab308"/><circle cx="47" cy="42" r="13" fill="#f59e0b"/><text x="40" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">50万円</text>`),
+    cash_80: wrap('#dcfce7', `<rect x="18" y="34" width="44" height="22" rx="4" fill="#22c55e"/><circle cx="40" cy="45" r="7" fill="#dcfce7"/><text x="40" y="22" text-anchor="middle" font-size="12.5" font-weight="900" fill="#15803d">80万円</text>`),
+    cash_120: wrap('#dbeafe', `<rect x="16" y="38" width="48" height="10" rx="2" fill="#3b82f6"/><rect x="16" y="27" width="48" height="10" rx="2" fill="#2563eb"/><rect x="35" y="27" width="10" height="21" fill="#fde047"/><text x="40" y="19" text-anchor="middle" font-size="12" font-weight="900" fill="#1d4ed8">120万円</text>`),
+    cash_180: wrap('#ede9fe', `<polygon points="40,22 20,38 40,62 60,38" fill="#8b5cf6"/><polygon points="40,22 30,38 40,62 50,38" fill="#c4b5fd"/><text x="40" y="16" text-anchor="middle" font-size="12" font-weight="900" fill="#6d28d9">180万円</text>`),
+    cash_250: wrap('#fef08a', `<polygon points="18,52 22,28 34,40 40,24 46,40 58,28 62,52" fill="#eab308" stroke="#b45309" stroke-width="2"/><text x="40" y="18" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">250万円</text>`)
+  };
+  return arts[key] || wrap('#f1f5f9', `<circle cx="40" cy="40" r="18" fill="#94a3b8"/>`);
+}
+
 const slotOptions = [
   [
-    { icon:'🎂', title:'22歳・新卒スタート' },
-    { icon:'🐣', title:'20歳・専門卒スタート' },
-    { icon:'🎓', title:'25歳・転職チャレンジャー' }
+    { art:'highschool', title:'18歳・高卒就職', sub:'早く働き始める！', bonusCash: 30 },
+    { art:'vocational', title:'20歳・専門卒スタート', sub:'手に職つけて出発', bonusCash: 10 },
+    { art:'univ', title:'22歳・大卒新卒', sub:'王道スタンダード', bonusCash: 0 },
+    { art:'grad', title:'24歳・大学院卒', sub:'専門スキル高め', bonusCash: 0 },
+    { art:'jobchange', title:'25歳・第二新卒転職', sub:'経験活かして再出発', bonusCash: 20 },
+    { art:'working_student', title:'22歳・バイト貯金派', sub:'学生時代から貯蓄＋40万', bonusCash: 40 },
+    { art:'late_start', title:'27歳・遅咲き挑戦', sub:'準備万端スタート＋50万', bonusCash: 50 }
   ],
   [
     {
-      icon:'💼', title:'IT会社員', inc:3200, trait:'balance',
+      art:'it', title:'ITエンジニア', inc:3400, trait:'balance',
+      sub:'年収340万 / 副業・昇給◎',
       badge:'昇給・副業バランス型',
       desc:'【メリット】昇給・副業イベントで収入が伸びやすい。【弱点】不況時のリストラ・減給イベントは普通にダメージを受ける。'
     },
     {
-      icon:'🏛️', title:'公務員', inc:3000, trait:'stable',
+      art:'gov', title:'公務員', inc:3000, trait:'stable',
+      sub:'年収300万 / 超安定ガード',
       badge:'超安定・減給耐性◎',
       desc:'【メリット】不況やリストラ系イベントのダメージを半減！。【弱点】副業禁止のため、副業・収入UP系イベントのボーナスが無効。'
     },
     {
-      icon:'💻', title:'フリーランス', inc:3800, trait:'freelance',
+      art:'freelance', title:'フリーランス', inc:3800, trait:'freelance',
+      sub:'年収380万 / 高収入・ケガ注意',
       badge:'高収入・ケガ病気ハイリスク',
       desc:'【メリット】手取り収入が高く、自己投資カードの効果が1.3倍！。【弱点】傷病手当金がないため、病気・ケガイベントの支出が1.4倍になる。'
     },
     {
-      icon:'🚀', title:'起業家志望', inc:4200, trait:'founder',
+      art:'founder', title:'起業家・スタートアップ', inc:4300, trait:'founder',
+      sub:'年収430万 / ハイリスク勝負',
       badge:'ハイリスク・ハイリターン',
       desc:'【メリット】手取り最高クラス＆好景気時の投資リターン1.2倍！。【弱点】事業ローン(-500万)スタート＆暴落ダメージ1.5倍！'
     },
     {
-      icon:'🩺', title:'看護師・医療職', inc:3500, trait:'medical_pro',
+      art:'medical_pro', title:'看護師・医療職', inc:3500, trait:'medical_pro',
+      sub:'年収350万 / 医療・不況に強い',
       badge:'医療費・不況に強い専門職',
       desc:'【メリット】医療知識と職場保障で病気・ケガの支出を半減＆不況にも強い！。【弱点】激務のため見栄・ストレス消費イベントの支出が増えやすい。'
     },
     {
-      icon:'🎨', title:'クリエイター・デザイナー', inc:2900, trait:'creator',
+      art:'creator', title:'クリエイター・デザイナー', inc:2900, trait:'creator',
+      sub:'年収290万 / ヒット一発逆転',
       badge:'ヒット一発逆転＆自己投資◎',
       desc:'【メリット】副業・好景気イベント時の収入ボーナスが＋400万円上乗せ！。【弱点】基本給がやや控えめで、不況時は収入が落ち込みやすい。'
     },
     {
-      icon:'🏭', title:'大手メーカー技術職', inc:3600, trait:'maker',
+      art:'maker', title:'大手メーカー技術職', inc:3600, trait:'maker',
+      sub:'年収360万 / 住宅手当＆退職金◎',
       badge:'退職金＆住宅手当が手厚い',
       desc:'【メリット】30代の住宅・結婚コストを-500万軽減＆60代の退職金が+500万上乗せ！。【弱点】副業規定が厳しく、副業ボーナスは半分になる。'
     },
     {
-      icon:'🍳', title:'飲食店・ショップオーナー', inc:3400, trait:'shop',
+      art:'shop', title:'飲食店・ショップ経営', inc:3400, trait:'shop',
+      sub:'年収340万 / 好景気爆発型',
       badge:'好景気爆発・災害不況に弱い',
       desc:'【メリット】好景気イベント時の手取りが+700万増加！。【弱点】自然災害・不況イベント時の店舗修繕・減収ダメージが+600万増加。'
+    },
+    {
+      art:'sales', title:'営業・コンサルタント', inc:3700, trait:'balance',
+      sub:'年収370万 / 成果ボーナス型',
+      badge:'成果インセンティブ型',
+      desc:'【メリット】高い手取りと成果ボーナスで20代〜30代から資金を作りやすい！。【弱点】景気後退や見栄消費の出費には注意が必要。'
+    },
+    {
+      art:'teacher', title:'教員・教育職', inc:3100, trait:'stable',
+      sub:'年収310万 / 安定・減給耐性◎',
+      badge:'安定収入・不況に強い',
+      desc:'【メリット】不況やリストラの影響を受けにくく安定して積立を続けられる！。【弱点】副業制限があるため副業ボーナスの恩恵は受けられない。'
+    },
+    {
+      art:'logistics', title:'インフラ・物流エンジニア', inc:3300, trait:'maker',
+      sub:'年収330万 / 生活基盤の安定職',
+      badge:'福利厚生＆退職金充実',
+      desc:'【メリット】生活に不可欠なインフラ職で住宅補助・退職金が手厚い！。【弱点】副業規定が厳しく、副業収入は控えめ。'
+    },
+    {
+      art:'finance', title:'金融・会計スペシャリスト', inc:3900, trait:'balance',
+      sub:'年収390万 / 高年収エリート',
+      badge:'高年収・資産運用向き',
+      desc:'【メリット】トップクラスの手取り収入で若いうちから投資資金を確保しやすい！。【弱点】激務ゆえの生活コスト上昇に注意。'
     }
   ],
   [
-    { icon:'💰', title:'初期貯金 80万円', cash:80 },
-    { icon:'🪙', title:'初期貯金 20万円', cash:20 },
-    { icon:'💎', title:'初期貯金 150万円', cash:150 }
+    { art:'cash_0', title:'初期貯金 0万円', sub:'ゼロから逆転！', cash:0 },
+    { art:'cash_20', title:'初期貯金 20万円', sub:'まずは防衛資金から', cash:20 },
+    { art:'cash_50', title:'初期貯金 50万円', sub:'新生活の標準ライン', cash:50 },
+    { art:'cash_80', title:'初期貯金 80万円', sub:'安心スタート！', cash:80 },
+    { art:'cash_120', title:'初期貯金 120万円', sub:'ゆとりの貯蓄スタート', cash:120 },
+    { art:'cash_180', title:'初期貯金 180万円', sub:'最初から投資もOK！', cash:180 },
+    { art:'cash_250', title:'初期貯金 250万円', sub:'超リッチスタート！', cash:250 }
   ]
 ];
 
 let slotIntervals = [null, null, null];
 let slotStopped = [false, false, false];
 let slotSelectedIdx = [0, 0, 0];
+
+function renderSlotReelCell(i){
+  const opt = slotOptions[i][slotSelectedIdx[i]];
+  const illusEl = document.getElementById(`slotIllus${i}`);
+  const titleEl = document.getElementById(`slotTitle${i}`);
+  const subEl = document.getElementById(`slotSub${i}`);
+  if(illusEl) illusEl.innerHTML = getSlotArtSVG(opt.art);
+  if(titleEl) titleEl.textContent = opt.title;
+  if(subEl) subEl.textContent = opt.sub;
+}
 
 function startSlotSpinning(){
   document.getElementById('gameSlot').style.display = 'block';
@@ -2318,17 +2590,20 @@ function startSlotSpinning(){
   document.getElementById('confirmedProf').style.display = 'none';
 
   slotStopped = [false, false, false];
+  const speeds = [58, 73, 64].sort(() => Math.random() - 0.5);
+
   for(let i = 0; i < 3; i++){
+    slotSelectedIdx[i] = Math.floor(Math.random() * slotOptions[i].length);
+    renderSlotReelCell(i);
+
     document.getElementById(`stopBtn${i}`).disabled = false;
     document.getElementById(`slotBox${i}`).classList.remove('stopped');
     if(slotIntervals[i]) clearInterval(slotIntervals[i]);
     
     slotIntervals[i] = setInterval(() => {
       slotSelectedIdx[i] = (slotSelectedIdx[i] + 1) % slotOptions[i].length;
-      const opt = slotOptions[i][slotSelectedIdx[i]];
-      document.getElementById(`slotIcon${i}`).textContent = opt.icon;
-      document.getElementById(`slotTitle${i}`).textContent = opt.title;
-    }, 65);
+      renderSlotReelCell(i);
+    }, speeds[i]);
   }
 }
 
@@ -2344,17 +2619,26 @@ function stopReel(idx){
   }
 }
 
+function getEffectiveIncome(jobOpt){
+  return Math.round(jobOpt.inc * 0.86);
+}
+
 function revealProfile(){
   const prof = document.getElementById('confirmedProf');
   if(prof) prof.style.display = 'block';
   const opt0 = slotOptions[0][slotSelectedIdx[0]];
   const opt1 = slotOptions[1][slotSelectedIdx[1]];
   const opt2 = slotOptions[2][slotSelectedIdx[2]];
+  const totalInitCash = opt2.cash + (opt0.bonusCash || 0);
+  const effInc = getEffectiveIncome(opt1);
 
   document.getElementById('profName').textContent = `${opt0.title} / ${opt1.title}`;
   document.getElementById('profDesc').textContent = opt1.desc;
-  document.getElementById('profIncome').textContent = `¥${opt1.inc.toLocaleString()}万円`;
-  document.getElementById('profCash').textContent = opt1.trait === 'founder' ? `¥${opt2.cash}万 (事業ローン-500万)` : `¥${opt2.cash}万円`;
+  document.getElementById('profIncome').textContent = `¥${effInc.toLocaleString()}万円`;
+  const bonusNote = opt0.bonusCash > 0 ? ` (内スタート特典+${opt0.bonusCash}万)` : '';
+  document.getElementById('profCash').textContent = opt1.trait === 'founder'
+    ? `¥${totalInitCash}万 (事業ローン-500万)`
+    : `¥${totalInitCash}万円${bonusNote}`;
   document.getElementById('profBonus').textContent = opt1.badge;
 }
 
@@ -2362,41 +2646,41 @@ const decadeFatePool = [
   {
     decade: '20代',
     cards: [
-      { title: '✨ 副業＆昇給ラッシュ！', type:'bonus', desc: '仕事が軌道に乗り副収入が増加！', impact: '基本生活費: -¥1,900万 / 副業ボーナス: +¥500万', cost: 1400, market: 1.25, crash: 0, shieldable: false },
-      { title: '💎 SNSで見栄張り生活（固定費増の罠）', type:'vanity', desc: '高級マンション＆ブランド品でSNS映え！', impact: '生活費: -¥2,200万 ＋ 以降毎ターン固定費+600万の罠', cost: 2200, market: 1.20, crash: 0, shieldable: true },
-      { title: '🚨 悪質な投資詐欺＆リボ払いの罠！', type:'scam', desc: 'SNSの甘い話とリボ払いで大損失の危機！', impact: '基本生活費＋詐欺・利息損失: -¥3,100万', cost: 3100, market: 1.15, crash: 0, shieldable: true }
+      { title: '✨ 副業＆昇給ラッシュ！', type:'bonus', desc: '仕事が軌道に乗り副収入が増加！', impact: '基本生活費: -¥1,950万 / 副業ボーナス: +¥500万', cost: 1450, market: 1.25, crash: 0, shieldable: false },
+      { title: '💎 SNSで見栄張り生活（固定費増の罠）', type:'vanity', desc: '高級マンション＆ブランド品でSNS映え！', impact: '生活費: -¥2,250万 ＋ 以降毎ターン固定費+600万の罠', cost: 2250, market: 1.20, crash: 0, shieldable: true },
+      { title: '🚨 悪質な投資詐欺＆リボ払いの罠！', type:'scam', desc: 'SNSの甘い話とリボ払いで大損失の危機！', impact: '基本生活費＋詐欺・利息損失: -¥3,150万', cost: 3150, market: 1.15, crash: 0, shieldable: true }
     ]
   },
   {
     decade: '30代',
     cards: [
-      { title: '🏠 マイホーム購入＆結婚ラッシュ', type:'housing', desc: '人生の大きなイベントが重なり、まとまった現金が一気に必要になる時期！', impact: '生活費＋住宅頭金: -¥2,800万 / 市場成長: +25%', cost: 2800, market: 1.25, crash: 0, shieldable: false },
-      { title: '💼 キャリアアップ転職成功！', type:'bonus', desc: 'スキルが認められ収入アップ！投資を続けていれば複利が効き始める。', impact: '生活費: -¥2,100万 / 市場成長: +30%', cost: 2100, market: 1.30, crash: 0, shieldable: false },
-      { title: '🏥 急な入院・手術で長期休職！', type:'medical', desc: '予期せぬ病気で出費がかさむ！', impact: '生活費＋医療費: -¥3,200万', cost: 3200, market: 1.15, crash: 0, shieldable: true }
+      { title: '🏠 マイホーム購入＆結婚ラッシュ', type:'housing', desc: '人生の大きなイベントが重なり、まとまった現金が一気に必要になる時期！', impact: '生活費＋住宅頭金: -¥2,850万 / 市場成長: +25%', cost: 2850, market: 1.25, crash: 0, shieldable: false },
+      { title: '💼 キャリアアップ転職成功！', type:'bonus', desc: 'スキルが認められ収入アップ！投資を続けていれば複利が効き始める。', impact: '生活費: -¥2,150万 / 市場成長: +30%', cost: 2150, market: 1.30, crash: 0, shieldable: false },
+      { title: '🏥 急な入院・手術で長期休職！', type:'medical', desc: '予期せぬ病気で出費がかさむ！', impact: '生活費＋医療費: -¥3,250万', cost: 3250, market: 1.15, crash: 0, shieldable: true }
     ]
   },
   {
     decade: '40代',
     cards: [
-      { title: '⚡ 教育費ピーク ＆ 世界同時株安ショック！', type:'crash', desc: '子供の学費が重なる中、市場で大暴落が発生！', impact: '教育費: -¥2,700万 / 投資資産 -35%大暴落', cost: 2700, market: 1.0, crash: 0.35, shieldable: false },
-      { title: '📚 教育費＆住宅ローン本格化', type:'normal', desc: '毎月の固定費が一番重くなる10年間。', impact: '教育・生活費: -¥2,500万 / 市場成長: +20%', cost: 2500, market: 1.20, crash: 0, shieldable: false },
-      { title: '📉 景気後退による減給＆リストラ危機', type:'recession', desc: '会社の業績悪化で収入ダウン！', impact: '生活費＋減収分: -¥3,200万 / 投資資産 -20%', cost: 3200, market: 1.0, crash: 0.20, shieldable: true }
+      { title: '⚡ 教育費ピーク ＆ 世界同時株安ショック！', type:'crash', desc: '子供の学費が重なる中、市場で大暴落が発生！', impact: '教育費: -¥2,750万 / 投資資産 -35%大暴落', cost: 2750, market: 1.0, crash: 0.35, shieldable: false },
+      { title: '📚 教育費＆住宅ローン本格化', type:'normal', desc: '毎月の固定費が一番重くなる10年間。', impact: '教育・生活費: -¥2,550万 / 市場成長: +20%', cost: 2550, market: 1.20, crash: 0, shieldable: false },
+      { title: '📉 景気後退による減給＆リストラ危機', type:'recession', desc: '会社の業績悪化で収入ダウン！', impact: '生活費＋減収分: -¥3,250万 / 投資資産 -20%', cost: 3250, market: 1.0, crash: 0.20, shieldable: true }
     ]
   },
   {
     decade: '50代',
     cards: [
-      { title: '🏥 親の介護 ＆ 自身の健康メンテナンス', type:'medical', desc: '医療や介護の突発的な出費が増加。', impact: '生活・介護費: -¥2,600万 / 市場成長: +25%', cost: 2600, market: 1.25, crash: 0, shieldable: true },
-      { title: '🚀 ラストスパート好景気！', type:'boom', desc: '子育てが落ち着き、資産が大きく花開くボーナスタイム！', impact: '生活費: -¥2,000万 / 市場成長: +38%', cost: 2000, market: 1.38, crash: 0, shieldable: false },
-      { title: '🌪️ 自然災害による自宅修繕トラブル', type:'disaster', desc: '予期せぬ災害で高額な修繕費が発生！', impact: '生活費＋修繕費: -¥3,000万 / 市場成長: +15%', cost: 3000, market: 1.15, crash: 0, shieldable: true }
+      { title: '🏥 親の介護 ＆ 自身の健康メンテナンス', type:'medical', desc: '医療や介護の突発的な出費が増加。', impact: '生活・介護費: -¥2,650万 / 市場成長: +25%', cost: 2650, market: 1.25, crash: 0, shieldable: true },
+      { title: '🚀 ラストスパート好景気！', type:'boom', desc: '子育てが落ち着き、資産が大きく花開くボーナスタイム！', impact: '生活費: -¥2,050万 / 市場成長: +38%', cost: 2050, market: 1.38, crash: 0, shieldable: false },
+      { title: '🌪️ 自然災害による自宅修繕トラブル', type:'disaster', desc: '予期せぬ災害で高額な修繕費が発生！', impact: '生活費＋修繕費: -¥3,050万 / 市場成長: +15%', cost: 3050, market: 1.15, crash: 0, shieldable: true }
     ]
   },
   {
     decade: '60代',
     cards: [
-      { title: '🌅 円満定年退職 ＆ 退職金ゲット！', type:'retire', desc: '無事に定年を迎え退職金を獲得！', impact: '退職金プラス: +¥1,000万 / 生活費: -¥1,800万', cost: 800, market: 1.20, crash: 0, shieldable: false },
-      { title: '📉 定年直前の大暴落リセッション', type:'crash', desc: '退職直前に株価が急落！', impact: '退職金: +¥600万 / 生活費: -¥1,900万 / 投資 -25%', cost: 1300, market: 1.0, crash: 0.25, shieldable: false },
-      { title: '🎉 健康長寿＆セカンドキャリア収入', type:'boom', desc: '元気に働き続けながら年金＋運用益でゆとりあるシニア生活へ！', impact: '退職金＋副収入: +¥1,400万 / 生活費: -¥1,600万', cost: 200, market: 1.25, crash: 0, shieldable: false }
+      { title: '🌅 円満定年退職 ＆ 退職金ゲット！', type:'retire', desc: '無事に定年を迎え退職金を獲得！', impact: '退職金プラス: +¥1,000万 / 生活費: -¥1,850万', cost: 850, market: 1.20, crash: 0, shieldable: false },
+      { title: '📉 定年直前の大暴落リセッション', type:'crash', desc: '退職直前に株価が急落！', impact: '退職金: +¥600万 / 生活費: -¥1,950万 / 投資 -25%', cost: 1350, market: 1.0, crash: 0.25, shieldable: false },
+      { title: '🎉 健康長寿＆セカンドキャリア収入', type:'boom', desc: '元気に働き続けながら年金＋運用益でゆとりあるシニア生活へ！', impact: '退職金＋副収入: +¥1,400万 / 生活費: -¥1,650万', cost: 250, market: 1.25, crash: 0, shieldable: false }
     ]
   }
 ];
@@ -2404,16 +2688,19 @@ const decadeFatePool = [
 let gameState = {
   turn: 0, cash: 80, invest: 0, hearts: 5,
   selectedIdx: -1, canSwap: true, currentFate: null, cardPlayed: false,
-  vanityPenalty: false, historyLog: [], bankruptEarly: false, hintOpened: false
+  vanityPenalty: false, historyLog: [], bankruptEarly: false, hintOpened: false,
+  gambleWins: 0,
+  creditBroken: false,
+  lostYears: 0,
+  laborRemaining: 0
 };
 
-// 全9種類のアクションカード（ハイリスク勝負カード搭載）
 const allCards = [
   { name:'先取り貯金', cat:'savings', catName:'守り・現金', eff:'現金 +600万を確実に確保', icon:'🐷' },
   { name:'つみたてNISA投資', cat:'invest', catName:'育てる・長期', eff:'現金400万→投資460万へ', icon:'🌱' },
   { name:'医療・公的保障ガード', cat:'shield', catName:'保険・知識', eff:'ピンチ支出・罠を大幅軽減', icon:'🛡️' },
   { name:'スキルアップ自己投資', cat:'study', catName:'収入UP', eff:'手取り収入 +700万UP', icon:'📚' },
-  { name:'一攫千金・ハイリスク勝負', cat:'gamble', catName:'ギャンブル枠', eff:'投資額が2.5倍か1/10に激変！', icon:'🎰' },
+  { name:'一攫千金・レバレッジ勝負', cat:'gamble', catName:'高倍率・投機', eff:'てこの原理で数倍の利益を狙う（逆に動くと大損失・借金リスク）', icon:'📈' },
   { name:'固定費ダイエット術', cat:'diet', catName:'支出カット', eff:'支出-450万＆見栄の罠を解除', icon:'✂️' },
   { name:'高配当株・債券バランス', cat:'dividend', catName:'安定運用', eff:'投資+300万＆毎年配当現金+250万', icon:'🏦' },
   { name:'副業・週末ビジネス挑戦', cat:'sidejob', catName:'収入ブースト', eff:'手取り+550万（公務員は効果小）', icon:'💻' },
@@ -2423,10 +2710,13 @@ let hand = [];
 
 function startCardGame(){
   document.getElementById('gameSlot').style.display = 'none';
-  document.getElementById('gamePlay').style.display = 'block';
+  const playBox = document.getElementById('gamePlay');
+  playBox.style.display = 'block';
+  playBox.classList.remove('cold-shock');
 
+  const startOpt = slotOptions[0][slotSelectedIdx[0]];
   const jobOpt = slotOptions[1][slotSelectedIdx[1]];
-  const initCash = slotOptions[2][slotSelectedIdx[2]].cash;
+  const initCash = slotOptions[2][slotSelectedIdx[2]].cash + (startOpt.bonusCash || 0);
   const startCash = jobOpt.trait === 'founder' ? (initCash - 500) : initCash;
 
   gameState = {
@@ -2435,11 +2725,17 @@ function startCardGame(){
     vanityPenalty: false,
     historyLog: [{ label: '開始', total: startCash, delta: 0, event: 'スタート', action: '初期状態' }],
     bankruptEarly: false,
-    hintOpened: false
+    hintOpened: false,
+    gambleWins: 0,
+    creditBroken: false,
+    lostYears: 0,
+    laborRemaining: 0
   };
   hand = [allCards[0], allCards[1], allCards[2], allCards[3]];
   const alertEl = document.getElementById('fixedCostAlert');
   if(alertEl) alertEl.style.display = 'none';
+  const swapBtn = document.getElementById('swapBtn');
+  if(swapBtn) swapBtn.disabled = false;
   
   renderTurn();
 }
@@ -2458,6 +2754,63 @@ function renderTurn(){
   updateDashboard();
 }
 
+function updateLifeStatusVisuals(){
+  const bar = document.getElementById('lifeStatusBar');
+  const homeIcon = document.getElementById('lsHomeIcon');
+  const homeText = document.getElementById('lsHomeText');
+  const mealIcon = document.getElementById('lsMealIcon');
+  const mealText = document.getElementById('lsMealText');
+  const creditIcon = document.getElementById('lsCreditIcon');
+  const creditText = document.getElementById('lsCreditText');
+  if(!bar) return;
+
+  const total = gameState.cash + gameState.invest;
+  const isPoor = (gameState.cash < 0 || total < 400 || gameState.creditBroken);
+  bar.classList.toggle('downgraded', isPoor);
+
+  if(gameState.cash < -300){
+    homeIcon.textContent = '📦';
+    homeText.textContent = '家具手放し・築古狭小アパート';
+  } else if(gameState.cash < 200){
+    homeIcon.textContent = '🚪';
+    homeText.textContent = '家賃を切り詰めたワンルーム';
+  } else if(gameState.vanityPenalty){
+    homeIcon.textContent = '🏙️';
+    homeText.textContent = '見栄のタワマン（固定費重圧）';
+  } else if(total >= 4500){
+    homeIcon.textContent = '🏡';
+    homeText.textContent = 'ゆとりあるマイホーム・快適空間';
+  } else {
+    homeIcon.textContent = '🏠';
+    homeText.textContent = '標準的な1LDKマンション';
+  }
+
+  if(gameState.cash < 0){
+    mealIcon.textContent = '🧂';
+    mealText.textContent = 'もやし・白米中心の節約食';
+  } else if(gameState.cash < 300){
+    mealIcon.textContent = '🍙';
+    mealText.textContent = '割引弁当・最低限の自炊';
+  } else if(total >= 4500){
+    mealIcon.textContent = '🍽️';
+    mealText.textContent = '旬の食材と外食も楽しめる食卓';
+  } else {
+    mealIcon.textContent = '🍱';
+    mealText.textContent = '栄養バランスの良い食事';
+  }
+
+  if(gameState.creditBroken){
+    creditIcon.textContent = '🚫';
+    creditText.textContent = '信用情報に傷（ローン・新規カード不可）';
+  } else if(gameState.cash < 200){
+    creditIcon.textContent = '⚠️';
+    creditText.textContent = '残高不足ギリギリ（延滞リスク）';
+  } else {
+    creditIcon.textContent = '💳';
+    creditText.textContent = '正常（ローン・カード利用可）';
+  }
+}
+
 function updateDashboard(){
   const stage = decadeFatePool[Math.min(4, gameState.turn)];
   const jobOpt = slotOptions[1][slotSelectedIdx[1]];
@@ -2467,14 +2820,16 @@ function updateDashboard(){
   document.getElementById('dashTotal').textContent = `¥${(gameState.cash + gameState.invest).toLocaleString()}万`;
   const h = Math.max(0, Math.min(5, gameState.hearts));
   document.getElementById('dashHearts').textContent = '❤️'.repeat(h) + '🖤'.repeat(5 - h);
+  updateLifeStatusVisuals();
 }
 
-// 状況（現金・投資・職業・手札・イベント・見栄ペナルティ）に応じて毎回文章が変わるヒント生成関数
 function buildSituationalHint(ev){
   const jobOpt = slotOptions[1][slotSelectedIdx[1]];
+  const effInc = getEffectiveIncome(jobOpt);
+  const inflationCost = gameState.turn * 80;
   const cash = gameState.cash;
   const inv = gameState.invest;
-  const netCashAfterTurn = cash + jobOpt.inc - ev.cost - (gameState.vanityPenalty ? 600 : 0);
+  const netCashAfterTurn = cash + effInc - (ev.cost + inflationCost) - (gameState.vanityPenalty ? 600 : 0);
 
   const hasCard = (cat) => hand.find(c => c.cat === cat);
   const cShield = hasCard('shield');
@@ -2486,6 +2841,9 @@ function buildSituationalHint(ev){
   const cEmergency = hasCard('emergency');
   const cGamble = hasCard('gamble');
 
+  if(gameState.gambleWins >= 1 && cGamble){
+    return `前回の成功体験で「次も勝てる」と錯覚しやすいタイミングです。レバレッジ取引は一度の逆行で全資産と社会的信用を同時に失うリスクがあるため、手堅い「${(cSavings || cInvest || hand[0]).name}」を選ぶのが賢明です。`;
+  }
   if(gameState.vanityPenalty && cDiet){
     return `今は見栄の固定費で毎ターン600万円も余計に出ていく苦しい状況だから、手札にある「${cDiet.name}」で固定費の悪循環を断ち切るのが一番おすすめです！`;
   }
@@ -2511,7 +2869,7 @@ function buildSituationalHint(ev){
   }
   if(netCashAfterTurn < 300){
     if(cSavings){
-      return `この10年の出費を引くと現金が¥${netCashAfterTurn.toLocaleString()}万まで減って赤字転落しかねない状況だから、まずは「${cSavings.name}」で現金を確保するのがおすすめです！`;
+      return `この10年の出費${inflationCost > 0 ? `（物価上昇+${inflationCost}万含む）` : ''}を引くと現金が¥${netCashAfterTurn.toLocaleString()}万まで減って赤字転落しかねない状況だから、まずは「${cSavings.name}」で現金を確保するのがおすすめです！`;
     }
     if(cStudy){
       return `手元の現金余力がかなり少なくなっている状況だから、「${cStudy.name}」で収入そのものを底上げして赤字を防ぐのがおすすめです！`;
@@ -2527,10 +2885,10 @@ function buildSituationalHint(ev){
   }
   if(inv === 0 && cash >= 800 && (cInvest || cDividend)){
     const pick = cInvest || cDividend;
-    return `まだ投資資産が0円で現金（¥${cash.toLocaleString()}万）だけに偏っている状況だから、そろそろ「${pick.name}」でお金にも働いてもらうのがおすすめです！`;
+    return `まだ投資資産が0円で現金（¥${cash.toLocaleString()}万）だけに偏っている状況だから、物価上昇に負けないようそろそろ「${pick.name}」でお金にも働いてもらうのがおすすめです！`;
   }
-  if(cGamble && cash >= 1500 && inv >= 1000 && gameState.hearts >= 4){
-    return `現金も安心度（❤️${gameState.hearts}）も十分に余裕がある状況だから、堅実に行くなら「${hand[0].name}」、スリルを狙うなら「${cGamble.name}」で勝負に出るのも面白い展開です！`;
+  if(cGamble){
+    return `手札の「${cGamble.name}」はレバレッジで大きな利益が狙えるように見えますが、相場が逆行すると元本を超えた損失や信用喪失につながります。堅実に「${hand[0].name}」で土台を固めましょう。`;
   }
   if(jobOpt.trait === 'stable' && cStudy){
     return `公務員は副業が制限されるぶん本業のスキル評価がカギになる状況だから、「${cStudy.name}」で着実に手取りを伸ばすのがおすすめです！`;
@@ -2572,13 +2930,16 @@ function flipFateCard(cardIdx){
   const safePool = allCards.filter(c => c.cat !== 'gamble');
   const shuffledSafe = [...safePool].sort(() => Math.random() - 0.5);
   hand = [shuffledSafe[0], shuffledSafe[1], shuffledSafe[2], shuffledSafe[3]];
-  if(gameState.turn >= 1 && Math.random() > 0.35){
+  if(gameState.turn <= 3){
     hand[3] = allCards.find(c => c.cat === 'gamble');
   }
 
+  const inflationCost = gameState.turn * 80;
   document.getElementById('eventBadge').textContent = `${stage.decade}の運命イベント`;
   document.getElementById('eventTitle').textContent = picked.title;
-  document.getElementById('eventImpact').textContent = picked.impact;
+  document.getElementById('eventImpact').textContent = inflationCost > 0
+    ? `${picked.impact} ＋ 📈物価上昇: -¥${inflationCost}万`
+    : picked.impact;
 
   const hintCard = document.getElementById('eventHintCard');
   const hintBtn = document.getElementById('eventHintBtn');
@@ -2597,13 +2958,14 @@ function renderHand(){
   const container = document.getElementById('handContainer');
   if(!container) return;
   container.innerHTML = hand.map((c, i) => `
-    <div class="action-card ${gameState.selectedIdx === i ? 'selected' : ''}" onclick="selectCard(${i})" style="${c.cat === 'gamble' ? 'border-color:var(--pink);background:#fff5f7;' : ''}">
+    <div class="action-card ${gameState.selectedIdx === i ? 'selected' : ''}" onclick="selectCard(${i})">
       <div>
-        <span class="card-cat ${c.cat === 'gamble' ? 'shield' : (c.cat === 'dividend' ? 'invest' : (c.cat === 'diet' || c.cat === 'emergency' ? 'shield' : (c.cat === 'sidejob' ? 'study' : c.cat)))}" style="${c.cat === 'gamble' ? 'background:var(--pink-dark);' : ''}">${c.catName}</span>
+        <span class="card-cat ${c.cat === 'gamble' ? 'study' : (c.cat === 'dividend' ? 'invest' : (c.cat === 'diet' || c.cat === 'emergency' ? 'shield' : (c.cat === 'sidejob' ? 'study' : c.cat)))}">${c.catName}</span>
         <div style="font-size:24px;margin:2px 0">${c.icon}</div>
         <div style="font-size:12.5px;font-weight:900">${c.name}</div>
       </div>
       <div style="font-size:10.5px;color:var(--muted);margin-top:4px">${c.eff}</div>
+      ${c.cat === 'gamble' ? `<button type="button" class="inline-term-link" style="margin-top:6px;margin-left:0;justify-content:center" onclick="event.stopPropagation(); openDictTerm('レバレッジ')">📖 レバレッジとは？</button>` : ''}
     </div>
   `).join('');
 }
@@ -2634,90 +2996,137 @@ function swapCard(){
 
 function playSelectedCard(){ playCard(gameState.selectedIdx); }
 
+function doDebtLabor(){
+  if(gameState.laborRemaining <= 0) return;
+  gameState.laborRemaining--;
+  const doneCount = 12 - gameState.laborRemaining;
+  const pct = Math.round((doneCount / 12) * 100);
+  const bar = document.getElementById('laborProgressBar');
+  const status = document.getElementById('laborStatusText');
+  const nextBtn = document.getElementById('nextTurnBtn');
+  const laborBtn = document.getElementById('laborActionBtn');
+
+  if(bar) bar.style.width = `${pct}%`;
+  if(gameState.laborRemaining > 0){
+    if(status) status.textContent = `返済作業進捗：${doneCount} / 12回完了（残り ${gameState.laborRemaining}回の単純作業で次の年代へ進めます）`;
+  } else {
+    if(status) status.textContent = `返済作業完了（12 / 12回）。この年代の時間をすべて返済に費やしました。`;
+    if(laborBtn){
+      laborBtn.disabled = true;
+      laborBtn.textContent = '返済完了（失った時間は戻りません）';
+    }
+    if(nextBtn){
+      nextBtn.disabled = false;
+      nextBtn.textContent = '重たい足取りで次の10年へ進む ➔';
+    }
+  }
+}
+
 function playCard(idx){
   if(gameState.cardPlayed) return;
   gameState.cardPlayed = true;
 
   const ev = gameState.currentFate;
   const jobOpt = slotOptions[1][slotSelectedIdx[1]];
+  const effInc = getEffectiveIncome(jobOpt);
   const beforeTotal = gameState.cash + gameState.invest;
-  let actualCost = ev.cost;
+  const beforeCash = gameState.cash;
+  const beforeInvest = gameState.invest;
+  const inflationCost = gameState.turn * 80;
+  let actualCost = ev.cost + inflationCost;
   let actionLabel = '手札未使用';
-  let resultLines = [`💼 【${jobOpt.title}】10年間の手取り収入 <strong>+¥${jobOpt.inc.toLocaleString()}万円</strong>`];
+
+  // Structured items: { level: 'plus' | 'warn' | 'danger' | 'neutral', icon: '...', text: '...' }
+  let logItems = [
+    { level: 'plus', icon: '💼', text: `<strong>【基本収入】</strong>${jobOpt.title}の10年間の手取り収入：<strong>+¥${effInc.toLocaleString()}万円</strong>` }
+  ];
+  let coldShockTriggered = false;
+  let warnFlag = false;
+  let coldReceiptHtml = '';
+
+  if(inflationCost > 0){
+    logItems.push({ level: 'warn', icon: '📈', text: `<strong>【物価上昇】</strong>インフレにより10年間の生活コストが <strong>+¥${inflationCost}万円</strong> 増加しました。` });
+  }
 
   if(ev.type === 'bonus'){
     if(jobOpt.trait === 'stable'){
       actualCost += 500;
-      resultLines.push(`🏛️ 【公務員特性】副業規定により副業ボーナス（500万円）は受け取れませんでした。`);
+      logItems.push({ level: 'warn', icon: '🏛️', text: `<strong>【職業特性：公務員】</strong>副業禁止規定のため、副業ボーナス（500万円）は受け取れませんでした。` });
     } else if(jobOpt.trait === 'maker'){
       actualCost += 250;
-      resultLines.push(`🏭 【大手メーカー特性】副業制限によりボーナスは半分の250万円になりました。`);
+      logItems.push({ level: 'neutral', icon: '🏭', text: `<strong>【職業特性：大手メーカー】</strong>副業制限によりボーナスは半分の250万円になりました。` });
     } else if(jobOpt.trait === 'creator'){
       actualCost -= 400;
-      resultLines.push(`🎨 【クリエイター特性】副業・制作案件がヒットし、さらに <strong>+400万円</strong> 収入UP！`);
+      logItems.push({ level: 'plus', icon: '🎨', text: `<strong>【職業特性：クリエイター】</strong>制作案件がヒットし、さらに <strong>+400万円</strong> 収入UP！` });
     }
   }
   if(ev.type === 'housing' && jobOpt.trait === 'maker'){
     actualCost -= 500;
-    resultLines.push(`🏭 【大手メーカー特性】手厚い住宅手当・社宅制度により住宅コストを <strong>-500万円</strong> 軽減！`);
+    logItems.push({ level: 'plus', icon: '🏭', text: `<strong>【職業特性：大手メーカー】</strong>住宅手当・社宅制度により住宅コストを <strong>-500万円</strong> 軽減！` });
   }
   if(ev.type === 'retire' && jobOpt.trait === 'maker'){
     actualCost -= 500;
-    resultLines.push(`🏭 【大手メーカー特性】退職金上乗せでさらに <strong>+500万円</strong> 獲得！`);
+    logItems.push({ level: 'plus', icon: '🏭', text: `<strong>【職業特性：大手メーカー】</strong>退職金上乗せでさらに <strong>+500万円</strong> 獲得！` });
   }
   if(ev.type === 'medical'){
     if(jobOpt.trait === 'freelance'){
       const extra = Math.round(actualCost * 0.35);
       actualCost += extra;
-      resultLines.push(`💻 【フリーランス弱点】傷病手当金がないため、医療・休職コストが <strong>+¥${extra}万円</strong> 増加！`);
+      warnFlag = true;
+      logItems.push({ level: 'warn', icon: '💻', text: `<strong>【職業弱点：フリーランス】</strong>傷病手当金がないため、医療・休職コストが <strong>+¥${extra}万円</strong> 増加！` });
     } else if(jobOpt.trait === 'medical_pro'){
       actualCost = Math.round(actualCost * 0.6);
-      resultLines.push(`🩺 【医療職メリット】職場の医療補助と専門知識で医療・介護出費を40%カット！`);
+      logItems.push({ level: 'plus', icon: '🩺', text: `<strong>【職業強み：医療職】</strong>職場の医療補助と専門知識で医療・介護出費を40%カット！` });
     }
   }
   if(ev.type === 'recession'){
     if(jobOpt.trait === 'stable' || jobOpt.trait === 'medical_pro'){
       actualCost -= 600;
-      resultLines.push(`🛡️ 【${jobOpt.title}メリット】雇用が安定しているため、不況・減給ダメージを <strong>-600万円</strong> 軽減！`);
+      logItems.push({ level: 'plus', icon: '🛡️', text: `<strong>【職業強み：${jobOpt.title}】</strong>雇用が安定しているため、不況・減給ダメージを <strong>-600万円</strong> 軽減！` });
     } else if(jobOpt.trait === 'creator' || jobOpt.trait === 'shop'){
       actualCost += 500;
-      resultLines.push(`⚠️ 【${jobOpt.title}弱点】景気悪化の直撃を受け、減収ダメージが <strong>+500万円</strong> 増加！`);
+      warnFlag = true;
+      logItems.push({ level: 'warn', icon: '⚠️', text: `<strong>【職業弱点：${jobOpt.title}】</strong>景気悪化の直撃を受け、減収ダメージが <strong>+500万円</strong> 増加！` });
     }
   }
   if(ev.type === 'boom' && (jobOpt.trait === 'shop' || jobOpt.trait === 'creator')){
     actualCost -= 600;
-    resultLines.push(`✨ 【${jobOpt.title}メリット】好景気の波に乗り、売上が大きく伸びて <strong>+600万円</strong> 収入UP！`);
+    logItems.push({ level: 'plus', icon: '✨', text: `<strong>【職業強み：${jobOpt.title}】</strong>好景気の波に乗り、売上が大きく伸びて <strong>+600万円</strong> 収入UP！` });
   }
   if(ev.type === 'disaster' && jobOpt.trait === 'shop'){
     actualCost += 600;
-    resultLines.push(`🍳 【オーナー弱点】店舗の修繕・休業損失が重なり <strong>+600万円</strong> 追加支出！`);
+    warnFlag = true;
+    logItems.push({ level: 'warn', icon: '🍳', text: `<strong>【職業弱点：店舗経営】</strong>店舗の修繕・休業損失が重なり <strong>+600万円</strong> 追加支出！` });
   }
 
   if(ev.type === 'vanity'){
     if(idx >= 0 && (hand[idx].cat === 'shield' || hand[idx].cat === 'diet')){
-      resultLines.push(`🛡️ 見栄を張らずに堅実な生活を選択！固定費増加の罠を回避しました！`);
+      logItems.push({ level: 'plus', icon: '🛡️', text: `<strong>【罠を回避！】</strong>見栄を張らず堅実な生活を選び、固定費増加の罠を防ぎました！` });
     } else {
       gameState.vanityPenalty = true;
+      warnFlag = true;
       document.getElementById('fixedCostAlert').style.display = 'block';
       const extraStress = jobOpt.trait === 'medical_pro' ? 200 : 0;
       actualCost += extraStress;
-      resultLines.push(`💸 <strong>罠発動！</strong> 高級マンション＆ブランド生活にハマり、以降毎ターン固定費が +600万円 増えます！${extraStress ? '（ストレス消費+200万追加）' : ''}`);
+      logItems.push({ level: 'danger', icon: '💸', text: `<strong>【危険・固定費の罠発動！】</strong>高級マンション＆ブランド生活にハマり、今後ずっと毎ターン <strong>+600万円</strong> の固定費が引かれ続けます！${extraStress ? '（ストレス消費+200万追加）' : ''}` });
     }
   }
   if(gameState.vanityPenalty){
     actualCost += 600;
-    resultLines.push(`🧾 見栄の固定費（タワマン・高級車維持費）：<strong>-600万円</strong>`);
+    warnFlag = true;
+    logItems.push({ level: 'warn', icon: '🧾', text: `<strong>【見栄の固定費】</strong>タワマン・高級車の維持費：<strong>-600万円</strong>` });
   }
 
   if(ev.crash > 0 && gameState.invest > 0){
     let crashRate = jobOpt.trait === 'founder' ? Math.min(0.6, ev.crash * 1.5) : ev.crash;
     if(idx >= 0 && hand[idx].cat === 'emergency'){
       crashRate *= 0.5;
-      resultLines.push(`🛟 【災害・緊急予備ファンド】分散と安全資産のおかげで暴落ダメージを半分に軽減！`);
+      logItems.push({ level: 'plus', icon: '🛟', text: `<strong>【緊急予備ファンド効果】</strong>安全資産のクッションにより暴落ダメージを半分に軽減！` });
     }
     const loss = Math.round(gameState.invest * crashRate);
     gameState.invest -= loss;
-    resultLines.push(`📉 市場暴落ショックにより投資資産が <strong>-¥${loss.toLocaleString()}万円</strong> 減少！${jobOpt.trait === 'founder' ? '（起業家特性でダメージ拡大）' : ''}`);
+    warnFlag = true;
+    logItems.push({ level: 'warn', icon: '📉', text: `<strong>【市場暴落】</strong>株価急落により投資評価額が一時的に <strong>-¥${loss.toLocaleString()}万円</strong> 減少しました（売らなければ回復を待てます）。` });
   }
 
   if(idx >= 0){
@@ -2725,83 +3134,108 @@ function playCard(idx){
     actionLabel = c.name;
     if(c.cat === 'savings'){
       gameState.cash += 600;
-      resultLines.push(`🐷 【${c.name}】を発動！先取り習慣で現金を <strong>+600万円</strong> 確保！`);
+      logItems.push({ level: 'plus', icon: '🐷', text: `<strong>【行動：${c.name}】</strong>先取り貯金の仕組み化で、守りの現金を <strong>+600万円</strong> 確保しました！` });
     } else if(c.cat === 'invest'){
       if(gameState.cash >= 400){
         gameState.cash -= 400;
         gameState.invest += 460;
-        resultLines.push(`🌱 【${c.name}】を発動！現金400万を長期分散投資へ回し、非課税メリット込みで <strong>+460万円</strong> 積立！`);
+        logItems.push({ level: 'plus', icon: '🌱', text: `<strong>【行動：${c.name}】</strong>現金400万を長期分散投資へ回し、NISA非課税メリット込みで <strong>+460万円</strong> 積立！` });
       } else {
-        resultLines.push(`⚠️ 【${c.name}】を使おうとしましたが、現金が400万円足りず投資できませんでした！`);
+        warnFlag = true;
+        logItems.push({ level: 'warn', icon: '⚠️', text: `<strong>【行動失敗：${c.name}】</strong>手元の現金が400万円足りず、投資に回せませんでした！` });
       }
     } else if(c.cat === 'shield'){
       const cut = ev.shieldable ? 1100 : 400;
       actualCost = Math.max(0, actualCost - cut);
-      resultLines.push(`🛡️ 【${c.name}】を発動！公的制度・保険・知識のガードで支出を <strong>-${cut}万円</strong> 軽減！`);
+      logItems.push({ level: 'plus', icon: '🛡️', text: `<strong>【行動：${c.name}】</strong>公的保障・知識のガードで支出を <strong>-${cut}万円</strong> 軽減しました！` });
     } else if(c.cat === 'study'){
       const bonus = (jobOpt.trait === 'freelance' || jobOpt.trait === 'creator') ? 900 : 700;
       gameState.cash += bonus;
-      resultLines.push(`📚 【${c.name}】を発動！スキルアップで手取り収入が <strong>+¥${bonus}万円</strong> UP！`);
+      logItems.push({ level: 'plus', icon: '📚', text: `<strong>【行動：${c.name}】</strong>スキルアップにより手取り収入が <strong>+¥${bonus}万円</strong> 増えました！` });
     } else if(c.cat === 'diet'){
       actualCost = Math.max(0, actualCost - 450);
       if(gameState.vanityPenalty){
         gameState.vanityPenalty = false;
         document.getElementById('fixedCostAlert').style.display = 'none';
-        resultLines.push(`✂️ 【${c.name}】を発動！支出を-450万円削減し、さらに「見栄の固定費ペナルティ」を完全解除しました！`);
+        logItems.push({ level: 'plus', icon: '✂️', text: `<strong>【行動：${c.name}】</strong>支出を-450万円削減し、さらに「見栄の固定費ペナルティ」を完全解除しました！` });
       } else {
-        resultLines.push(`✂️ 【${c.name}】を発動！サブスクや固定費を見直して支出を <strong>-450万円</strong> カット！`);
+        logItems.push({ level: 'plus', icon: '✂️', text: `<strong>【行動：${c.name}】</strong>サブスクや固定費を見直して支出を <strong>-450万円</strong> カットしました！` });
       }
     } else if(c.cat === 'dividend'){
       if(gameState.cash >= 250){
         gameState.cash -= 250;
         gameState.invest += 300;
         gameState.cash += 250;
-        resultLines.push(`🏦 【${c.name}】を発動！投資資産を+300万円増やしつつ、配当金で現金 <strong>+250万円</strong> を受け取りました！`);
+        logItems.push({ level: 'plus', icon: '🏦', text: `<strong>【行動：${c.name}】</strong>投資資産を+300万円増やしつつ、配当金で現金 <strong>+250万円</strong> を受け取りました！` });
       } else {
         gameState.cash += 200;
-        resultLines.push(`🏦 【${c.name}】を発動！現金不足のため少額運用に切り替わり、現金 <strong>+200万円</strong> を確保！`);
+        logItems.push({ level: 'plus', icon: '🏦', text: `<strong>【行動：${c.name}】</strong>少額運用で配当現金 <strong>+200万円</strong> を確保しました！` });
       }
     } else if(c.cat === 'sidejob'){
       const sideBonus = (jobOpt.trait === 'stable' || jobOpt.trait === 'maker') ? 200 : 550;
       gameState.cash += sideBonus;
-      resultLines.push(`💻 【${c.name}】を発動！週末の副業ビジネスで手取り収入が <strong>+¥${sideBonus}万円</strong> UP！`);
+      logItems.push({ level: 'plus', icon: '💻', text: `<strong>【行動：${c.name}】</strong>週末ビジネスで手取り収入が <strong>+¥${sideBonus}万円</strong> 増えました！` });
     } else if(c.cat === 'emergency'){
       const cut = ev.type === 'disaster' ? 1200 : 500;
       actualCost = Math.max(0, actualCost - cut);
-      resultLines.push(`🛟 【${c.name}】を発動！緊急時の備えが機能し、支出を <strong>-${cut}万円</strong> 抑えました！`);
+      logItems.push({ level: 'plus', icon: '🛟', text: `<strong>【行動：${c.name}】</strong>緊急時の備えが機能し、支出を <strong>-${cut}万円</strong> 抑えました！` });
     } else if(c.cat === 'gamble'){
-      if(gameState.invest === 0 && gameState.cash >= 500){
-        gameState.cash -= 500;
-        gameState.invest = 500;
-      }
-      if(gameState.invest > 0){
-        if(Math.random() > 0.55){
-          const beforeGamble = gameState.invest;
-          gameState.invest = Math.round(gameState.invest * 2.5);
-          resultLines.push(`🎰 【ハイリスク勝負・大当たり！】投資資産 ¥${beforeGamble}万 が一気に <strong>¥${gameState.invest.toLocaleString()}万円</strong> に急騰！！`);
-        } else {
-          const beforeGamble = gameState.invest;
-          gameState.invest = Math.round(gameState.invest * 0.1);
-          gameState.hearts = Math.max(0, gameState.hearts - 2);
-          resultLines.push(`💀 <strong>【ハイリスク勝負・大暴落！】</strong> 相場が急反転し、投資資産 ¥${beforeGamble}万 が <strong>¥${gameState.invest}万円（10分の1）</strong> に激減しました…！`);
-        }
+      const cashStake = gameState.cash > 0 ? Math.floor(gameState.cash * 0.5) : 0;
+      const totalStake = gameState.invest + cashStake;
+
+      if(totalStake <= 0){
+        warnFlag = true;
+        logItems.push({ level: 'warn', icon: '⚠️', text: `<strong>【取引不成立】</strong>証拠金として差し出せる資金が0円のため、レバレッジ取引ができませんでした。` });
+      } else if(gameState.gambleWins === 0 && gameState.turn <= 1){
+        gameState.gambleWins++;
+        warnFlag = true;
+        gameState.cash -= cashStake;
+        gameState.invest = Math.round(totalStake * 1.8);
+        logItems.push({
+          level: 'warn',
+          icon: '⚠️',
+          text: `<strong>【危険な成功体験（ビギナーズラック）】</strong><button type="button" class="inline-term-link" onclick="openDictTerm('レバレッジ')">📖 レバレッジとは？</button><br>投入した ¥${totalStake.toLocaleString()}万円 が一時的に <strong>¥${gameState.invest.toLocaleString()}万円</strong> に増えました。<br><span style="color:#b45309;font-weight:900">※注意：レバレッジは「てこの原理」で損失も数倍に膨らむ仕組みです。ここで調子に乗って続けると一度の急落で全財産と信用を失います！</span>`
+        });
       } else {
-        resultLines.push(`⚠️ 投資資金が足りずギャンブル勝負は見送りになりました。`);
+        coldShockTriggered = true;
+        const marginCallDebt = Math.max(450, Math.round(totalStake * 0.4));
+        gameState.invest = 0;
+        gameState.cash = gameState.cash - cashStake - marginCallDebt;
+        gameState.hearts = Math.max(0, gameState.hearts - 3);
+        gameState.creditBroken = true;
+        gameState.lostYears += 10;
+        gameState.laborRemaining = 12;
+
+        coldReceiptHtml = `
+          <div class="cold-receipt-box">
+            <div class="cold-receipt-header">【強制ロスカット・追証（おいしょう）発生通知】</div>
+            <div>取引種別　　：高倍率レバレッジ取引 <button type="button" class="inline-term-link" onclick="openDictTerm('レバレッジ')">📖 レバレッジとは？</button></div>
+            <div>評価損益　　：<strong>-${(totalStake + marginCallDebt).toLocaleString()}万円（元本全額喪失＋借金発生）</strong></div>
+            <div>投資口座残高：0円</div>
+            <div>追加請求額　：<strong>${marginCallDebt.toLocaleString()}万円</strong>（不足分の支払い義務が発生）</div>
+            <div style="margin-top:8px;color:#475569;font-size:12px">※てこの原理で倍率を上げた直後に相場が逆行し、預けたお金以上の損失（追証）が確定しました。</div>
+          </div>
+        `;
+        logItems.push({
+          level: 'danger',
+          icon: '🚨',
+          text: `<strong>【大損失・破綻危機】</strong>レバレッジ取引の急落により、投資資産が<strong>0円</strong>になり、さらに <strong>-¥${marginCallDebt.toLocaleString()}万円 の借金（追証）</strong>を背負いました！ <button type="button" class="inline-term-link" onclick="openDictTerm('追証（おいしょう）')">📖 追証とは？</button>`
+        });
       }
     }
   } else {
-    resultLines.push(`⏸️ 手札を使わずにこの10年を過ごしました。`);
+    logItems.push({ level: 'neutral', icon: '⏸️', text: `<strong>【行動：手札未使用】</strong>特別な対策カードは使わずにこの10年を過ごしました。` });
   }
 
-  gameState.cash += (jobOpt.inc - actualCost);
-  resultLines.push(`🧾 10年間の生活費・イベント支出：<strong>-¥${actualCost.toLocaleString()}万円</strong>`);
+  gameState.cash += (effInc - actualCost);
+  logItems.push({ level: 'neutral', icon: '🏠', text: `<strong>【生活費・イベント支出】</strong>10年間の生活費・出来事の支払い：<strong>-¥${actualCost.toLocaleString()}万円</strong>` });
 
   if(gameState.invest > 0 && ev.market > 1.0){
     const mRate = (ev.type === 'boom' && jobOpt.trait === 'founder') ? ev.market + 0.12 : ev.market;
     const beforeInv = gameState.invest;
     gameState.invest = Math.round(gameState.invest * mRate);
     const gain = gameState.invest - beforeInv;
-    resultLines.push(`📈 10年間の複利運用で投資資産が <strong>+¥${gain.toLocaleString()}万円</strong> 成長！`);
+    logItems.push({ level: 'plus', icon: '📈', text: `<strong>【複利の成長】</strong>10年間の長期運用により投資資産が <strong>+¥${gain.toLocaleString()}万円</strong> 育ちました！` });
   }
 
   if(gameState.cash < 0){
@@ -2811,41 +3245,149 @@ function playCard(idx){
       gameState.invest -= sellNeeded;
       gameState.cash += Math.round(sellNeeded / 1.25);
       gameState.hearts = Math.max(0, gameState.hearts - 1);
-      resultLines.push(`🚨 <strong>現金ショート！</strong> 生活防衛資金が足りず、投資資産を割安で強制売却（-¥${sellNeeded}万）し、安心度が❤️-1低下！`);
+      warnFlag = true;
+      logItems.push({ level: 'danger', icon: '⚠️', text: `<strong>【強制売却】</strong>現金が足りなくなったため、育てていた投資資産（-¥${sellNeeded}万）を途中で売却して支払いに充てました。` });
     }
     if(gameState.cash < 0){
+      coldShockTriggered = true;
+      gameState.creditBroken = true;
       gameState.hearts = Math.max(0, gameState.hearts - 2);
-      resultLines.push(`💸 <strong>借金・赤字転落！</strong> 現金がマイナス（¥${gameState.cash}万）になり破産寸前です！`);
+      if(gameState.laborRemaining === 0){
+        gameState.lostYears += 10;
+        gameState.laborRemaining = 12;
+      }
+      if(!coldReceiptHtml){
+        coldReceiptHtml = `
+          <div class="cold-receipt-box">
+            <div class="cold-receipt-header">【口座残高不足・支払遅延通知】</div>
+            <div>現在の現金残高：<strong>${gameState.cash.toLocaleString()}万円（赤字転落）</strong></div>
+            <div>信用情報状態　：延滞記録登録（新規ローン・クレジットカード利用停止）</div>
+            <div style="margin-top:6px;color:#475569;font-size:12px">※生活防衛資金の不足により、生活費の支払いが滞っています。</div>
+          </div>
+        `;
+      }
+      logItems.push({ level: 'danger', icon: '🚨', text: `<strong>【赤字・信用喪失】</strong>現金がマイナスになり、ブラックリスト登録（ローン・クレカ停止）と借金返済生活に入りました。` });
     }
-  } else if(gameState.cash >= 1000 && gameState.hearts < 5){
+  } else if(gameState.cash >= 1000 && gameState.hearts < 5 && !coldShockTriggered){
     gameState.hearts++;
-    resultLines.push(`✨ 生活防衛資金（現金1,000万以上）を確保しているため、安心度が❤️+1回復！`);
+    logItems.push({ level: 'plus', icon: '❤️', text: `<strong>【安心度回復】</strong>生活防衛資金（現金1,000万以上）があるため、心の余裕が ❤️+1 回復しました！` });
   }
 
   const afterTotal = gameState.cash + gameState.invest;
+  const totalDelta = afterTotal - beforeTotal;
+  const cashDelta = gameState.cash - beforeCash;
+  const investDelta = gameState.invest - beforeInvest;
+
   const stage = decadeFatePool[gameState.turn];
   gameState.historyLog.push({
     label: stage.decade,
     total: afterTotal,
-    delta: afterTotal - beforeTotal,
+    delta: totalDelta,
     event: ev.title,
     action: actionLabel
   });
 
   updateDashboard();
 
-  document.getElementById('resTitle').textContent = `🎉 ${stage.decade}の結果発表！`;
-  document.getElementById('resBody').innerHTML = resultLines.join('<br>');
-  document.getElementById('turnResult').style.display = 'block';
+  const playBox = document.getElementById('gamePlay');
+  const resBox = document.getElementById('turnResult');
+  const resTitle = document.getElementById('resTitle');
+  const resBadge = document.getElementById('resDangerBadge');
+  const resBody = document.getElementById('resBody');
+
+  // Determine overall turn safety status (Safe / Warn / Danger)
+  let statusLevel = 'safe';
+  if(coldShockTriggered || gameState.cash < 0 || gameState.hearts <= 1){
+    statusLevel = 'danger';
+  } else if(warnFlag || totalDelta < 0 || gameState.cash < 300){
+    statusLevel = 'warn';
+  }
+
+  resBox.className = `turn-result-box status-${statusLevel}`;
+  if(statusLevel === 'danger'){
+    resBadge.className = 'res-danger-pill danger';
+    resBadge.textContent = '🔴 危険・大ダメージ発生！';
+    resTitle.style.color = '#991b1b';
+    resTitle.textContent = `🚨 ${stage.decade}の結果：緊急事態発生`;
+  } else if(statusLevel === 'warn'){
+    resBadge.className = 'res-danger-pill warn';
+    resBadge.textContent = '🟡 注意・リスクあり';
+    resTitle.style.color = '#b45309';
+    resTitle.textContent = `⚠️ ${stage.decade}の結果：気をつけよう！`;
+  } else {
+    resBadge.className = 'res-danger-pill safe';
+    resBadge.textContent = '🟢 安全・順調ペース！';
+    resTitle.style.color = 'var(--green-dark)';
+    resTitle.textContent = `🎉 ${stage.decade}の結果：バッチリ安定！`;
+  }
+
+  const fmtDelta = (v) => `${v >= 0 ? '+' : ''}¥${v.toLocaleString()}万`;
+  const summaryHtml = `
+    <div class="res-summary-metrics">
+      <div class="res-metric-card">
+        <small>💵 現金の増減</small>
+        <strong style="color:${cashDelta >= 0 ? 'var(--green-dark)' : '#dc2626'}">${fmtDelta(cashDelta)}</strong>
+      </div>
+      <div class="res-metric-card">
+        <small>📈 投資の増減</small>
+        <strong style="color:${investDelta >= 0 ? 'var(--blue-dark)' : '#dc2626'}">${fmtDelta(investDelta)}</strong>
+      </div>
+      <div class="res-metric-card" style="background:${totalDelta >= 0 ? '#f0fdf4' : '#fef2f2'};border-color:${totalDelta >= 0 ? 'var(--green)' : '#dc2626'}">
+        <small>💰 合計資産の増減</small>
+        <strong style="color:${totalDelta >= 0 ? 'var(--green-dark)' : '#dc2626'}">${fmtDelta(totalDelta)}</strong>
+      </div>
+    </div>
+  `;
+
+  const logsHtml = `<div class="res-log-list">` + logItems.map(item => `
+    <div class="res-log-item ${item.level}">
+      <div class="res-log-icon">${item.icon}</div>
+      <div class="res-log-text">${item.text}</div>
+    </div>
+  `).join('') + `</div>`;
+
+  if(coldShockTriggered){
+    playBox.classList.add('cold-shock');
+    const laborHtml = gameState.laborRemaining > 0 ? `
+      <div class="debt-labor-box">
+        <div style="font-weight:900;font-size:14px;margin-bottom:4px">【不可逆ペナルティ：信用喪失と借金返済の単純作業】</div>
+        <div style="font-size:12.5px;line-height:1.6;color:#334155">
+          失った信用情報（ブラックリスト）はすぐには消えず、人生の<strong>10年間</strong>が借金返済の単純労働だけで過ぎていきます。<br>
+          次の年代へ進むには、以下の返済作業ボタンを12回押して返済を完了させてください。
+        </div>
+        <div class="labor-progress-wrap"><div class="labor-progress-bar" id="laborProgressBar"></div></div>
+        <div id="laborStatusText" style="font-size:12px;font-weight:900;margin-bottom:8px">返済作業進捗：0 / 12回完了（残り 12回）</div>
+        <button type="button" class="btn-labor" id="laborActionBtn" onclick="doDebtLabor()">日雇い・単純作業で返済する（+1回）</button>
+      </div>
+    ` : '';
+
+    resBody.innerHTML = summaryHtml + coldReceiptHtml + logsHtml + laborHtml + `
+      <div style="text-align:right;margin-top:14px">
+        <button class="btn" id="nextTurnBtn" style="background:#334155;color:#fff" onclick="nextTurn()" ${gameState.laborRemaining > 0 ? 'disabled' : ''}>
+          ${gameState.laborRemaining > 0 ? '返済作業が完了するまで進めません' : '次の10年へ進む ➔'}
+        </button>
+      </div>
+    `;
+  } else {
+    playBox.classList.remove('cold-shock');
+    resBody.innerHTML = summaryHtml + logsHtml + `
+      <div style="text-align:right;margin-top:12px">
+        <button class="btn btn-secondary" onclick="nextTurn()">次の10年へ進む ➔ 👆</button>
+      </div>
+    `;
+  }
+
+  resBox.style.display = 'block';
 }
 
 function nextTurn(){
+  if(gameState.laborRemaining > 0) return;
   gameState.turn++;
   document.getElementById('turnResult').style.display = 'none';
   gameState.selectedIdx = -1;
   const btn = document.getElementById('playBtn'); if(btn) btn.disabled = true;
 
-  if(gameState.cash <= -1500 || gameState.hearts <= 0){
+  if(gameState.cash <= -1200 || gameState.hearts <= 0){
     gameState.bankruptEarly = true;
     showResult();
     return;
@@ -2856,8 +3398,11 @@ function nextTurn(){
 }
 
 function showResult(){
-  document.getElementById('gamePlay').style.display = 'none';
-  document.getElementById('gameResult').style.display = 'block';
+  const playBox = document.getElementById('gamePlay');
+  playBox.style.display = 'none';
+  playBox.classList.remove('cold-shock');
+  const resScreen = document.getElementById('gameResult');
+  resScreen.style.display = 'block';
   
   const total = gameState.cash + gameState.invest;
   document.getElementById('resCash').textContent = `¥${gameState.cash.toLocaleString()}万円`;
@@ -2867,19 +3412,31 @@ function showResult(){
   let stars = '★★★☆☆', rank = '堅実バランス派', emoji = '🎊', headline = '70歳！人生のゴール到達！',
       comment = '現金と投資のバランスを保ちながら70歳に到達しました！';
 
-  if(gameState.bankruptEarly || gameState.cash < 0 || total < 1200){
-    stars = '★☆☆☆☆'; rank = '資金ショート・破産転落'; emoji = '💀';
-    headline = gameState.bankruptEarly ? '途中で資金ショート（破産）…！' : '老後資金が足りず大ピンチ…！';
-    comment = '手元の現金（生活防衛資金）の不足や、見栄の固定費・ハイリスク投資の失敗が重なり転落してしまいました。「まず現金で守りを作り、余剰資金で分散投資する」鉄則を思い出そう！';
-  } else if(total >= 8500 && gameState.hearts >= 4 && gameState.invest >= 3000){
+  if(gameState.bankruptEarly || gameState.cash < 0 || total < 1500){
+    resScreen.style.background = '#f1f5f9';
+    resScreen.style.borderColor = '#475569';
+    stars = '★☆☆☆☆'; rank = '資金ショート・信用喪失'; emoji = '📄';
+    headline = gameState.bankruptEarly ? '70歳を待たずに資金が底をつきました。' : '老後資金が不足した状態で70歳を迎えました。';
+    comment = `短期の一攫千金や現金不足により、生活基盤と社会的信用を失いました。${gameState.lostYears > 0 ? `借金返済のために人生の約${gameState.lostYears}年間を失い、` : ''}失った時間と信用は簡単には戻りません。まずは生活防衛資金を確保し、長期・分散でコツコツ育てる大切さを振り返りましょう。`;
+  } else if(total >= 9000 && gameState.hearts >= 4 && gameState.invest >= 3000 && !gameState.creditBroken){
+    resScreen.style.background = '#fff';
+    resScreen.style.borderColor = 'var(--line)';
     stars = '★★★★★'; rank = '伝説のマネーマスター'; emoji = '👑';
-    comment = 'お見事！生活防衛資金（現金）でピンチや暴落を耐え抜きつつ、長期投資の複利パワーを最大限に活かした理想の人生設計です！';
-  } else if(total >= 5500 && gameState.hearts >= 3){
+    comment = 'お見事！一攫千金の誘惑に乗らず、生活防衛資金（現金）でピンチや暴落を耐え抜きつつ、長期投資の複利パワーを最大限に活かした理想の人生設計です！';
+  } else if(total >= 5800 && gameState.hearts >= 3){
+    resScreen.style.background = '#fff';
+    resScreen.style.borderColor = 'var(--line)';
     stars = '★★★★☆'; rank = 'ゆとりの資産形成達人'; emoji = '🏆';
     comment = '素晴らしい！大きな赤字を出さずに着実に資産を育てられました。セカンドライフも安心の資金水準です！';
-  } else if(gameState.invest === 0){
-    stars = '★★☆☆☆'; rank = '超慎重な現金主義タイプ'; emoji = '🏦';
-    comment = '赤字は防ぎましたが、投資を一度も使わなかったためお金が働く（複利の）チャンスを逃しました。次は生活防衛資金を残しつつ投資カードも試してみよう！';
+  } else if(gameState.invest === 0 || total < 2500){
+    resScreen.style.background = '#fff';
+    resScreen.style.borderColor = 'var(--line)';
+    stars = '★★☆☆☆';
+    rank = gameState.invest === 0 ? '超慎重な現金主義タイプ' : 'ギリギリ完走・老後不安タイプ';
+    emoji = '🏦';
+    comment = gameState.invest === 0
+      ? '赤字は防ぎましたが、投資を一度も使わなかったためお金が働く（複利の）チャンスを逃しました。次は生活防衛資金を残しつつ堅実な積立投資も試してみよう！'
+      : '70歳まで完走しましたが、物価上昇に対して老後資金がやや心もとない結果になりました。固定費削減や長期積立を組み合わせてみよう！';
   }
 
   document.getElementById('endEmoji').textContent = emoji;
@@ -2930,7 +3487,7 @@ function renderLifeTurningPointGraph(){
   }
 
   const zeroY = getY(0);
-  const zeroLine = minV < 0 ? `<line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#d63031" stroke-width="1.5" stroke-dasharray="4 3" />` : '';
+  const zeroLine = minV < 0 ? `<line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" />` : '';
 
   let pathD = '';
   let dotsHtml = '';
@@ -2940,16 +3497,16 @@ function renderLifeTurningPointGraph(){
 
     const isBest = (i > 0 && d === bestTurn);
     const isWorst = (i > 0 && d === worstTurn && worstTurn.delta < bestTurn.delta);
-    const dotColor = isBest ? '#10b981' : (isWorst ? '#ef4444' : '#8b5cf6');
+    const dotColor = isBest ? '#10b981' : (isWorst ? '#475569' : '#8b5cf6');
     const r = (isBest || isWorst) ? 8 : 5;
 
     dotsHtml += `<circle cx="${x}" cy="${y}" r="${r}" fill="${dotColor}" stroke="#fff" stroke-width="2" />`;
     dotsHtml += `<text x="${x}" y="${padT + gH + 22}" text-anchor="middle" class="chart-axis-text">${d.label}</text>`;
 
     if(isBest){
-      dotsHtml += `<text x="${x}" y="${Math.max(16, y - 12)}" text-anchor="middle" fill="#065f46" font-size="11" font-weight="900">🌟神判断</text>`;
+      dotsHtml += `<text x="${x}" y="${Math.max(16, y - 12)}" text-anchor="middle" fill="#065f46" font-size="11" font-weight="900">🌟最良の選択</text>`;
     } else if(isWorst){
-      dotsHtml += `<text x="${x}" y="${Math.min(padT + gH - 6, y + 18)}" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="900">💥ピンチ</text>`;
+      dotsHtml += `<text x="${x}" y="${Math.min(padT + gH - 6, y + 18)}" text-anchor="middle" fill="#334155" font-size="11" font-weight="900">📉最大の転機</text>`;
     }
   });
 
@@ -2964,370 +3521,417 @@ function renderLifeTurningPointGraph(){
 }
 
 function restartSlotGame(){
+  const resScreen = document.getElementById('gameResult');
+  if(resScreen){
+    resScreen.style.background = '#fff';
+    resScreen.style.borderColor = 'var(--line)';
+  }
   startSlotSpinning();
 }
 
-/* 3. QUIZ (25 QUESTIONS FULLY EXPANDED) */
+/* 3. QUIZ */
 const quizThemes = [
-  { id: 'tax', title: '🏛️ お金の基本・社会保障と税金', desc: '全5問：手取り、控除、高額療養費、雇用保険、住民税など' },
-  { id: 'invest', title: '📈 投資の基本・株式投資とNISA', desc: '全5問：株のリスク、投資信託、NISA非課税、配当金、積立' },
-  { id: 'compound', title: '🌱 お金の増やし方・複利効果', desc: '全5問：単利と複利、72の法則、長期・積立・分散、インフレ' },
-  { id: 'budget', title: '⚖️ 家計管理・生活費と投資', desc: '全5問：先取り貯金、生活防衛資金、固定費見直し、資金配分' },
-  { id: 'credit', title: '🛡️ 注意点・クレジットカードと契約', desc: '全5問：リボ払い、18歳成人、クーリング・オフ、投資詐欺' }
+  {
+    id: 'tax_salary', title: '給与明細・税金・インフレ', icon: '💼', color: '#3b82f6', bg: '#e0eeff', desc: '額面と手取りの違い、住民税や物価上昇の基本',
+    questions: [
+      { q: '給与明細の「額面（総支給額）」から引かれるものに当てはまらないのはどれ？', opts: ['所得税・住民税', '健康保険料・厚生年金保険料', '毎月のスマホ通信料金'], ans: 2, easy: '会社が天引きするのは法律で決まった「税金」と「社会保険料」だけです。個人のスマホ代は引かれません。', exTitle: '📊 月収25万円の手取りイメージ', exBody: '額面 25万円 − 税金・保険料 約5万円 ＝ 手取り 約20万円', key: '実際に自由に使えるお金は「手取り額」で計算しよう！' },
+      { q: '新卒1年目は給料から引かれていなかったのに、2年目の6月から急に天引きが始まる税金はどれ？', opts: ['住民税（じゅうみんぜい）', '消費税', '自動車税'], ans: 0, easy: '住民税は「前年の1月〜12月の所得」に対して計算され、翌年6月から天引きが始まります。', exTitle: '📅 2年目の6月ショックに注意！', exBody: '1年目は前年収入がないため0円 → 2年目6月から毎月約1万円〜1.5万円が引かれます。', key: '2年目から手取りが少し減ることを知っておくと安心！' },
+      { q: '物価が毎年2%ずつ上がる「インフレ」が10年続いたとき、銀行の普通預金（金利0.1%）に100万円を預けたままだと実質的な価値はどうなる？', opts: ['モノの値段が上がるため、買える量が減り実質目減りする', '利息がたくさんついて買える量が増える', '100万円のままなので価値は1ミリも変わらない'], ans: 0, easy: '通帳の数字は「100万円」のままでも、周りの商品の値段が約122万円分に上がると、同じ100万円では買えるものが減ってしまいます。', exTitle: '🍔 100万円で買えるハンバーガーの数', exBody: 'インフレ前：1個500円なら2,000個 → 物価上昇後：1個610円なら約1,639個に減少！', key: '現金100%で持ち続けることも「インフレに弱い」というリスクがある！' },
+      { q: '会社員が毎月納める「厚生年金」や「健康保険」の保険料は、誰が負担している？', opts: ['全額を自分の給料から支払っている', '会社と本人が半分ずつ（労使折半）負担している', '国が全額無料で肩代わりしている'], ans: 1, easy: '会社員（第2号被保険者）の社会保険料は、実は会社が半分を負担してくれています！', exTitle: '🤝 会社員の隠れたメリット', exBody: 'たとえば保険料が合計4万円なら、2万円は会社が負担し、給与天引きは2万円で済みます。', key: '会社員は保険料の半分を会社が払ってくれる手厚い仕組みがある！' },
+      { q: '1年間の収入から経費や控除を差し引いて、自分の所得税を確定させる手続きを何という？', opts: ['年末調整・確定申告', 'クーリング・オフ', '住民票の異動'], ans: 0, easy: '会社員は会社が「年末調整」を行い、フリーランスや副業収入がある人は自分で「確定申告」を行います。', exTitle: '🧾 払いすぎた税金が戻ることも！', exBody: '医療費がたくさんかかった年やふるさと納税をしたときは確定申告で税金が還付されます。', key: '税金の仕組みを知っていると、払いすぎを取り戻すことができる！' }
+    ]
+  },
+  {
+    id: 'invest_nisa', title: '投資・NISA・分散のしくみ', icon: '🌱', color: '#26996b', bg: '#dff7ec', desc: '複利・ドルコスト平均法・NISAの非課税メリット',
+    questions: [
+      { q: '利益に利息がつき、さらにその利息にも利息がついて雪だるま式に増える仕組みを何という？', opts: ['単利（たんり）', '複利（ふくり）', '手数料（てすうりょう）'], ans: 1, easy: 'アインシュタインが「人類最大の発明」と呼んだとも言われる、長期投資最大の味方です。', exTitle: '⛄ 100万円を年5%で30年運用した場合', exBody: '単利：250万円（毎年5万ずつ） vs 複利：約432万円（＋182万円もの差！）', key: '「時間」を味方につけるほど複利のパワーは大きくなる！' },
+      { q: '投資の「分散投資」の考え方として最も適切なものはどれ？', opts: ['1つの人気企業の株だけに全財産を集中させる', '国・地域や資産の種類を分けて、値下がりリスクを和らげる', '毎日同じ銘柄を売ったり買ったり繰り返す'], ans: 1, easy: '「卵を1つのカゴに盛るな」という格言の通り、複数の国や企業に分けておくことで1社が倒産しても全滅を防げます。', exTitle: '🧺 インデックスファンドの仕組み', exBody: '1本の投資信託を買うだけで、世界の数百〜数千社に自動分散投資ができます。', key: '「長期・積立・分散」が初心者にとって王道のスタイル！' },
+      { q: '毎月「決まった金額（例：毎月1万円）」を買い続けると、価格が高いときは少なく、安いときは多くの口数を買える手法を何という？', opts: ['ドルコスト平均法', '一点集中買い', '信用レバレッジ取引'], ans: 0, easy: '価格が下がった暴落時ほど「バーゲンセール」のようにたくさん口数を仕込めるため、平均購入単価を下げられます。', exTitle: '🍎 毎月1,000円でリンゴを買う例', exBody: '1個500円なら2個、暴落して1個200円なら5個買える！回復したときに利益が出やすい！', key: '価格の上下に一喜一憂せず機械的に買い続けるのがコツ！' },
+      { q: '国の非課税制度「NISA（ニーサ）」を使う最大のメリットはどれ？', opts: ['投資で得た利益にかかる約20%の税金が0円（非課税）になる', '元本割れしたら国が必ず全額補償してくれる', '銀行の普通預金の金利が10%になる'], ans: 0, easy: '通常は利益の20.315%が税金で引かれますが、NISA口座なら利益がまるごと自分のものになります。', exTitle: '💰 利益が100万円出た場合の手取り比較', exBody: '通常の口座：約79.7万円（約20.3万円が税金） vs NISA口座：100万円まるごと！', key: 'NISAは税金がゼロになる制度であり、元本保証ではない点も理解しよう！' },
+      { q: '投資信託を選ぶとき、長期運用で成績に大きく影響するため「できるだけ低いもの」を選ぶべきコストは？', opts: ['信託報酬（しんたくほうしゅう・保有中の管理手数料）', '解約違約金', '口座開設手数料'], ans: 0, easy: '信託報酬は持っている間ずっと毎日少しずつ差し引かれる手数料です。年0.1%と年1.5%では20年後に大きな差になります。', exTitle: '🏷️ 手数料の差は確実なマイナス', exBody: '運用成績は予測できなくても、手数料の安さは買う前から100%確実に選べます。', key: 'つみたて投資枠の対象商品は手数料が低いものに厳選されている！' }
+    ]
+  },
+  {
+    id: 'credit_scam', title: 'クレカ・ローン・詐欺防衛', icon: '💳', color: '#ff6b8b', bg: '#ffe3ea', desc: '18歳成人で狙われるリボ払いやSNS投資詐欺の罠',
+    questions: [
+      { q: '毎月いくら買い物しても「毎月の支払額が一定（例：毎月5,000円）」になるが、年15%前後の高い手数料がかかり残高が減りにくい支払い方法は？', opts: ['リボ払い（リボルビング払い）', '1回払い', 'デビットカード払い'], ans: 0, easy: '毎月の支払額が小さく見えるため使いすぎてしまい、利息ばかり払って元本がなかなか減らない「リボ地獄」に陥りやすい仕組みです。', exTitle: '⚠️ 30万円をリボ払い（年利15%・月1万返済）した場合', exBody: '返済期間は約3年3ヶ月かかり、利息だけで約8万円も余計に支払うことに！', key: 'クレジットカードは原則「1回払い」で使い、初期設定がリボになっていないか確認！' },
+      { q: '18歳になり成人になると、親の同意なしで契約できるようになる一方で失われる権利はどれ？', opts: ['未成年者取消権（みせいねんしゃとりけしけん）', '選挙権', 'パスポートの申請権'], ans: 0, easy: '17歳までは親の同意なく結んだ高額契約を取り消せましたが、18歳からは「大人として自己責任」になり簡単には取り消せなくなります。', exTitle: '🔞 18歳・19歳を狙う悪質商法が急増！', exBody: '「誰でも稼げる情報商材」「エステの長期契約」などは18歳になった瞬間から狙われます。', key: 'その場で即決せず、怪しいと思ったら消費者ホットライン「188」へ相談！' },
+      { q: 'SNSのDMで「絶対に元本保証で月利10%儲かる投資グループに招待します！」と誘われた。正しい判断は？', opts: ['100%詐欺なのでブロックして無視する', '少額なら安全そうなので振り込んでみる', '友達も誘って一緒に参加する'], ans: 0, easy: 'プロの投資家でも年利5〜7%が目安です。「絶対儲かる」「元本保証で高利回り」は金融商品取引法でも禁止されている典型的な詐欺の手口です。', exTitle: '🚨 もし月利10%が本当なら…', exBody: '100万円が10年で約92億円になる計算！そんなうまい話を他人に教えるはずがありません。', key: '「絶対儲かる」「あなただけに教える」はすべて詐欺と断定しよう！' },
+      { q: '銀行口座のキャッシュカードや通帳を「アルバイト代を渡すから売ってほしい（貸してほしい）」と頼まれた。どうなる？', opts: ['犯罪（詐欺罪や犯罪収益移転防止法違反）になり、自分も逮捕・口座凍結される', '使っていない口座ならお小遣い稼ぎになる', '名義変更すれば問題ない'], ans: 0, easy: '口座の売買・譲渡は重大な犯罪です。一度ブラックリストに載ると、将来すべての銀行で口座が作れなくなり給料の受け取りすら困難になります。', exTitle: '🚫 闇バイト・口座売買の末路', exBody: '数万円の報酬と引き換えに、前科がつき一生銀行口座やクレジットカードが使えなくなります。', key: '自分名義の口座・スマホ・クレカは絶対に他人に渡してはいけない！' },
+      { q: '住宅ローンや自動車ローンを組むとき、返済額がふくらむ一番の原因になるのは？', opts: ['金利が高く、返済期間が長いこと', '頭金を多く入れること', '繰り上げ返済をすること'], ans: 0, easy: 'ローンは「借りたお金＋利息」を返す仕組みです。金利が高いほど総返済額は大きく増えます。', exTitle: '🏠 借入の鉄則', exBody: '教育ローンや住宅ローンなど「未来の収入につながる借入」と「浪費のための借入」を区別しよう。', key: '借金をする前に「総返済額はいくらになるか」を必ず計算しよう！' }
+    ]
+  },
+  {
+    id: 'social_guard', title: '社会保障・保険・ピンチの備え', icon: '🛡️', color: '#8b5cf6', bg: '#ede9fe', desc: '高額療養費・雇用保険・公的年金の安心メカニズム',
+    questions: [
+      { q: '大病やケガで1ヶ月の医療費が100万円かかったとき、自己負担の上限額（約8〜9万円など）を超えた分が払い戻される公的制度は？', opts: ['高額療養費制度（こうがくりょうようひせいど）', '失業手当', '児童手当'], ans: 0, easy: '日本の公的医療保険には強力なセーフティネットがあり、100万円請求されても実際の自己負担は数万円で済みます。', exTitle: '🏥 医療費100万円のリアルな支払い', exBody: '窓口3割負担（30万円）→ 高額療養費制度適用後：約87,430円！（約21万円戻ってくる）', key: 'この制度を知っていれば、過剰な民間医療保険に入りすぎるのを防げる！' },
+      { q: '会社員が業務外の病気やケガで4日以上仕事を休み、給料が出ないときに健康保険から支給されるお金は？', opts: ['傷病手当金（しょうびょうてあてきん）', '育児休業給付金', '老齢基礎年金'], ans: 0, easy: 'お給料の約3分の2が最長1年6ヶ月間支給されるため、療養中の生活費を支えてくれます（自営業の国民健康保険には原則ありません）。', exTitle: '🛌 月給24万円の会社員が1ヶ月休職した場合', exBody: '給料が0円になっても、傷病手当金として約16万円が支給されます！', key: '会社員には給料の約2/3を守る「傷病手当金」という強い味方がある！' },
+      { q: '日本の公的年金制度で受け取れる年金は、老後の「老齢年金」以外にあと2つある。それは何と何？', opts: ['障害年金と遺族年金', '教育年金と旅行年金', '住宅年金と車検年金'], ans: 0, easy: '年金は「老後」だけでなく、若いときに重い病気やケガで働けなくなったときの「障害年金」、一家の働き手が亡くなったときの「遺族年金」という保険の役割も持っています。', exTitle: '☂️ 年金は3つのリスクに備える保険', exBody: '①長生きリスク（老齢） ②障害リスク（障害） ③万が一の死亡リスク（遺族）', key: '年金未納のままだと、万が一のときに障害年金も受け取れなくなる！' },
+      { q: '投資を始める前に、まず銀行の普通預金などに確保しておくべき「生活防衛資金」の目安はどれくらい？', opts: ['毎月の生活費の3ヶ月〜6ヶ月分（会社員）', '100円だけあれば十分', '生活費の50年分'], ans: 0, easy: '急な病気や失業、株価の暴落が起きたときでも、投資している株を慌てて売らずに生活できる現金クッションが必要です。', exTitle: '🛟 毎月15万円で暮らす人の防衛資金目安', exBody: '15万円 × 3〜6ヶ月 ＝ 45万円〜90万円をまず現金で貯めてから投資スタート！', key: '「守りの現金」があって初めて「攻めの投資」が安心して続けられる！' },
+      { q: '20歳になって学生で収入がないため国民年金保険料を払えないとき、絶対にやってはいけないことは？', opts: ['何も手続きせず未納のまま放置すること', '学生納付特例制度を申請すること', '親に相談して立て替えてもらうこと'], ans: 0, easy: '「学生納付特例制度」を申請すれば、在学中の支払いが猶予され、その期間中の万が一の障害年金もしっかり保障されます。', exTitle: '🎓 学生納付特例の手続きはスマホでも可能！', exBody: '未納放置＝無保険状態。申請して猶予＝保障あり＋10年以内なら後から追納もできる！', key: '払えないときは放置せず「免除・猶予の申請」をすれば守られる！' }
+    ]
+  },
+  {
+    id: 'life_career', title: 'ライフプラン・働き方・お金の選択', icon: '🏡', color: '#f97316', bg: '#ffedd5', desc: '固定費の見直し・人生の3大資金・ライフ設計',
+    questions: [
+      { q: '人生で特に大きなお金がかかる「人生の3大資金」と呼ばれる3つは、住宅資金・教育資金とあと1つは何？', opts: ['老後資金', 'ブランド品購入資金', '海外旅行資金'], ans: 0, easy: '「住宅・教育・老後」の3つは数千万円単位のお金が動くため、早いうちから計画的に準備することが大切です。', exTitle: '🗻 人生の3大資金の目安', exBody: '住宅（約3,000〜4,000万）・教育（約1,000〜2,000万）・老後（約2,000万〜）', key: '3大資金すべてを現金だけで用意するのは大変だからこそ長期投資が役立つ！' },
+      { q: '毎月の家計を見直して貯金を増やしたいとき、一番最初に手をつけるべき効果が高い方法は？', opts: ['家賃・スマホ代・サブスクなどの「固定費」を下げる', '毎日10円安いもやしを探してスーパーを3軒ハシゴする', '食費を削って1日1食にする'], ans: 0, easy: '食費の節約は毎日ガマンが必要ですが、スマホを格安SIMに変えたり不要なサブスクを解約する「固定費削減」は一度やれば毎月ずっと自動で貯金が増えます。', exTitle: '✂️ 固定費ダイエットの威力', exBody: 'スマホ代-5,000円 ＋ サブスク-3,000円 ＝ 毎月8,000円（10年で96万円）が自動で浮く！', key: 'ストレスなくお金を貯めるなら「変動費より先に固定費」を見直そう！' },
+      { q: '手取り月収20万円の人が一人暮らしを始める際、無理なく貯金もできる「家賃の目安」は手取りの何割以内と言われる？', opts: ['約3割以内（6万円前後まで）', '約7割（14万円）', '手取り全額（20万円）'], ans: 0, easy: '家賃は毎月必ず出ていく最大の固定費です。手取りの3割を超えると食費や交際費、貯金の余裕が一気になくなります。', exTitle: '🏠 手取り20万円の家賃バランス', exBody: '家賃6万 ＋ 食費・光熱費・通信費8万 ＋ 自由費3万 ＋ 先取り貯金3万 ＝ 20万円', key: '最初の部屋選びで家賃を抑えることが、その後の貯蓄スピードを決める！' },
+      { q: 'お金を確実に貯める人が実践している「先取り貯金（さきどりちょきん）」とはどんな方法？', opts: ['給料が入ったら、使う前にまず貯金・投資分を別口座へ移し、残りで生活する', '月末に余ったお金があれば貯金箱に入れる', 'ボーナスが出たら全額使ってから考える'], ans: 0, easy: '「余ったら貯金しよう」と思うと人はあるだけ使ってしまいます。最初に自動で別口座へ移す仕組み化が最強です。', exTitle: '🐷 先取りの黄金ルール', exBody: '収入 − 貯蓄 ＝ 支出（使うお金）の順番にするだけで誰でも自然と貯まる！', key: '意志の力に頼らず「自動振替・自動積立」の仕組みを作ろう！' },
+      { q: '会社員とフリーランス（個人事業主）のお金の仕組みの違いとして正しいものはどれ？', opts: ['フリーランスは有給休暇・退職金・傷病手当金がない分、自分で備える必要がある', 'フリーランスは税金を一切払わなくてよい', '会社員は全員必ず副業が禁止されている'], ans: 0, easy: 'フリーランスは働き方の自由度が高く頑張り次第で収入を伸ばせますが、社会保障や退職金が手薄なため、iDeCoや小規模企業共済などで自分で守りを作る必要があります。', exTitle: '⚖️ 働き方による守りの違い', exBody: '会社員：厚生年金・傷病手当金あり ／ フリーランス：国民年金のみ・自分で上乗せが必要', key: '自分の働き方に合わせて「足りない保障」を補うのがマネープランの基本！' }
+    ]
+  }
 ];
 
-const quizMasterData = {
-  tax: [
-    { q: '1. 給与明細で「額面給与」から引かれる「控除」。主に何が含まれている？', opts: ['家賃と電気代', '税金（所得税・住民税）と社会保険料', '会社のランチ代'], a: 1, easy: '「額面給料」から法律で決まった税金・社会保険料が引かれた残りが「手取り」です。', example: '💡 額面22万の場合、約4.5万が引かれ手取りは約17.5万になります。', key: '📌 額面 − (税金 ＋ 社会保険料) ＝ 使える手取り！' },
-    { q: '2. 1ヶ月の医療費が高額になったとき、一定の上限を超えた分が戻ってくる国の制度は？', opts: ['高額療養費制度', '確定申告手当', '医療費全額無料制度'], a: 0, easy: '病院に払うお金が高くなっても、年収に応じた上限を超えた分は国が補填してくれます。', example: '💡 100万円の医療費でも、自己負担は約8万〜9万円程度で済む場合があります！', key: '📌 急な大病でも慌てず高額療養費制度を申請しよう！' },
-    { q: '3. 会社を辞めて転職活動をしている間、生活費をサポートしてくれる公的保険は？', opts: ['労災保険', '雇用保険（基本手当・失業保険）', '厚生年金'], a: 1, easy: '働く人が入る雇用保険から、再就職までの期間、給与の約5〜8割の手当が支給されます。', example: '💡 突然の退職でも次の準備をするための大切なセーフティネットです。', key: '📌 働く人はみんな雇用保険で守られている！' },
-    { q: '4. 「年末調整」や「確定申告」をする主な目的はどれ？', opts: ['会社にお金を寄付するため', '1年間納めた税金の過不足を正しく計算・精算するため', '銀行口座を作るため'], a: 1, easy: '毎月仮で引かれていた税金を年末に正しく計算し直し、納めすぎた税金を返してもらう手続きです。', example: '💡 保険料控除などを申請すると数万円が手元に戻ってくることがあります！', key: '📌 控除をしっかり申請して納めすぎた税金を取り戻そう！' },
-    { q: '5. 住民税に関する説明として正しいものはどれ？', opts: ['何歳でも全員同じ金額を払う', '前年の所得（収入）に応じて金額が決まり翌年支払う', '買い物をするたびにレジで払う'], a: 1, easy: '住民税は「前年の収入」に応じて計算され、社会人2年目から給料から引き落とされ始めます。', example: '💡 社会人2年目は1年目より手取りが減ったように感じることがあるので注意！', key: '📌 住民税は前年の収入に応じて後からやってくる！' }
-  ],
-  invest: [
-    { q: '1. 株式投資の「メリット」と「リスク」の組み合わせとして正解はどれ？', opts: ['メリット:値上がり益 / リスク:元本割れ', 'メリット:絶対に損しない / リスク:なし', 'メリット:国が保証 / リスク:利息ゼロ'], a: 0, easy: '企業成長により利益を狙えますが、株価変動により買った値段を下回るリスクがあります。', example: '💡 1,000円の株が800円になると200円の損（元本割れ）になります。', key: '📌 投資には必ず元本割れリスクがある！' },
-    { q: '2. 1つの商品でたくさんの会社にまとめて分散投資できる詰め合わせ商品は？', opts: ['定期預金', '投資信託（ファンド）', '暗号資産'], a: 1, easy: '投資信託はプロがたくさんの会社に小分けして投資してくれる「詰め合わせパック」です。', example: '💡 100円から世界中の企業にまとめて分散投資できます。', key: '📌 1社だけに賭けず投資信託で分散するのが基本！' },
-    { q: '3. NISA（ニーサ）制度の最大のメリットは？', opts: ['必ず利益が2倍になる', '通常約20%かかる投資の利益への税金が0円（非課税）になる', '国からお小遣いがもらえる'], a: 1, easy: '通常、投資の増えた分には20.315%の税金がかかりますが、NISAなら全額手元に残ります。', example: '💡 10万円増えた場合、通常は2万円減りますがNISAなら10万円まるまる手元に！', key: '📌 NISAは税金が得になる国の非課税制度！' },
-    { q: '4. 毎月同じ金額でコツコツ買い続ける「ドルコスト平均法」の効果は？', opts: ['安い時に多く、高い時に少なく買えて平均単価が抑えられる', '株価の暴落を100%防げる', '手数料がゼロになる'], a: 0, easy: '価格に関わらず「毎月1万円分」など定額で買い続けることで購入単価を平滑化できます。', example: '💡 値下がり期は安くたくさん買えるため、将来の値上がりで利益が出やすくなります。', key: '📌 時間を味方につけて定額購入を続けよう！' },
-    { q: '5. 株を持っている企業から、業績に応じて還元される現金のお返しを何という？', opts: ['利息', '配当金（はいとうきん）', 'キャッシュバック'], a: 1, easy: '企業が儲かった利益の一部を株主に還元するのが「配当金」です。', example: '💡 配当利回り3%なら、10万円分の株で年間約3,000円がもらえます。', key: '📌 企業の成長と一緒に配当金を受け取る楽しみがある！' }
-  ],
-  compound: [
-    { q: '1. 「複利（ふくり）」の説明として正しいものはどれ？', opts: ['元本だけ利息がつくこと', '元本についた利息にもさらに利息がつくこと', '利息が途中でゼロになること'], a: 1, easy: '複利はお金がお金を産む仕組み。「雪だるま式」に増えるのが特徴です。', example: '💡 100万円が5%増えて105万になると、翌年は105万に対して5%の利息がつきます！', key: '📌 時間が経つほど複利のパワーは絶大になる！' },
-    { q: '2. 複利でお金が「2倍」になる年数がすぐわかる便利な計算式「72の法則」はどれ？', opts: ['72 × 金利', '72 ÷ 金利', '72 ＋ 金利'], a: 1, easy: '72を想定利回りで割ると、何年で資産が2倍になるかがすぐ計算できます。', example: '💡 年利4%なら、72 ÷ 4 ＝ 約18年でお金が2倍になります！', key: '📌 72 ÷ 利回り ＝ 2倍になるまでの年数！' },
-    { q: '3. 資産運用の3大原則「長期・積立・◯◯」。最後の1つは？', opts: ['集中', '一括', '分散'], a: 2, easy: '「長期・積立・分散」の3つを揃えることが、リスクを抑えて資産を育てる鉄則です。', example: '💡 地域の分散・資産種類の分散・購入時期の分散を心がけよう。', key: '📌 長期・積立・分散でリスクを賢く抑えよう！' },
-    { q: '4. インフレ（物価上昇）が続くと、銀行の現金貯金の価値はどうなる？', opts: ['価値が上がる', '価値が下がる（実質減る）', '全く変わらない'], a: 1, easy: 'モノの値段が上がると、同じ100円で買える量が減るため、現金の価値は実質下がります。', example: '💡 100円で買えていたパンが150円になると、100円玉の価値が目減りしたのと同じ！', key: '📌 貯金だけだとインフレで購買力が下がるリスクがある！' },
-    { q: '5. 「リスクが高い商品ほど、期待できるリターンも高い」この関係を何という？', opts: ['ハイリスク・ハイリターン', 'ローリスク・ハイリターン', 'ノーリスク・ハイリターン'], a: 0, easy: '金融の世界に「ノーリスクで大儲け」は絶対にありません。高いリターンには相応のリスクがあります。', example: '💡 大きく増える可能性がある商品は、大きく減る可能性もセットです。', key: '📌 ローリスク・ハイリターンをうたう話は100%詐欺！' }
-  ],
-  budget: [
-    { q: '1. 毎月の給料から最初にお金を貯金・投資に回す手法を何という？', opts: ['残ったら貯金', '先取り貯金（投資）', '全額使い切り'], a: 1, easy: '給料が入ったらまず貯蓄分を別口座に移し、残ったお金で生活するのが確実に貯まるコツです。', example: '💡 20万円の手取りから先に3万円を引いて、残り17万円で暮らす習慣を作ろう！', key: '📌 貯めるコツは「使って残った分」ではなく「先取り」！' },
-    { q: '2. 急な病気や失業に備えて、現金で確保しておくべき「生活防衛資金」の目安は？', opts: ['1日分', '生活費の3〜6ヶ月分', '10年分'], a: 1, easy: '万が一の事故や転職時も安心できるように、生活費の3〜6ヶ月分はすぐ出せる現金で残します。', example: '💡 毎月15万円で暮らす人なら、45万〜90万円は預金に残して残りを投資へ。', key: '📌 投資の前にまずは3〜6ヶ月分の生活防衛資金！' },
-    { q: '3. 毎月のお金の節約で、一番効果が大きくて持続しやすいのはどれ？', opts: ['食費を限界まで削る', 'スマホ代やサブスクなどの「固定費」を見直す', '電気をこまめに消す'], a: 1, easy: '毎月自動でかかる固定費（格安SIMへの変更、不要なサブスク解約）は一度見直せばずっと節約できます。', example: '💡 スマホ代を月8,000円から2,000円に下げれば、年間7.2万円の節約！', key: '📌 節約はガマンする食費より「固定費の見直し」から！' },
-    { q: '4. 理想的な収入の使い道として、よく推奨される「50:30:20の法則」の「20」は？', opts: ['趣味・遊興費', '生活必需費', '貯金・投資（将来の備え）'], a: 2, easy: '手取りの50%を生活費、30%を欲しいものや趣味、20%を将来のための貯金・投資に充てる考え方です。', example: '💡 手取り20万円なら、10万が生活費、6万が趣味、4万が貯蓄・投資。', key: '📌 貯蓄・投資の目標ラインは手取りの20%！' },
-    { q: '5. 使う時期が「3年以内」の近いお金の管理場所として最も適しているのは？', opts: ['値動きの激しい個別株', '安全性の高い銀行預金', '暗号資産'], a: 1, easy: '数年以内に使う予定が決まっているお金は、元本割れしない預金で守るのが鉄則です。', example: '💡 旅行代や引っ越し費用などは株式投資に回さず現金で置いておこう。', key: '📌 使う時期が近いお金は元本保証の預金で守る！' }
-  ],
-  credit: [
-    { q: '1. クレジットカードの「リボ払い（リボルビング払い）」が危険とされる理由は？', opts: ['ポイントが貯まらないから', '毎月の返済額は一定だが高額な手数料（年約15%）がかかり残高が減りにくいから', 'お店で使えないから'], a: 1, easy: 'いくら買い物をしても毎月の支払いが一定に見えますが、裏で非常に高い利息が膨らみ続けます。', example: '💡 20万円買っても月5千円返済だと、手数料だけで数万円取られることになります！', key: '📌 リボ払いは手数料が非常に高いため絶対に避けよう！' },
-    { q: '2. 18歳成人の法律上の大きな変化として正しいものはどれ？', opts: ['親の同意なしで一人でローンやクレジットカードの契約ができる（自己責任）', 'お酒やタバコが解禁される', '税金が免除される'], a: 0, easy: '18歳になると親の同意なしで契約できるようになりますが、騙されても簡単に解約できなくなります。', example: '💡 契約の責任はすべて自分にかかってくるため、慎重な判断が必要です。', key: '📌 18歳成人は自由と同時に「自己責任」が発生する！' },
-    { q: '3. 強引な勧誘等で契約してしまっても、一定期間内なら無条件で解約できる権利は？', opts: ['クーリング・オフ制度', 'リセット保証', 'ワンタップキャンセル'], a: 0, easy: '訪問販売や強引な勧誘で契約した場合、8日以内など指定期間内なら書面等で契約を無効にできます。', example: '💡 困ったときは188（消費者ホットライン）にすぐ相談しよう！', key: '📌 怪しい契約はクーリング・オフと188へ相談！' },
-    { q: '4. SNSで「SNSで知り合った人から必ず儲かる投資グループに誘われた」時の正しい対処は？', opts: ['すぐに送金して参加する', '絶対に払わず無視・ブロックし信頼できる大人や警察に相談する', '友達を誘う'], a: 1, easy: 'SNSやマッチングアプリを通じた「SNS投資詐欺」が急増しています。「絶対儲かる」は詐欺です。', example: '💡 見知らぬ人からの投資の勧誘は100%詐欺だと疑おう！', key: '📌 SNSでの「必ず儲かる投資話」は100%詐欺！' },
-    { q: '5. クレジットカードの支払いやスマホ本体の分割払いを遅延すると記録される情報は？', opts: ['検索履歴', '信用情報（クレジットヒストリー）', '学校の通知表'], a: 1, easy: '支払いを遅延すると「指定信用情報機関」に記録が残り、将来ローンが組めなくなります。', example: '💡 スマホの分割代金をうっかり滞納すると将来住宅ローンが組めなくなることも！', key: '📌 支払い期日は絶対に守って信用情報を守ろう！' }
-  ]
-};
-
-let quizState = { currentThemeId: '', questions: [], currentIndex: 0, score: 0, streak: 0, answered: false };
+let curTheme = null, curQIdx = 0, quizScore = 0, quizStreak = 0, quizAnswered = false;
+let themeScores = {};
 
 function initQuizView(){
-  renderQuizThemeGrid();
   document.getElementById('quizThemeSelect').style.display = 'block';
   document.getElementById('quizPlayArea').style.display = 'none';
   document.getElementById('quizResultArea').style.display = 'none';
+  renderQuizThemes();
 }
 
-function renderQuizThemeGrid(){
-  const grid = document.getElementById('quizThemeGrid'); if(!grid) return;
-  grid.innerHTML = quizThemes.map(t => `
-    <div class="quiz-theme-card" onclick="startQuizTheme('${t.id}')">
-      <div>
-        <h4 style="font-size:16px;margin:0 0 6px;font-weight:900">${t.title}</h4>
-        <p style="font-size:12px;color:var(--muted);margin:0">${t.desc}</p>
+function renderQuizThemes(){
+  const grid = document.getElementById('quizThemeGrid');
+  if(!grid) return;
+  grid.innerHTML = quizThemes.map(t => {
+    const best = themeScores[t.id];
+    const badge = best !== undefined
+      ? `<span style="background:var(--yellow);color:#5f3e02;font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px">最高 ${best}/${t.questions.length}問</span>`
+      : `<span class="tap-badge">挑戦する 👆</span>`;
+    return `
+      <div class="quiz-theme-card" style="border-color:${t.color};background:linear-gradient(180deg, #fff 0%, ${t.bg}55 100%)" onclick="startQuizTheme('${t.id}')">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="width:46px;height:46px;border-radius:14px;background:${t.bg};display:grid;place-items:center;font-size:24px">${t.icon}</div>
+            ${badge}
+          </div>
+          <h4 style="margin:4px 0;font-size:16.5px;font-weight:900;color:var(--ink)">${t.title}</h4>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.5">${t.desc}</p>
+        </div>
+        <div style="margin-top:12px;font-size:12px;font-weight:900;color:${t.color}">全${t.questions.length}問スタート ▶</div>
       </div>
-      <div style="text-align:right;margin-top:14px"><button class="btn btn-outline" style="padding:6px 14px;font-size:12px">挑戦する ➔ 👆</button></div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
-function startQuizTheme(themeId){
-  quizState.currentThemeId = themeId; quizState.currentIndex = 0; quizState.score = 0; quizState.streak = 0; quizState.answered = false;
-  quizState.questions = quizMasterData[themeId] || quizMasterData['tax'];
-  
-  const themeObj = quizThemes.find(t => t.id === themeId);
-  const badge = document.getElementById('quizThemeBadge');
-  if(badge && themeObj) badge.textContent = themeObj.title;
-
+function startQuizTheme(id){
+  curTheme = quizThemes.find(t => t.id === id);
+  if(!curTheme) return;
+  curQIdx = 0; quizScore = 0; quizStreak = 0;
   document.getElementById('quizThemeSelect').style.display = 'none';
-  document.getElementById('quizPlayArea').style.display = 'block';
   document.getElementById('quizResultArea').style.display = 'none';
-  renderCurrentQuestion();
+  document.getElementById('quizPlayArea').style.display = 'block';
+  document.getElementById('quizThemeBadge').textContent = `${curTheme.icon} ${curTheme.title}`;
+  renderQuizQuestion();
 }
 
-function renderCurrentQuestion(){
-  const q = quizState.questions[quizState.currentIndex]; quizState.answered = false;
-  document.getElementById('quizNumBadge').textContent = `QUESTION 0${quizState.currentIndex + 1} / 0${quizState.questions.length}`;
-  document.getElementById('quizStreakBadge').textContent = `🔥 ${quizState.streak}連続正解`;
-  document.getElementById('quizScoreDisplay').textContent = `Score: ${quizState.score}`;
+function backToQuizThemes(){
+  initQuizView();
+}
+
+function restartCurrentTheme(){
+  if(curTheme) startQuizTheme(curTheme.id);
+}
+
+function renderQuizQuestion(){
+  quizAnswered = false;
+  const q = curTheme.questions[curQIdx];
+  const total = curTheme.questions.length;
+  document.getElementById('quizNumBadge').textContent = `QUESTION 0${curQIdx + 1} / 0${total}`;
+  document.getElementById('quizScoreDisplay').textContent = `Score: ${quizScore}`;
+  document.getElementById('quizStreakBadge').textContent = `🔥 ${quizStreak}連続正解`;
+  document.getElementById('quizProgressBar').style.width = `${((curQIdx) / total) * 100}%`;
   document.getElementById('quizQuestionText').textContent = q.q;
-
-  const bar = document.getElementById('quizProgressBar');
-  if(bar) bar.style.width = `${((quizState.currentIndex) / quizState.questions.length) * 100}%`;
-
-  const optsContainer = document.getElementById('quizOptionsList');
-  optsContainer.innerHTML = q.opts.map((opt, i) => `
-    <button class="quiz-opt-btn" id="quizOptBtn_${i}" onclick="selectQuizAnswer(${i})"><span>${opt}</span></button>
-  `).join('');
   document.getElementById('quizExplanationBox').style.display = 'none';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('quizOptionsList').innerHTML = q.opts.map((opt, idx) => `
+    <button class="quiz-opt-btn" id="qopt-${idx}" onclick="answerQuiz(${idx})">
+      <span style="width:28px;height:28px;border-radius:50%;background:var(--paper);border:2px solid #cbd5e1;display:grid;place-items:center;font-size:12px;flex-shrink:0">${letters[idx]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
 }
 
-function selectQuizAnswer(optIdx){
-  if(quizState.answered) return;
-  quizState.answered = true;
-  const q = quizState.questions[quizState.currentIndex];
-  const isCorrect = (optIdx === q.a);
+function answerQuiz(idx){
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const q = curTheme.questions[curQIdx];
+  const isCorrect = (idx === q.ans);
 
-  if(isCorrect){ quizState.score += 100; quizState.streak++; } else { quizState.streak = 0; }
-
-  q.opts.forEach((_, i) => {
-    const btn = document.getElementById(`quizOptBtn_${i}`);
-    if(btn){
-      btn.disabled = true;
-      if(i === q.a) btn.classList.add('correct');
-      else if(i === optIdx) btn.classList.add('wrong');
-    }
+  document.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if(i === q.ans) btn.classList.add('correct');
+    else if(i === idx && !isCorrect) btn.classList.add('wrong');
   });
 
-  const expBox = document.getElementById('quizExplanationBox'); expBox.style.display = 'block';
-  expBox.style.background = isCorrect ? 'var(--green-light)' : 'var(--pink-light)';
-  expBox.style.borderColor = isCorrect ? 'var(--green)' : 'var(--pink)';
-  
-  document.getElementById('quizResultStatus').innerHTML = isCorrect ? `<span style="color:var(--green)">🎉 大正解！</span>` : `<span style="color:#d63051">💡 おしい！解説を見てみよう</span>`;
+  const expBox = document.getElementById('quizExplanationBox');
+  const statusEl = document.getElementById('quizResultStatus');
+
+  if(isCorrect){
+    quizScore++;
+    quizStreak++;
+    expBox.style.background = 'var(--green-light)';
+    expBox.style.borderColor = 'var(--green)';
+    statusEl.style.color = 'var(--green-dark)';
+    statusEl.textContent = '⭕ 正解！ナイス判断！';
+  } else {
+    quizStreak = 0;
+    expBox.style.background = 'var(--pink-light)';
+    expBox.style.borderColor = 'var(--pink)';
+    statusEl.style.color = 'var(--pink-dark)';
+    statusEl.textContent = `❌ 惜しい！正解は「${q.opts[q.ans]}」でした`;
+  }
+
+  document.getElementById('quizScoreDisplay').textContent = `Score: ${quizScore}`;
+  document.getElementById('quizStreakBadge').textContent = `🔥 ${quizStreak}連続正解`;
   document.getElementById('quizEasyExplain').textContent = q.easy;
-  document.getElementById('quizExampleCard').innerHTML = q.example;
-  document.getElementById('quizKeyPoint').textContent = q.key;
-  document.getElementById('quizNextBtn').textContent = (quizState.currentIndex === quizState.questions.length - 1) ? '結果を見る 🏆' : '次の問題へ ➔ 👆';
+  document.getElementById('quizExampleCard').innerHTML = `<strong style="display:block;font-size:13px;color:var(--ink);margin-bottom:4px">${q.exTitle}</strong><span style="font-size:12.5px;color:var(--muted)">${q.exBody}</span>`;
+  document.getElementById('quizKeyPoint').innerHTML = `<span>💡</span><span>${q.key}</span>`;
+  document.getElementById('quizNextBtn').textContent = (curQIdx + 1 >= curTheme.questions.length) ? '結果を見る 🏆 👆' : '次の問題へ ➔ 👆';
+  expBox.style.display = 'block';
 }
 
 function nextQuestion(){
-  quizState.currentIndex++;
-  if(quizState.currentIndex >= quizState.questions.length) showQuizResult();
-  else renderCurrentQuestion();
+  curQIdx++;
+  if(curQIdx >= curTheme.questions.length){
+    showQuizResult();
+  } else {
+    renderQuizQuestion();
+  }
 }
 
 function showQuizResult(){
   document.getElementById('quizPlayArea').style.display = 'none';
   document.getElementById('quizResultArea').style.display = 'block';
-  
-  const totalQ = quizState.questions.length;
-  const correctCount = quizState.score / 100;
-  const rate = Math.round((correctCount / totalQ) * 100);
+  const total = curTheme.questions.length;
+  const rate = Math.round((quizScore / total) * 100);
 
-  document.getElementById('quizResultScoreText').textContent = `${correctCount} / ${totalQ}問`;
+  if(themeScores[curTheme.id] === undefined || quizScore > themeScores[curTheme.id]){
+    themeScores[curTheme.id] = quizScore;
+  }
+
+  document.getElementById('quizResultScoreText').textContent = `${quizScore} / ${total}問`;
   document.getElementById('quizResultRateText').textContent = `${rate}%`;
-  
-  let medal = '銅メダル 🥉';
-  if(rate === 100) medal = '金メダル 🥇';
-  else if(rate >= 80) medal = '銀メダル 🥈';
-  document.getElementById('quizResultTitleBadge').textContent = medal;
 
+  let emoji = '🎉', rank = 'マネーチャレンジャー', badge = '銅メダル 🥉', sub = '解説を読んで復習するとさらにレベルアップ！';
+  if(quizScore === total){
+    emoji = '👑'; rank = 'パーフェクト・マネーマスター！'; badge = '金メダル 🥇'; sub = '全問正解おめでとう！この分野の知識は完璧です！';
+  } else if(quizScore >= 4){
+    emoji = '🏆'; rank = 'マネーエキスパート級！'; badge = '銀メダル 🥈'; sub = '素晴らしい成績！実生活でもバッチリ活かせる知識が身についています。';
+  }
+
+  document.getElementById('quizResultEmoji').textContent = emoji;
+  document.getElementById('quizResultRankTitle').textContent = rank;
+  document.getElementById('quizResultSubtitle').textContent = sub;
+  document.getElementById('quizResultTitleBadge').textContent = badge;
   markStampCleared('quiz');
 }
 
-function backToQuizThemes(){ initQuizView(); }
-function restartCurrentTheme(){ startQuizTheme(quizState.currentThemeId); }
-
-/* 4. LIFE (ALL 12 VISUAL CARDS) */
-const lifeStageData = {
-  student: {
-    name: '18歳〜学生',
-    systems: [
-      {
-        icon: '🎓', title: '奨学金制度（給付型・貸与型）',
-        catchphrase: '返済不要の給付型と授業料減免で、進学の夢をサポート！',
-        step1: '高校や大学で申請条件を確認', step2: '採用決定で月々口座に入金', step3: '給付型なら返済なしで学業に専念',
-        beforeText: '学費＋生活費 全額自己負担', afterText: '給付型＋減免で負担大幅減！',
-        owlTip: '高校3年の予約採用（4〜6月頃）が一番のチャンス！まずは学校の窓口へ。'
-      },
-      {
-        icon: '📝', title: '学生納付特例制度（年金の猶予）',
-        catchphrase: '20歳になったら年金！学業中は保険料の支払いが猶予される制度。',
-        step1: '20歳になると年金機構から書類到着', step2: '市区役所やWebで特例申請', step3: '承認で在学中の保険料支払いが猶予！',
-        beforeText: '毎月 約1.7万円を無理に支払う', afterText: '申請すれば在学中は支払い猶予！',
-        owlTip: '未納のまま放置すると万が一の障害年金が出なくなるリスクが！必ず特例申請を出そう。'
-      },
-      {
-        icon: '🏥', title: '健康保険の扶養 ＆ 国民健康保険',
-        catchphrase: '親の扶養に入っていれば、医療費3割負担で医者にかかれる！',
-        step1: '親の健康保険証を提示', step2: '病院の窓口で3割負担を支払う', step3: '残り7割は保険組合がカバー',
-        beforeText: '医療費 100%全額自己負担', afterText: '保険証提示で3割負担のみ！',
-        owlTip: 'アルバイトで年収103万・130万の壁を超えると扶養から外れることがあるので注意！'
-      }
-    ]
-  },
-  worker: {
-    name: '20代〜就職',
-    systems: [
-      {
-        icon: '🏢', title: '社会保険（健康保険・厚生年金）',
-        catchphrase: '会社と自分が折半で保険料を払う！病気や老後の強力なガード。',
-        step1: '毎月の給料から社会保険料が引き落とし', step2: '会社が同じ額（半分）を上乗せして納付', step3: '将来の年金や傷病時の手当が手厚くなる！',
-        beforeText: '全額自分で保険料を負担', afterText: '会社が半分（折半）払ってくれる！',
-        owlTip: '給料から引かれて損した気分になりますが、会社が半分払ってくれているメリットは絶大です。'
-      },
-      {
-        icon: '💼', title: '雇用保険（働く人のセーフティネット）',
-        catchphrase: '失業時だけでなく、育休や資格取得のスクール代もサポート！',
-        step1: '毎月わずかな保険料を負担', step2: '育休や離職、指定講座受講時に申請', step3: '手当や給付金が口座へ支給される',
-        beforeText: 'スキルアップ代 全額自己負担', afterText: '指定講座なら受講料の最大70%支給！',
-        owlTip: '「教育訓練給付金」を使えば、英語やITスキルのスクール代が国から補助されます！'
-      },
-      {
-        icon: '🧾', title: '年末調整・医療費控除・ふるさと納税',
-        catchphrase: '納めすぎた税金を取り戻す！会社員でもできる節税の第一歩。',
-        step1: '11月頃に会社に控除書類を提出', step2: '税金が再計算される', step3: '12月の給料で納めすぎた税金が戻る！',
-        beforeText: '税金をそのまま納めっぱなし', afterText: '年末調整で数万円が還付される！',
-        owlTip: 'ふるさと納税を使うと実質2,000円で地方の返礼品がもらえてお得です。'
-      }
-    ]
-  },
-  pinch: {
-    name: '病気・ケガ・失業',
-    systems: [
-      {
-        icon: '🏥', title: '高額療養費制度（医療費の上限）',
-        catchphrase: '1ヶ月の医療費がどれだけ高くなっても、上限以上は国がカバー！',
-        step1: '病院で高額な医療費が発生', step2: '限度額適用認定証を提示', step3: '年収に応じた上限（約8.7万円等）のみ支払い',
-        beforeText: '医療費 100万円 全額支払い', afterText: '高額療養費で約8.7万円のみ！',
-        owlTip: '事前または事後に手続きすれば、100万円の医療費でも自己負担は9万円前後に収まります！'
-      },
-      {
-        icon: '🛌', title: '傷病手当金（休職中の給料保障）',
-        catchphrase: '病気やケガで連続4日以上休んだら、給料の約2/3が最長1年6ヶ月出る！',
-        step1: '病気で働けず連続4日以上休業', step2: '医師の証明をもらい申請', step3: '給料の約3分の2が毎月支給！',
-        beforeText: '休業中 収入がゼロになる', afterText: '給料の約67%が支給され安心！',
-        owlTip: 'うつ病などのメンタル不調での休業にも適応されます。焦らず療養に専念できます。'
-      },
-      {
-        icon: '🔍', title: '失業手当・基本手当（再就職サポート）',
-        catchphrase: '会社を辞めて次の仕事を探す間、生活費を毎月サポート！',
-        step1: 'ハローワークで求職の申し込み', step2: '失業認定を定期的に受ける', step3: '前職給与の5〜8割が支給される',
-        beforeText: '転職活動中 収入が途絶える', afterText: '毎月の手当をもらい安心して就活！',
-        owlTip: '自己都合退職でも一定期間後に給付されます。ハローワークに相談しましょう。'
-      }
-    ]
-  },
-  family: {
-    name: '結婚・出産・育児',
-    systems: [
-      {
-        icon: '👶', title: '出産育児一時金（原則50万円支給）',
-        catchphrase: '赤ちゃん1人の出産につき、原則50万円が国から手当として出る！',
-        step1: '病院で直接支払制度を申請', step2: '出産費用に50万円が直接充当', step3: '足が出た分だけ窓口で支払い',
-        beforeText: '出産費用50万円 全額自己負担', afterText: '50万円支給で自己負担ゼロ近くに！',
-        owlTip: '病院へ直接振り込まれる「直接支払制度」を使えば、事前に大金を用意する必要がありません。'
-      },
-      {
-        icon: '🍼', title: '育児休業給付金 ＆ 児童手当',
-        catchphrase: '育休中の給与補填（最大67%）＋高校生まで毎月の児童手当！',
-        step1: '会社を通じて育休給付金を申請', step2: '育休前半は給与の67%が支給', step3: '毎月（または隔月）児童手当も支給！',
-        beforeText: '子育て休業中 収入ゼロ', afterText: '育休手当＋児童手当で生活サポート！',
-        owlTip: '児童手当は高校卒業（18歳到達後の最初の3月31日）まで延長され、第3子以降は月3万円に増額！'
-      }
-    ]
-  },
-  senior: {
-    name: '老後・シニア',
-    systems: [
-      {
-        icon: '🌳', title: '公的年金（老齢基礎年金・厚生年金）',
-        catchphrase: '原則65歳から死ぬまで一生涯もらえる！人生100年時代の土台。',
-        step1: '現役時代に保険料を納める', step2: '65歳になると受給権が発生', step3: '死ぬまで偶数月に年金が口座振込！',
-        beforeText: '老後の生活費 貯金切り崩しのみ', afterText: '一生涯の定期収入が確保される！',
-        owlTip: '公的年金は「投資」ではなく「一生涯の保険」です。長生きするリスクに一番強いのが特徴！'
-      }
-    ]
-  }
+/* 4. LIFE & SOCIAL SECURITY (ALL 12 SYSTEMS) */
+const lifeSystemsData = {
+  student: [
+    {
+      icon: '🎓', name: '学生納付特例制度（国民年金）', tag: '20歳になったら必須',
+      summary: '20歳以上の学生が、申請することで在学中の国民年金保険料の支払いを猶予（先送り）できる制度です。',
+      steps: ['マイナポータルまたは市区町村窓口・大学で申請', '審査承認後、在学中の保険料納付が猶予される', '社会人になって余裕ができたら10年以内は追納可能'],
+      noSys: '未納のまま放置すると「無保険」になり、万が一のケガや病気で障害年金が受け取れなくなる。',
+      hasSys: '支払いを先送りしながらも年金加入期間として認められ、障害年金などの保障もしっかり守られる！'
+    },
+    {
+      icon: '📚', name: '高等教育の修学支援新制度（給付奨学金）', tag: '返さなくてよい支援',
+      summary: '世帯収入などの基準を満たす学生に対し、授業料・入学金の減免と返済不要の給付型奨学金が支給される制度です。',
+      steps: ['高校3年時の予約採用または進学後の在学採用で申込', '日本学生支援機構（JASSO）へマイナンバー等を提出', '採用されると授業料減免＋毎月口座へ給付金が振込'],
+      noSys: '学費のために過度なアルバイトや高額な借入を抱え、学業に集中できなくなる。',
+      hasSys: '返済不要の給付金と授業料減免により、経済的な不安を減らして大学・専門学校で学べる！'
+    }
+  ],
+  worker: [
+    {
+      icon: '🏥', name: '公的医療保険（健康保険・国民健康保険）', tag: '医療費が原則3割に',
+      summary: '病院で診察や薬を受けるとき、保険証（マイナ保険証）を提示するだけで医療費の自己負担が原則3割になる仕組みです。',
+      steps: ['就職と同時に勤務先の健康保険へ自動加入', '病院の受付でマイナ保険証等を提示', '医療費総額の7割は保険が負担し、窓口は3割のみ支払う'],
+      noSys: '風邪や歯の治療でも毎回100%全額自己負担となり、数万円の請求が来る。',
+      hasSys: '10,000円の治療費でも窓口支払いは3,000円で済み、安心して病院にかかれる！'
+    },
+    {
+      icon: '📜', name: '公的年金（厚生年金・国民年金）', tag: '一生涯の3つの保障',
+      summary: '老後の生活費だけでなく、現役世代の重い障害や万が一の死亡時に家族を支える国全体の助け合い制度です。',
+      steps: ['会社員は毎月の給与から厚生年金保険料が天引き（会社が半額負担）', 'ねんきんネットで将来の見込額をいつでも確認可能', '老齢・障害・遺族の3つのタイミングで給付を受けられる'],
+      noSys: '老後の生活費をすべて自分の貯金だけで賄わなければならず、長生きするほど資金が尽きる不安がある。',
+      hasSys: '生きている限り一生涯受け取れる終身年金と、現役時代の障害・遺族保障が手に入る！'
+    }
+  ],
+  pinch: [
+    {
+      icon: '🚑', name: '高額療養費制度（こうがくりょうようひせいど）', tag: '医療費の上限ストッパー',
+      summary: '1ヶ月（1日〜末日）の医療費の自己負担額が一定の上限を超えた場合、超えた分が後から払い戻される（または事前申請で窓口負担が上限までになる）制度です。',
+      steps: ['マイナ保険証利用または「限度額適用認定証」を提示', '1ヶ月の窓口支払いが自己負担限度額（標準収入で約8〜9万円）でストップ', '複数病院の合算などは後から申請して払い戻し'],
+      noSys: '手術や入院で医療費が100万円かかった場合、3割負担でも30万円もの大金が一気に消える。',
+      hasSys: '実際の自己負担は約87,430円でストップ！約21万円以上の出費が守られる！'
+    },
+    {
+      icon: '🛌', name: '傷病手当金（しょうびょうてあてきん）', tag: '休職中の給料カバー',
+      summary: '会社員などが業務外の病気やケガで連続3日休み、4日目以降も働けず給料が出ないときに支給されるお金です。',
+      steps: ['医師に「労務不能」の意見書を記入してもらう', '勤務先の証明を受けて健康保険組合（協会けんぽ等）へ申請', '標準報酬日額の約3分の2が最長1年6ヶ月間支給される'],
+      noSys: 'うつ病や大ケガで半年休職すると収入が完全に0円になり、家賃や生活費が払えなくなる。',
+      hasSys: '給料の約3分の2が毎月振り込まれるため、お金の心配を減らして治療に専念できる！'
+    },
+    {
+      icon: '💼', name: '雇用保険（基本手当・失業給付）', tag: '次の仕事を探す間の生活費',
+      summary: '会社を退職して失業状態になったとき、再就職するまでの間の生活費を支え、職業訓練なども支援してくれる制度です。',
+      steps: ['退職後に会社から「離職票」を受け取る', 'ハローワークで求職の申し込みと受給資格の決定を行う', '4週間ごとに失業認定を受け、基本手当（前職給与の約50〜80%）が振込'],
+      noSys: '退職した翌日から収入がゼロになり、焦って条件の悪いブラック企業に飛びついてしまう。',
+      hasSys: '90日〜最大330日間の給付を受けながら、落ち着いて自分に合う次の職場を探せる！'
+    }
+  ],
+  family: [
+    {
+      icon: '👶', name: '出産育児一時金 ＆ 出産手当金', tag: '出産費用50万円＋休職補償',
+      summary: '子ども1人につき原則50万円の出産費用補助（直接支払制度）と、産休中の給料の約3分の2が支給される制度です。',
+      steps: ['病院で「直接支払制度」に合意し、50万円分が病院へ直接支払われる', '産前42日・産後56日の休業期間について健康保険へ出産手当金を申請', '退院時は50万円を超えた差額のみ支払えばOK'],
+      noSys: '出産費用50〜60万円と産休中の無給期間が重なり、一気に100万円以上の貯金が減る。',
+      hasSys: '出産費用の大部分が50万円の補助で賄え、産休中も給料の約2/3が支給されて安心！'
+    },
+    {
+      icon: '🍼', name: '育児休業給付金 ＆ 児童手当', tag: '育休中の手取り約8割維持',
+      summary: '育児休業中に雇用保険から休業前賃金の67%（社会保険料免除により手取りベースで約8割）が支給され、さらに高校生年代まで児童手当が毎月支給されます。',
+      steps: ['勤務先を通じてハローワークへ育児休業給付金を申請', '育休中は健康保険・厚生年金保険料が全額免除される', '自治体へ児童手当を申請（第1・2子月1万円、第3子以降月3万円）'],
+      noSys: '育児のために仕事を休むと収入が途絶え、キャリアか子育てかの二者択一を迫られる。',
+      hasSys: '手取りの約8割が保たれ社会保険料も免除されるため、夫婦で協力して育児に専念できる！'
+    },
+    {
+      icon: '🧾', name: '医療費控除（確定申告）', tag: '家族全員の医療費で節税',
+      summary: '1年間（1月〜12月）に家族全員で支払った医療費の合計が10万円（総所得200万円未満なら所得の5%）を超えたとき、税金が還付される制度です。',
+      steps: ['1年間の病院・薬局の領収書やマイナポータルの医療費通知をまとめる', '翌年2月16日〜3月15日にスマホ（e-Tax）等で確定申告書を提出', '計算された所得税の還付金が口座に振り込まれ、翌年の住民税も安くなる'],
+      noSys: '出産や歯科矯正、入院などで年間30万円医療費を払っても、申請しなければ1円も戻らない。',
+      hasSys: '10万円を超えた分の医療費に応じて所得税・住民税が軽減され、現金が戻ってくる！'
+    }
+  ],
+  senior: [
+    {
+      icon: '🌳', name: '老齢年金（老齢基礎年金・老齢厚生年金）', tag: '65歳からの一生涯の収入柱',
+      summary: '原則65歳から亡くなるまで一生涯受け取れる公的年金です。繰下げ受給（最大75歳まで）を選ぶと受給額を最大84%増やすこともできます。',
+      steps: ['65歳になる3ヶ月前に日本年金機構から「年金請求書」が届く', '必要事項を記入して年金事務所または電子申請で提出', '偶数月の15日に2ヶ月分ずつ指定口座へ自動振り込み'],
+      noSys: '何歳まで生きるかわからない中、貯金を取り崩し続ける恐怖と戦いながら暮らすことになる。',
+      hasSys: '90歳でも100歳でも生きている限り毎月決まった収入が振り込まれる安心の土台になる！'
+    },
+    {
+      icon: '🤝', name: '公的介護保険制度', tag: '介護サービスが1〜3割負担',
+      summary: '40歳から保険料を納め、将来介護が必要になったときに訪問介護やデイサービス、福祉用具レンタルなどを原則1〜3割負担で利用できる制度です。',
+      steps: ['市区町村の窓口で「要介護・要支援認定」の申請を行う', '認定調査と主治医意見書をもとに要介護度（要支援1〜要介護5）が決定', 'ケアマネジャーと介護計画を立て、1〜3割負担でサービスを利用開始'],
+      noSys: '親の介護サービス費用が全額自己負担となり、毎月20〜30万円かかって家族が介護離職に追い込まれる。',
+      hasSys: '1割（一定以上所得者は2〜3割）の負担でプロの介護サービスを利用でき、仕事と介護を両立できる！'
+    }
+  ]
 };
 
-let activeLifeStageKey = 'student', activeLifeSystemIdx = 0;
+let curLifeStage = 'student', curLifeIdx = 0;
 
-function initLifeView(){ switchLifeStage('student'); }
-
-function switchLifeStage(stageKey){
-  activeLifeStageKey = stageKey; activeLifeSystemIdx = 0;
-  
-  document.querySelectorAll('.roadmap-tab').forEach(t => t.className = 'roadmap-tab');
-  const activeTab = document.getElementById(`tab-${stageKey}`);
-  if(activeTab) activeTab.classList.add(`active-${stageKey}`);
-
-  renderLifeStageGrid();
-  renderLifeSystemDetail();
+function initLifeView(){
+  switchLifeStage(curLifeStage);
 }
 
-function renderLifeStageGrid(){
-  const grid = document.getElementById('systemSelectGrid'); if(!grid) return;
-  const stage = lifeStageData[activeLifeStageKey] || lifeStageData['student'];
-  
-  grid.innerHTML = stage.systems.map((sys, idx) => `
-    <div class="system-select-card ${idx === activeLifeSystemIdx ? 'active' : ''}" onclick="selectLifeSystem(${idx})">
-      <div class="system-card-icon">${sys.icon}</div>
-      <div>
-        <strong style="font-size:14px">${sys.title}</strong>
+function jumpToLifeSystem(stage, idx){
+  curLifeIdx = idx;
+  switchLifeStage(stage, idx);
+}
+
+function switchLifeStage(stage, forceIdx = 0){
+  curLifeStage = stage;
+  curLifeIdx = forceIdx;
+  document.querySelectorAll('.roadmap-tab').forEach(t => {
+    t.className = 'roadmap-tab';
+  });
+  const activeTab = document.getElementById(`tab-${stage}`);
+  if(activeTab) activeTab.classList.add(`active-${stage}`);
+
+  const list = lifeSystemsData[stage] || [];
+  const grid = document.getElementById('systemSelectGrid');
+  if(grid){
+    grid.innerHTML = list.map((sys, i) => `
+      <div class="system-select-card ${i === curLifeIdx ? 'active' : ''}" onclick="selectLifeSystem(${i})">
+        <div class="system-card-icon">${sys.icon}</div>
+        <div>
+          <span style="font-size:10.5px;font-weight:900;color:var(--purple-dark);background:var(--purple-light);padding:2px 8px;border-radius:99px">${sys.tag}</span>
+          <div style="font-size:14.5px;font-weight:900;margin-top:4px;color:var(--ink)">${sys.name}</div>
+        </div>
       </div>
-    </div>
-  `).join('');
+    `).join('');
+  }
+  renderLifeDetail();
 }
 
 function selectLifeSystem(idx){
-  activeLifeSystemIdx = idx;
-  renderLifeStageGrid();
-  renderLifeSystemDetail();
+  curLifeIdx = idx;
+  document.querySelectorAll('.system-select-card').forEach((c, i) => c.classList.toggle('active', i === idx));
+  renderLifeDetail();
 }
 
-function renderLifeSystemDetail(){
-  const panel = document.getElementById('systemDetailPanel'); if(!panel) return;
-  const stage = lifeStageData[activeLifeStageKey] || lifeStageData['student'];
-  const sys = stage.systems[activeLifeSystemIdx] || stage.systems[0];
+function renderLifeDetail(){
+  const sys = (lifeSystemsData[curLifeStage] || [])[curLifeIdx];
+  const panel = document.getElementById('systemDetailPanel');
+  if(!sys || !panel) return;
 
   panel.innerHTML = `
     <div class="system-detail-panel">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
-        <span style="font-size:36px">${sys.icon}</span>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+        <div style="font-size:36px">${sys.icon}</div>
         <div>
-          <h3 style="font-size:22px;margin:0;font-weight:900">${sys.title}</h3>
-          <p style="margin:0;color:var(--muted);font-size:13px">${sys.catchphrase}</p>
+          <span style="font-size:11px;font-weight:900;color:#fff;background:var(--purple);padding:3px 10px;border-radius:99px">${sys.tag}</span>
+          <h3 style="margin:4px 0 0;font-size:21px;font-weight:900;color:var(--purple-dark)">${sys.name}</h3>
         </div>
       </div>
+      <p style="font-size:14px;line-height:1.75;color:var(--ink);margin:0 0 16px">${sys.summary}</p>
 
-      <h4 style="font-size:15px;margin:18px 0 8px;font-weight:900;color:var(--purple-dark)">📌 3ステップ使い方の流れ</h4>
+      <strong style="font-size:13.5px;color:var(--purple-dark)">👣 利用までの3ステップ</strong>
       <div class="flow-steps-grid">
-        <div class="flow-step-item"><span class="flow-step-num">STEP 1</span><div style="font-size:12.5px;font-weight:800;margin-top:4px">${sys.step1}</div></div>
-        <div class="flow-step-item"><span class="flow-step-num">STEP 2</span><div style="font-size:12.5px;font-weight:800;margin-top:4px">${sys.step2}</div></div>
-        <div class="flow-step-item"><span class="flow-step-num">STEP 3</span><div style="font-size:12.5px;font-weight:800;margin-top:4px">${sys.step3}</div></div>
+        ${sys.steps.map((st, idx) => `
+          <div class="flow-step-item">
+            <span class="flow-step-num">STEP ${idx + 1}</span>
+            <div style="font-size:12.5px;font-weight:800;color:var(--ink)">${st}</div>
+          </div>
+        `).join('')}
       </div>
 
-      <div class="compare-bars-grid" style="margin:18px 0">
-        <div class="bar-box no-system"><small>❌ 制度を知らない・使わない場合</small><br><strong style="font-size:15px">${sys.beforeText}</strong></div>
-        <div class="bar-box has-system"><small>⭕ 制度を知ってしっかり申請した場合</small><br><strong style="font-size:15px">${sys.afterText}</strong></div>
-      </div>
-
-      <div style="background:var(--paper);border:2px solid var(--purple-light);border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.6">
-        🦉 <strong>フクロウ先生のアドバイス:</strong> ${sys.owlTip}
+      <strong style="font-size:13.5px;color:var(--ink)">⚖️ 制度を知らない場合 vs 活用した場合の比較</strong>
+      <div class="compare-bars-grid">
+        <div class="bar-box no-system">
+          <strong>❌ 制度を知らない・使わない場合</strong>
+          <p style="margin:6px 0 0;line-height:1.6">${sys.noSys}</p>
+        </div>
+        <div class="bar-box has-system">
+          <strong>⭕ 制度を正しく活用した場合</strong>
+          <p style="margin:6px 0 0;line-height:1.6">${sys.hasSys}</p>
+        </div>
       </div>
     </div>
   `;
 }
 
-function jumpToLifeSystem(stageKey, systemIdx){
-  switchLifeStage(stageKey);
-  selectLifeSystem(systemIdx);
-  markStampCleared('life');
-}
-
-/* 5. START GUIDE VIEW & INVESTMENT TYPES FILTER */
-let currentStepIdx = 1;
-const stepData = [
-  { title: 'STEP 1 · 公式サイトで条件チェック', desc: '広告やSNSの噂だけで決めず、各ネット証券の公式サイトで年齢条件・手数料を確認します。', tip: '💡 18歳未満の方は保護者の同意や未成年口座が必要です。' },
-  { title: 'STEP 2 · スマホで申し込み入力', desc: '氏名・住所を入力。確定申告が自動化される「特定口座（源泉徴収あり）」が初心者向け。', tip: '💡 特定口座を選ぶと面倒な確定申告が不要になります。' },
-  { title: 'STEP 3 · スマホで本人確認 (eKYC)', desc: 'マイナンバーカードと自分の顔写真を撮影して送信。郵送不要でスピーディ。', tip: '💡 明るい場所で撮影するのがスピード審査のコツ。' },
-  { title: 'STEP 4 · 審査完了 ＆ 初期設定', desc: '口座開設完了の案内が届きます。口座開設自体は無料です。', tip: '💡 実際に注文を出すまでお金は一切かかりません。' },
-  { title: 'STEP 5 · 少額からつみたてスタート！', desc: '月100円〜1,000円など無理のない金額から設定してみましょう。', tip: '💡 最初は「つみたて投資枠」の低コストファンドがおすすめ。' }
+/* 5. START GUIDE & INVESTMENT TYPES */
+let curStartStep = 1;
+const accountStepsData = [
+  { title: 'STEP 1：金融庁登録のネット証券公式サイトへアクセス', desc: '手数料が安くスマホで完結するネット証券（SBI証券・楽天証券など）の公式サイトから「口座開設（無料）」をタップします。必ず「NISA口座も同時に申し込む」を選びましょう。' },
+  { title: 'STEP 2：名前・住所・納税方法などの基本情報を入力', desc: '画面の案内に従って氏名や住所を入力します。納税方法は必ず「特定口座（源泉徴収あり）」を選ぶと、証券会社が税金の計算を自動で行ってくれるため確定申告が原則不要になります！' },
+  { title: 'STEP 3：スマホでマイナンバーカードと顔を撮影（本人確認）', desc: '郵送のやり取りなしで最短翌営業日に開設できる「スマホで本人確認（eKYC）」がおすすめ。マイナンバーカードと自分の顔をスマホカメラで撮影して送信します。' },
+  { title: 'STEP 4：証券会社の審査完了＆ログインIDの受け取り', desc: '数日後にメールまたは郵送でログインIDと初期パスワードが届きます。ログインして出金先の銀行口座や暗証番号を初期設定すれば準備完了です！' },
+  { title: 'STEP 5：毎月100円〜無理のない金額で「自動積立」を設定', desc: '生活防衛資金（3〜6ヶ月分の現金）を残したうえで、まずは毎月1,000円〜数千円などの少額から低コストなインデックスファンドの自動積立設定をスタートしましょう！' }
 ];
 
-function initStartView(){ switchStartTab('types'); renderStepper(); }
+function initStartView(){
+  goStep(curStartStep);
+  updateNisaCalc(500000);
+}
 
-function switchStartTab(tabId){
-  document.querySelectorAll('.start-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.start-sub-panel').forEach(p => p.style.display = 'none');
-  const tab = document.getElementById(`startTab-${tabId}`);
-  const panel = document.getElementById(`startPanel-${tabId}`);
+function switchStartTab(tabName){
+  document.querySelectorAll('[id^="startTab-"]').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('[id^="startPanel-"]').forEach(p => p.style.display = 'none');
+  const tab = document.getElementById(`startTab-${tabName}`);
+  const panel = document.getElementById(`startPanel-${tabName}`);
   if(tab) tab.classList.add('active');
   if(panel) panel.style.display = 'block';
 }
@@ -3336,159 +3940,113 @@ function filterInvestTypes(cat, btn){
   btn.parentNode.querySelectorAll('.invest-filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.invest-type-card').forEach(card => {
-    if(cat === 'all' || card.dataset.cat.includes(cat)){
-      card.style.display = 'flex';
-    } else {
-      card.style.display = 'none';
-    }
+    const cats = card.getAttribute('data-cat') || '';
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
   });
 }
 
-function goStep(stepNum){ currentStepIdx = stepNum; renderStepper(); }
-function changeStep(delta){ currentStepIdx = Math.max(1, Math.min(5, currentStepIdx + delta)); renderStepper(); }
-
-function renderStepper(){
-  const s = stepData[currentStepIdx - 1];
+function goStep(stepNum){
+  curStartStep = stepNum;
+  document.querySelectorAll('.step-pill').forEach((p, i) => {
+    p.classList.remove('active', 'completed');
+    if(i + 1 === stepNum) p.classList.add('active');
+    else if(i + 1 < stepNum) p.classList.add('completed');
+  });
+  const data = accountStepsData[stepNum - 1];
   const box = document.getElementById('stepperContent');
-  if(box){
+  if(box && data){
     box.innerHTML = `
-      <h4 style="font-size:18px;margin:4px 0 10px;font-weight:900">${s.title}</h4>
-      <p style="font-size:13.5px;color:var(--ink);line-height:1.7;margin:0 0 14px">${s.desc}</p>
-      <div style="background:#fff;border-radius:14px;padding:12px 16px;border:2px solid var(--orange);font-size:12.5px;font-weight:800;color:var(--orange-dark)">${s.tip}</div>
+      <span style="font-size:11px;font-weight:900;color:var(--orange-dark);background:var(--orange-light);padding:3px 10px;border-radius:99px">口座開設ガイド ${stepNum} / 5</span>
+      <h4 style="margin:8px 0;font-size:18px;font-weight:900;color:var(--ink)">${data.title}</h4>
+      <p style="margin:0;font-size:13.5px;line-height:1.75;color:var(--ink)">${data.desc}</p>
     `;
   }
-  document.querySelectorAll('.step-pill').forEach((pill, idx) => {
-    pill.className = 'step-pill';
-    if(idx + 1 === currentStepIdx) pill.classList.add('active');
-    else if(idx + 1 < currentStepIdx) pill.classList.add('completed');
-  });
   const prev = document.getElementById('prevStepBtn');
   const next = document.getElementById('nextStepBtn');
-  if(prev) prev.disabled = (currentStepIdx === 1);
-  if(next) next.disabled = (currentStepIdx === 5);
+  if(prev) prev.disabled = (stepNum <= 1);
+  if(next) next.disabled = (stepNum >= 5);
+}
+
+function changeStep(delta){
+  const next = Math.max(1, Math.min(5, curStartStep + delta));
+  goStep(next);
 }
 
 function toggleChecklist(el){
   el.classList.toggle('checked');
-  const total = document.querySelectorAll('.checklist-item').length;
-  const checked = document.querySelectorAll('.checklist-item.checked').length;
-  if(checked === total) markStampCleared('start');
 }
 
 function updateNisaCalc(val){
-  const v = parseInt(val);
-  const tax = Math.round(v * 0.20315);
-  const normalNet = v - tax;
-  document.getElementById('valNisaProfit').textContent = `¥${v.toLocaleString()}円`;
-  document.getElementById('valNormalNet').textContent = `約 ¥${normalNet.toLocaleString()}円`;
-  document.getElementById('valNisaNet').textContent = `¥${v.toLocaleString()}円 まるごと残る！`;
+  const profit = Number(val);
+  const tax = Math.round(profit * 0.20315);
+  const normalNet = profit - tax;
+  document.getElementById('valNisaProfit').textContent = `${profit.toLocaleString()}円`;
+  document.getElementById('valNormalNet').textContent = `約 ${normalNet.toLocaleString()}円（税金 -${tax.toLocaleString()}円）`;
+  document.getElementById('valNisaNet').textContent = `${profit.toLocaleString()}円 まるごと残る！`;
 }
 
-/* 6. DICTIONARY SYSTEM (32 TERMS FULLY EXPANDED) */
-const dictMasterData = [
-  { term: '積立投資 (つみたてとうし)', cat: 'invest', desc: '毎月1万円など決まった金額で定期的に買い続ける「買い方のルール」。株式だけでなく金やREITなどでもできる。', example: '一括で買うタイミングに迷わず、毎月自動でコツコツ買い続けられる！' },
-  { term: 'インデックス投資', cat: 'invest', desc: '日経平均やS&P500など、市場全体の動き（指数）と同じ値動きを目指す投資方法。手数料が安く分散しやすい。', example: '特定の1社に賭けるのではなく、世界中の優良企業パックにまとめて投資！' },
-  { term: '債券 (さいけん)', cat: 'invest', desc: '国や企業が資金を集めるために発行する「借用証書」のようなもの。満期まで持てば元本と決まった利息が戻る。', example: '個人向け国債などがあり、株式に比べて値動きが穏やかで安全性が高い。' },
-  { term: 'REIT (リート／不動産投資信託)', cat: 'invest', desc: '多くの人から集めたお金でビルやマンションなどを買い、家賃収入や売却益を分配する仕組み。', example: '数万円の少額から不動産オーナーのように家賃収入の分配を受け取れる！' },
-  { term: '金・ゴールド (純金積立)', cat: 'invest', desc: '世界中で価値が認められている実物資産。利息や配当は生まないが、インフレや経済危機（有事）に強い。', example: '株価が暴落する場面で値上がりしやすく、資産全体の守り（保険）になる。' },
-  { term: 'FX (外国為替証拠金取引)', cat: 'invest', desc: '円とドルなど2つの通貨の交換レート差を狙って売買する取引。短期で大きな損益が出やすくハイリスク。', example: '1ドル140円で買って150円で売ると差額が利益になるが、逆だと大損する！' },
-  { term: 'レバレッジ', cat: 'invest', desc: '「てこの原理」のように、預けた資金の数倍〜最大25倍（FXの場合）の金額を動かす仕組み。', example: '10万円の資金で250万円分の取引ができる反面、少しの値動きで資金を失う危険も。' },
-  { term: 'インフレヘッジ', cat: 'invest', desc: '物価上昇（インフレ）によって現金の価値が目減りするのを防ぐため、株・金・不動産などに資産を分けて守ること。', example: '銀行預金だけでなく、物価と一緒に価値が上がりやすい資産を持つ対策！' },
-  { term: '複利 (ふくり)', cat: 'invest', desc: '元本についた利息を次の元本に組み入れて、さらに利息を生み出す仕組み。「雪だるま式」にお金が増える効果。', example: '100万円が利回り5%なら、2年目は105万円に対して5%がつく！' },
-  { term: '単利 (たんり)', cat: 'invest', desc: '最初に預けた元本だけに毎年一定の利息がつく計算方法。複利と比べると増え方がゆるやか。', example: '100万円を毎年5%で運用しても、毎年もらえる利息は5万円固定。' },
-  { term: 'NISA (ニーサ)', cat: 'invest', desc: '通常、投資の利益にかかる約20%の税金が「0円」になる日本の非課税制度。', example: '10万円の利益が出ても税金を取られず10万円まるまる受け取れる！' },
-  { term: '投資信託 (とうししんたく)', cat: 'invest', desc: 'たくさんの投資家から集めたお金をプロがまとめて多様な株や債券に投資する詰め合わせパック。', example: '1つ買うだけで世界中数百社の株に少額で分散投資できる！' },
-  { term: '分散投資 (ぶんさんとうし)', cat: 'invest', desc: '「卵を一つのカゴに盛るな」の教え通り、複数の国・会社・時期にお金を分けてリスクを下げる手法。', example: 'A社が倒産しても、B社やC社が伸びていれば全体のダメージは少ない！' },
-  { term: '元本割れ (がんぽんわれ)', cat: 'invest', desc: '投資した金額よりも売却したときの価値が下がって損をしてしまうこと。', example: '10万円で買った株が、市場暴落で8万円になってしまう状態。' },
-  { term: 'インフレ (インフレーション)', cat: 'tax', desc: 'モノやサービスの値段が上がり、お金（現金）の実質的な価値が下がってしまう現象。', example: '昔100円で買えたジュースが150円になり、100円玉の価値が薄まること。' },
-  { term: '額面と手取り (がくめんとてどり)', cat: 'tax', desc: '額面は会社から支払われる総給与。手取りはそこから税金や保険料が引かれ自分の口座に入るお金。', example: '額面25万円の給料でも、約5万円引かれて口座に入る手取りは20万円。' },
-  { term: '控除 (こうじょ)', cat: 'tax', desc: '税金を計算するとき、一定の金額をマイナスして税金の負担が軽くなるようにする仕組み。', example: '基礎控除や配偶者控除、生命保険料控除などがある。' },
-  { term: '72の法則 (72のほうそく)', cat: 'invest', desc: '複利運用で「お金が2倍になるまでの年数」が概算できる便利な計算式（72 ÷ 年利 ＝ 年数）。', example: '年利4%なら、72 ÷ 4 ＝ 約18年でお金が2倍になる！' },
-  { term: '生活防衛資金 (せいかつぼうえいしきん)', cat: 'credit', desc: '失業や病気、急なトラブルに備えて、投資に回さず現金で残しておく生活費（3〜6ヶ月分）。', example: '毎月20万で生活する人なら、60万〜120万円は普通預金に残す。' },
-  { term: 'リボ払い (リボばらい)', cat: 'credit', desc: 'クレジットカードの利用額に関わらず、毎月一定額だけ支払う方法。手数料（金利）が超高額。', example: '10万円買い物しても毎月5,000円返済でOKに見えるが、裏で高額利息が膨らむ罠！' },
-  { term: '高額療養費制度 (こうがくりょうようひせいど)', cat: 'life', desc: '1ヶ月の医療費が高額になったとき、年齢や収入に応じた上限を超えた分が戻ってくる公的保険。', example: '100万円の医療費がかかっても、自己負担は実質約9万円前後で済む！' },
-  { term: '傷病手当金 (しょうびょうてあてきん)', cat: 'life', desc: '病気やケガで長期間会社を休んだ際、給料の約3分の2が最大1年6ヶ月支給される手当。', example: '休職中も毎月の生活費がカバーされるため安心して療養できる！' },
-  { term: '雇用保険 (こようほけん)', cat: 'life', desc: '会社員が加入する保険。会社を辞めたときの「失業手当」や「育児休業給付金」が出る。', example: '仕事を休んだり探している間、給料の50〜80%程度の手当がもらえる。' },
-  { term: '奨学金 (しょうがくきん)', cat: 'life', desc: '進学のための資金援助。返還不要の「給付型」と、卒業後に返す「貸与型」がある。', example: '給付型＋授業料減免制度を使えば、学費の負担を大きく減らせる！' },
-  { term: 'ドルコスト平均法', cat: 'invest', desc: '価格が変動する商品を「毎月一定額」買い続ける手法。高い時は少なく、安い時は多く買える。', example: '価格を気にせず毎月1万円分買い続けることで平均購入単価を抑える。' },
-  { term: 'クレジットヒストリー (クレヒス)', cat: 'credit', desc: 'クレジットカードやローンの支払いの履歴。遅れずに払っていると社会的信用が高まる。', example: 'スマホ代の割賦払いを遅延すると、将来住宅ローンが組めなくなることも！' },
-  { term: 'クーリング・オフ', cat: 'credit', desc: '強引な勧誘等で契約してしまっても、一定期間内なら理由を問わず無条件で契約解除できる権利。', example: '訪問販売等で購入した場合でも、8日以内なら書面やメールで解約可能！' },
-  { term: '配当金 (はいとうきん)', cat: 'invest', desc: '企業が事業で得た利益の一部を、株を買ってくれた株主に還元する現金のこと。', example: '10万円分の株を保有していて配当利回り3%なら、年間3,000円がもらえる。' },
-  { term: '年末調整 (ねんまつちょうせい)', cat: 'tax', desc: '会社員が1年間に納めた所得税の過不足を年末に再計算し、納めすぎた税金を返してもらう手続き。', example: '生命保険の証明書を提出すると、数万円が口座に返還される！' },
-  { term: '確定申告 (かくていしんこく)', cat: 'tax', desc: '1年間の所得と税金を自分で計算し、税務署に申告・納税する手続き。フリーランス等は必須。', example: '医療費がたくさんかかった年は医療費控除の確定申告で税金が安くなる！' },
-  { term: '18歳成人 (じゅうはっさいせいじん)', cat: 'credit', desc: '民法改正により18歳から成人となり、親の同意なしでクレジットカード等の契約が可能になったこと。', example: '自由に契約できる反面、自己責任となるため悪質な投資詐欺等に注意！' },
-  { term: '社会保険料 (しゃかいほけんりょう)', cat: 'tax', desc: '健康保険、厚生年金、雇用保険などの合計。給料から天引きされるが会社も半分負担している。', example: '手取りが減る原因に見えるが、大病時や老後、失業時の巨大なガードになる！' }
+/* 6. GUARD & SURVIVAL GAMES (SCAM DM + LIVING ALONE SURVIVAL) */
+const scamStages = [
+  {
+    app: '💬 SNSダイレクトメッセージ',
+    screenHtml: `
+      <div style="background:#fff;border-radius:16px;padding:12px 14px;border:1.5px solid #cbd5e1;font-size:13px">
+        <div style="font-weight:900;color:#475569;margin-bottom:4px">👑 資産家R（フォロワー5.2万人）</div>
+        <div style="line-height:1.6">「18歳おめでとう！今だけ限定で『スマホ1日10分・元本保証で毎月必ず15万円増える投資グループ』に無料招待するよ！初期費用3万円をPayPayで送ってね✨」</div>
+      </div>
+    `,
+    choices: [
+      { text: '「元本保証で絶対儲かる」は法律違反＆100%詐欺なのでブロックする', correct: true },
+      { text: 'フォロワーが多いし3万円だけなら試してみる', correct: false },
+      { text: '詳しく話を聞くために自分の銀行口座と身分証の写真を送る', correct: false }
+    ],
+    fbTitle: '🛡️ 見事撃退！SNS型投資詐欺の典型パターンです',
+    fbDesc: '「元本保証で必ず儲かる」と約束して勧誘することは出資法や金融商品取引法で禁止されています。フォロワー数や高級車の写真はいくらでも偽装できます。',
+    fbTip: '💡 迷ったら送金する前に消費者ホットライン「188」または金融庁の無登録業者リストを確認しよう！'
+  },
+  {
+    app: '📱 ネット通販・定期購入の広告画面',
+    screenHtml: `
+      <div style="background:#fff;border-radius:16px;padding:14px;border:2px solid #f59e0b;font-size:13px">
+        <div style="font-weight:900;color:#b45309;font-size:15px;margin-bottom:6px">🔥 初回限定980円！超人気ホワイトニングジェル</div>
+        <div style="line-height:1.6">今すぐ注文ボタンを押すだけ！</div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:10px;line-height:1.4">※本商品は5回以上の定期購入が条件です。2回目以降は毎月9,800円が自動発送され、途中解約は違約金15,000円が発生します。</div>
+      </div>
+    `,
+    choices: [
+      { text: '画面下の小さな注記（定期縛り・総額）を確認して購入をやめる', correct: true },
+      { text: '「初回980円」と大きく書いてあるので何も読まずに注文ボタンを押す', correct: false },
+      { text: 'とりあえず注文して、2回目が届いたら無視して支払わない', correct: false }
+    ],
+    fbTitle: '🔍 ナイスチェック！定期購入トラブルを回避！',
+    fbDesc: '18歳・19歳の相談で非常に多いのが「初回お試し価格」のつもりが高額な定期購入契約になっていたケースです。購入前の最終確認画面のスクショ保存が有効です。',
+    fbTip: '💡 注文ボタンを押す前に必ず「2回目以降の金額」「解約条件」「総支払額」を確認しよう！'
+  },
+  {
+    app: '📩 SMS（ショートメッセージ）通知',
+    screenHtml: `
+      <div style="background:#fff;border-radius:16px;padding:14px;border:1.5px solid #ef4444;font-size:13px">
+        <div style="font-weight:900;color:#dc2626;margin-bottom:4px">【重要】お荷物のお届けにあがりましたが不在の為持ち帰りました</div>
+        <div style="line-height:1.6">下記URLより24時間以内に再配達の手続きを行ってください。<br><span style="color:#2563eb;text-decoration:underline">http://yamato-delivery-check.xyz/login</span></div>
+      </div>
+    `,
+    choices: [
+      { text: 'URLは絶対にタップせず、公式アプリや正規サイトから確認する', correct: true },
+      { text: '急いでURLを開いてApple IDやクレジットカード番号を入力する', correct: false },
+      { text: '記載された電話番号に折り返して個人情報を伝える', correct: false }
+    ],
+    fbTitle: '🚨 フィッシング詐欺を完全ブロック！',
+    fbDesc: '宅配業者や銀行を装ったSMSのURL（スミッシング）から偽サイトへ誘導し、パスワードやカード情報を盗み取る手口です。URLのドメイン（.xyzなど）が不自然な点に注目！',
+    fbTip: '💡 宅配や銀行の通知はSMSのリンクから開かず、必ず公式アプリから確認しよう！'
+  }
 ];
 
-let activeDictCat = 'all';
+let curScamIdx = 0;
 
-function openDictModal(){
-  const modal = document.getElementById('dictModalOverlay');
-  if(modal) modal.classList.add('active');
-  renderDictCards();
-}
-
-function closeDictModal(){
-  const modal = document.getElementById('dictModalOverlay');
-  if(modal) modal.classList.remove('active');
-}
-
-function closeDictOnOverlay(e){
-  if(e.target.id === 'dictModalOverlay') closeDictModal();
-}
-
-document.addEventListener('keydown', (e) => {
-  if(e.key === 'Escape') closeDictModal();
-});
-
-function filterDictCat(cat, btn){
-  activeDictCat = cat;
-  btn.parentNode.querySelectorAll('.dict-cat-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderDictCards();
-}
-
-function filterDict(){ renderDictCards(); }
-
-function renderDictCards(){
-  const container = document.getElementById('dictGridContainer');
-  const query = (document.getElementById('dictSearchInput')?.value || '').toLowerCase().trim();
-  if(!container) return;
-
-  const filtered = dictMasterData.filter(item => {
-    const matchCat = (activeDictCat === 'all' || item.cat === activeDictCat);
-    const matchQuery = !query || item.term.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
-    return matchCat && matchQuery;
-  });
-
-  if(filtered.length === 0){
-    container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">🔍 該当する用語が見つかりませんでした。別のキーワードで探してみてね！</div>`;
-    return;
-  }
-
-  container.innerHTML = filtered.map(item => `
-    <div class="dict-card">
-      <div class="dict-term">
-        <span>${item.term}</span>
-        <span class="dict-tag">${getCatName(item.cat)}</span>
-      </div>
-      <p class="dict-desc">${item.desc}</p>
-      <div class="dict-example">💡 <strong>たとえば:</strong> ${item.example}</div>
-    </div>
-  `).join('');
-}
-
-function getCatName(cat){
-  if(cat === 'tax') return '基本・税金';
-  if(cat === 'invest') return '投資・NISA';
-  if(cat === 'credit') return 'カード・契約';
-  if(cat === 'life') return '社会保障';
-  return '用語';
-}
-
-/* 7. DEFENSE & SURVIVAL MINIGAMES (SCAM DM + LIVING ALONE) */
 function initGuardView(){
-  switchGuardGame('scam');
+  curScamIdx = 0;
+  renderScamStage();
+  updateLivingSetupCalc();
 }
 
 function switchGuardGame(mode){
@@ -3496,277 +4054,312 @@ function switchGuardGame(mode){
   document.getElementById('guardTab-living').classList.toggle('active', mode === 'living');
   document.getElementById('guardPanel-scam').style.display = (mode === 'scam') ? 'block' : 'none';
   document.getElementById('guardPanel-living').style.display = (mode === 'living') ? 'block' : 'none';
-
-  if(mode === 'scam') initScamGame();
-  else resetLivingGame();
-}
-
-/* MINIGAME 1: SCAM & CONTRACT TRAP */
-const scamStages = [
-  {
-    appTitle: '💬 SNSダイレクトメッセージ',
-    messages: [
-      { sender: '副業コンサル＠誰でも月収50万', text: '投稿にいいねありがとうございます！✨ スマホで1日10分コピペするだけで毎月30〜50万円稼げる限定案件があります！', isTrap: false },
-      { sender: '副業コンサル＠誰でも月収50万', text: '今すぐ始めるなら特別にサポート枠を空けます！ただし最初に「専用マニュアル＆登録料 3万円」だけ今日中に振り込んでください！💸', isTrap: true }
-    ],
-    choices: [
-      { text: '🚨 「先に高額な登録料を請求する副業は詐欺！」と指摘してブロックする', correct: true },
-      { text: '😍 「1日で元が取れるなら！」と急いで3万円を振り込む', correct: false },
-      { text: '🤔 「お金がないので消費者金融で借りて払います」と返信する', correct: false }
-    ],
-    winTitle: '🎉 見事撃退！典型的な「副業・情報商材詐欺」を見破りました！',
-    winDesc: '「簡単に稼げる」と誘い、最初にマニュアル代やサポート料を払わせる手口は100%詐欺です。払った後で「さらに高額なプラン（30万円〜）」を契約させられるケースが多発しています。',
-    tip: '📞 もし振り込んでしまったり契約してしまったら、すぐに「消費者ホットライン 188（いやや！）」に電話しよう！'
-  },
-  {
-    appTitle: '🛒 ネット通販・SNS広告画面',
-    messages: [
-      { sender: '美容・筋トレサプリ公式広告', text: '【本日限定】初回なんと 500円（税込）！いつでも解約OK！今すぐ下のボタンから注文！', isTrap: false },
-      { sender: '※画面一番下の極小グレー文字（特商法表記）', text: '※特別価格のため5回以上の継続購入がお約束となります。2回目以降は毎月7,980円が自動発送され、途中解約は違約金が発生します。', isTrap: true }
-    ],
-    choices: [
-      { text: '🔍 注文ボタンを押す前に画面下部の小さな条件（定期縛り）を見つけて購入をやめる', correct: true },
-      { text: '✨ 「初回500円ならお小遣いで買える！」と下の文字を読まずに即注文する', correct: false },
-      { text: '📱 友達にも「500円で買えるよ！」とリンクを拡散する', correct: false }
-    ],
-    winTitle: '🎉 大正解！「定期購入トラブル（サブスクの罠）」を回避しました！',
-    winDesc: '「初回500円・いつでも解約OK」と大きく書きながら、小さな文字で「5回継続が条件（総額3万円以上）」と書かれている悪質な広告が増えています。',
-    tip: '📌 ネット通販には原則クーリング・オフがありません！必ず最終確認画面の「支払い総額・回数・解約条件」をスクショして確認しよう！'
-  },
-  {
-    appTitle: '☕ 久しぶりの先輩・友人からのLINE',
-    messages: [
-      { sender: '高校の時の先輩', text: '久しぶり！今度カフェで話さない？実はすごい投資の師匠と知り合って、スマホアプリで毎月配当が入るビジネスやってるんだよね！', isTrap: false },
-      { sender: '高校の時の先輩', text: '初期費用30万円かかるけど、友達を2人紹介すれば紹介料で元が取れるから絶対損しないよ！今日ここで契約しよう！', isTrap: true }
-    ],
-    choices: [
-      { text: '🛑 「人を紹介して報酬を得る仕組みはマルチ商法！きっぱり断って帰る」', correct: true },
-      { text: '💦 「先輩の顔を立てないと悪いから…」と断れずに契約書にサインする', correct: false },
-      { text: '💳 「現金がない」と言ったら「学生ローンで借りればいいよ」と言われ借りに行く', correct: false }
-    ],
-    winTitle: '🎉 完璧な判断！「モノなしマルチ商法」の勧誘を断ち切りました！',
-    winDesc: '「儲かる投資アプリ」「友達を紹介すれば紹介料が入る」と誘う手口は「モノなしマルチ商法」と呼ばれ、自分が加害者になって友達を失う危険なトラブルです。',
-    tip: '🛡️ 18歳からは親の同意なしで契約できてしまいます。もし契約してしまっても、マルチ商法（連鎖販売取引）は契約書面を受け取ってから20日間は「クーリング・オフ（無条件解約）」が可能です！'
-  }
-];
-
-let scamStageIdx = 0;
-
-function initScamGame(){
-  scamStageIdx = 0;
-  renderScamStage();
 }
 
 function renderScamStage(){
-  const st = scamStages[scamStageIdx];
-  document.getElementById('scamStageCounter').textContent = `STAGE ${scamStageIdx + 1} / ${scamStages.length}`;
-  document.getElementById('phoneAppTitle').textContent = st.appTitle;
+  const st = scamStages[curScamIdx];
+  document.getElementById('scamStageCounter').textContent = `STAGE ${curScamIdx + 1} / ${scamStages.length}`;
+  document.getElementById('phoneAppTitle').textContent = st.app;
+  document.getElementById('phoneScreenBody').innerHTML = st.screenHtml;
   document.getElementById('scamFeedbackBox').style.display = 'none';
 
-  const body = document.getElementById('phoneScreenBody');
-  body.innerHTML = st.messages.map(m => `
-    <div style="background:${m.isTrap ? '#fff1f2' : '#fff'};border:2px solid ${m.isTrap ? '#fda4af' : '#cbd5e1'};border-radius:16px;padding:12px 14px;box-shadow:0 2px 6px rgba(0,0,0,0.04)">
-      <div style="font-size:11px;font-weight:900;color:${m.isTrap ? '#be123c' : '#475569'};margin-bottom:4px">${m.sender}</div>
-      <div style="font-size:${m.isTrap && scamStageIdx === 1 ? '11.5px' : '13.5px'};color:#1e293b;line-height:1.55;font-weight:700">${m.text}</div>
-    </div>
+  document.getElementById('phoneChoicesArea').innerHTML = st.choices.map((c, i) => `
+    <button class="quiz-opt-btn" style="padding:10px 14px;font-size:13px" onclick="answerScam(${i})">${c.text}</button>
   `).join('');
-
-  const choicesArea = document.getElementById('phoneChoicesArea');
-  choicesArea.innerHTML = `
-    <div style="font-size:11.5px;font-weight:900;color:var(--purple-dark);margin-bottom:2px">👇 あなたの行動を選んでください：</div>
-    ${st.choices.map((c, i) => `
-      <button class="quiz-opt-btn" style="padding:10px 14px;font-size:13px" onclick="answerScamStage(${i})">${c.text}</button>
-    `).join('')}
-  `;
 }
 
-function answerScamStage(idx){
-  const st = scamStages[scamStageIdx];
+function answerScam(idx){
+  const st = scamStages[curScamIdx];
   const chosen = st.choices[idx];
-  const fb = document.getElementById('scamFeedbackBox');
-  fb.style.display = 'block';
+  const fbBox = document.getElementById('scamFeedbackBox');
+  const titleEl = document.getElementById('scamFbTitle');
 
-  document.querySelectorAll('#phoneChoicesArea button').forEach(b => b.disabled = true);
+  document.querySelectorAll('#phoneChoicesArea button').forEach((b, i) => {
+    b.disabled = true;
+    if(st.choices[i].correct) b.classList.add('correct');
+    else if(i === idx && !chosen.correct) b.classList.add('wrong');
+  });
 
   if(chosen.correct){
-    fb.style.background = 'var(--green-light)';
-    fb.style.borderColor = 'var(--green)';
-    document.getElementById('scamFbTitle').innerHTML = `<span style="color:var(--green-dark)">${st.winTitle}</span>`;
+    fbBox.style.background = 'var(--green-light)';
+    fbBox.style.borderColor = 'var(--green)';
+    titleEl.style.color = 'var(--green-dark)';
+    titleEl.textContent = st.fbTitle;
   } else {
-    fb.style.background = 'var(--pink-light)';
-    fb.style.borderColor = 'var(--pink)';
-    document.getElementById('scamFbTitle').innerHTML = `<span style="color:var(--pink-dark)">💥 危険！悪質商法の罠にハマってしまいました！</span>`;
+    fbBox.style.background = 'var(--pink-light)';
+    fbBox.style.borderColor = 'var(--pink)';
+    titleEl.style.color = 'var(--pink-dark)';
+    titleEl.textContent = '⚠️ トラップに引っかかりました！';
   }
 
-  document.getElementById('scamFbDesc').textContent = st.winDesc;
-  document.getElementById('scamFbTip').textContent = st.tip;
-
-  const nextBtn = document.getElementById('scamNextBtn');
-  if(scamStageIdx < scamStages.length - 1){
-    nextBtn.textContent = '次のステージへ ➔ 👆';
-    nextBtn.onclick = () => { scamStageIdx++; renderScamStage(); };
-  } else {
-    nextBtn.textContent = '🏆 全ステージ完了！（スタンプ獲得）';
-    nextBtn.onclick = () => {
-      markStampCleared('guard');
-      alert('🎉 契約トラブル防衛シミュレーションをクリアしました！スタンプを獲得！次は「一人暮らしサバイバル」にも挑戦してみよう！');
-      scamStageIdx = 0;
-      renderScamStage();
-    };
-  }
+  document.getElementById('scamFbDesc').textContent = st.fbDesc;
+  document.getElementById('scamFbTip').textContent = st.fbTip;
+  document.getElementById('scamNextBtn').textContent = (curScamIdx + 1 >= scamStages.length) ? '最初からもう一度遊ぶ 🔄' : '次のステージへ ➔ 👆';
+  fbBox.style.display = 'block';
+  markStampCleared('guard');
 }
 
-/* MINIGAME 2: LIVING ALONE SURVIVAL */
-let livOpts = { rent: 85000, phone: 9000, sub: 26000 };
-let livState = { week: 0, cash: 60000, revo: 0, mood: 3 };
+function nextScamStage(){
+  curScamIdx = (curScamIdx + 1) % scamStages.length;
+  renderScamStage();
+}
+
+/* MINI GAME 2: LIVING ALONE SURVIVAL */
+let livFixed = { rent: 85000, phone: 9000, sub: 26000 };
+let livState = { week: 0, money: 60000, revo: 0, mood: 3 };
 
 const livingWeekEvents = [
   {
-    title: '第1週：新生活の食費＆日用品の買い出し',
-    desc: '新生活スタート！毎晩コンビニ弁当や外食にするか、自炊メインにするかで出費が大きく変わります。',
-    choices: [
-      { label: '🍱 面倒なので毎日コンビニ＆デリバリー（-18,000円 / 満足度UP）', cost: 18000, mood: 1, msg: 'ラクして美味しい1週間でしたが、食費が一気にかさみました！' },
-      { label: '🍳 スーパーでまとめ買い＆週末作り置き自炊（-8,000円 / 満足度維持）', cost: 8000, mood: 0, msg: '自炊のおかげで食費を1万円も節約できました！' }
+    title: '第1週：初めての食料品＆日用品買い出し',
+    desc: '新生活スタート！毎晩コンビニ弁当やデリバリーにするか、週末にまとめて自炊するかで食費が大きく変わります。',
+    opts: [
+      { label: '🍳 週末にまとめ買い＆自炊中心でやりくり（-6,000円）', cost: 6000, revoAdd: 0, moodDelta: 0, fb: '自炊とマイボトル習慣で1週間の食費を6,000円に抑えました！' },
+      { label: '🍱 毎日コンビニ＆カフェ通い（-15,000円 / 満足度UP）', cost: 15000, revoAdd: 0, moodDelta: 1, fb: '楽ちんで気分は上がりましたが、1週間で15,000円が消えました！' }
     ]
   },
   {
-    title: '第2週：友達から週末のテーマパーク＆飲み会のお誘い！',
-    desc: '「みんなで今週末遊びに行こうよ！」と誘われました。交際費も大事だけどお財布事情は大丈夫？',
-    choices: [
-      { label: '🎢 全部参加して思いっきり楽しむ！（-22,000円 / 満足度UP）', cost: 22000, mood: 1, msg: '最高の思い出ができましたが、残高が一気に減りました…！' },
-      { label: '☕ テーマパークは見送り、ランチだけ参加する（-5,000円 / 満足度維持）', cost: 5000, mood: 0, msg: '無理のない範囲で友達との時間も楽しみました！' }
+    title: '第2週：先輩や同期からの飲み会・週末レジャーのお誘い',
+    desc: '「今週末みんなでご飯と遊びに行こう！」と誘われました。交際費は大切ですが予算も気になります。',
+    opts: [
+      { label: '🍻 1次会だけ参加して2次会は丁重にパス（-6,000円）', cost: 6000, revoAdd: 0, moodDelta: 1, fb: 'メリハリをつけて交流も楽しみつつ、出費を6,000円に抑えました！' },
+      { label: '🎉 朝まで全参加＆奢り気前よく支払い（-18,000円）', cost: 18000, revoAdd: 0, moodDelta: 1, fb: '盛り上がったものの、お財布に大ダメージ！' },
+      { label: '🏠 今月は予算優先でお断りして家で映画鑑賞（-1,000円）', cost: 1000, revoAdd: 0, moodDelta: -1, fb: 'お金は守れましたが、少し寂しい週末になりました。' }
     ]
   },
   {
-    title: '第3週：🚨 急な発熱で病院へ ＆ ドライヤーが故障！',
-    desc: '季節の変わり目で体調を崩して病院へ行き、さらに愛用のドライヤーまで壊れてしまいました！',
-    choices: [
-      { label: '🏥 病院受診＋必要なドライヤーを堅実に購入（-14,000円）', cost: 14000, mood: -1, msg: '急な出費（予備費）が発生！現金が足りないとリボ払いの危機に…！' },
-      { label: '✨ せっかくなら最新の高級ドライヤー（35,000円）を買う！（-35,000円）', cost: 35000, mood: 1, msg: '高級家電を買って気分は上がりましたが、財布は大打撃です！' }
+    title: '第3週：突然のスマホ画面割れ＆友人の結婚式ご祝儀！',
+    desc: '予期せぬ急な出費（合計 30,000円）が発生！手元の現金が足りない場合、クレジットカードの「リボ払い」の誘惑が頭をよぎります。',
+    opts: [
+      { label: '💵 残っている生活費から一括で支払う（-30,000円）', cost: 30000, revoAdd: 0, moodDelta: -1, fb: '手元の現金は大きく減りましたが、借金（リボ払い）を作らず耐えました！' },
+      { label: '💳 「月々3,000円〜でOK！」のリボ払いを使う（現金-3,000円 / リボ残高+31,000円）', cost: 3000, revoAdd: 31000, moodDelta: 0, fb: '⚠️ 目の前の現金は減りませんでしたが、年利15%のリボ払い残高を抱えてしまいました！' }
     ]
   },
   {
-    title: '第4週：給料日直前のラスト1週間！',
-    desc: 'あと1週間で次の給料日！手元の現金を残して黒字でゴールできるか、それとも赤字転落か！？',
-    choices: [
-      { label: '🍙 家にある食材で乗り切る「ノーマネーデー」を実践（-4,000円）', cost: 4000, mood: 0, msg: '工夫してラスト1週間を乗り切りました！' },
-      { label: '🛍️ ストレス発散にネット通販で服をポチる（-16,000円）', cost: 16000, mood: 1, msg: 'ついポチってしまい最後の最後で出費が増えました！' }
+    title: '第4週：給料日前のラスト1週間！',
+    desc: 'いよいよ月末ラストスパート！残り予算で給料日まで乗り切れるでしょうか？',
+    opts: [
+      { label: '🍙 冷蔵庫の残り物で自炊してラスト1週間を乗り切る（-4,000円）', cost: 4000, revoAdd: 0, moodDelta: 0, fb: '計画的に乗り切り、いよいよ1ヶ月の決算を迎えます！' },
+      { label: '🛍️ ストレス発散でネット通販ポチり（-12,000円）', cost: 12000, revoAdd: 0, moodDelta: 1, fb: '給料日直前の衝動買いでラストに大きく予算を削ってしまいました！' }
     ]
   }
 ];
 
 function setLivingOpt(key, val, btn){
-  livOpts[key] = val;
+  livFixed[key] = val;
   btn.parentNode.querySelectorAll('.choice').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
+  updateLivingSetupCalc();
+}
 
-  const fixed = livOpts.rent + livOpts.phone + livOpts.sub;
-  const remain = 180000 - fixed;
-  document.getElementById('livingFixedSum').textContent = fixed.toLocaleString();
-  document.getElementById('livingStartBudget').textContent = remain.toLocaleString();
+function updateLivingSetupCalc(){
+  const fixedSum = livFixed.rent + livFixed.phone + livFixed.sub;
+  const budget = 180000 - fixedSum;
+  const fEl = document.getElementById('livingFixedSum');
+  const bEl = document.getElementById('livingStartBudget');
+  if(fEl) fEl.textContent = fixedSum.toLocaleString();
+  if(bEl) bEl.textContent = budget.toLocaleString();
 }
 
 function startLivingWeeks(){
-  const fixed = livOpts.rent + livOpts.phone + livOpts.sub;
-  livState = { week: 0, cash: 180000 - fixed, revo: 0, mood: 3 };
-
+  const fixedSum = livFixed.rent + livFixed.phone + livFixed.sub;
+  livState = { week: 0, money: 180000 - fixedSum, revo: 0, mood: 3 };
   document.getElementById('livingSetupBox').style.display = 'none';
-  document.getElementById('livingPlayBox').style.display = 'block';
   document.getElementById('livingResultBox').style.display = 'none';
+  document.getElementById('livingPlayBox').style.display = 'block';
   renderLivingWeek();
 }
 
-function updateLivingDash(){
-  document.getElementById('livWeek').textContent = `第${Math.min(4, livState.week + 1)}週 / 4週`;
-  document.getElementById('livMoney').textContent = `${livState.cash.toLocaleString()}円`;
-  document.getElementById('livRevo').textContent = `${livState.revo.toLocaleString()}円`;
-  const moods = ['😭 限界', '😰 ピンチ', '😐 普通', '😊 良好', '😆 最高'];
-  document.getElementById('livMood').textContent = moods[Math.max(0, Math.min(4, livState.mood))];
-}
-
 function renderLivingWeek(){
-  updateLivingDash();
   const ev = livingWeekEvents[livState.week];
-  document.getElementById('livEventWeekBadge').textContent = `WEEK ${livState.week + 1} / 4`;
+  document.getElementById('livWeek').textContent = `第${livState.week + 1}週 / 4週`;
+  document.getElementById('livMoney').textContent = `${livState.money.toLocaleString()}円`;
+  document.getElementById('livRevo').textContent = `${livState.revo.toLocaleString()}円`;
+  const moods = ['😫 限界', '😟 不安', '😐 普通', '😊 良好', '🤩 最高'];
+  document.getElementById('livMood').textContent = moods[Math.max(0, Math.min(4, livState.mood))];
+
+  document.getElementById('livEventWeekBadge').textContent = `WEEK ${livState.week + 1} EVENT`;
   document.getElementById('livEventTitle').textContent = ev.title;
   document.getElementById('livEventDesc').textContent = ev.desc;
   document.getElementById('livTurnFeedback').style.display = 'none';
 
-  const box = document.getElementById('livChoicesContainer');
-  box.innerHTML = ev.choices.map((c, i) => `
-    <button class="quiz-opt-btn" onclick="chooseLivingAction(${i})">${c.label}</button>
+  document.getElementById('livChoicesContainer').innerHTML = ev.opts.map((o, i) => `
+    <button class="quiz-opt-btn" style="padding:12px 16px;font-size:13.5px" onclick="chooseLivingOpt(${i})">${o.label}</button>
   `).join('');
 }
 
-function chooseLivingAction(idx){
+function chooseLivingOpt(idx){
   const ev = livingWeekEvents[livState.week];
-  const ch = ev.choices[idx];
+  const opt = ev.opts[idx];
+
   document.querySelectorAll('#livChoicesContainer button').forEach(b => b.disabled = true);
+  livState.money -= opt.cost;
+  livState.revo += opt.revoAdd;
+  livState.mood += opt.moodDelta;
 
-  livState.cash -= ch.cost;
-  livState.mood += ch.mood;
-  let extraAlert = '';
-
-  if(livState.cash < 0){
-    const shortage = Math.abs(livState.cash);
-    const fee = Math.round(shortage * 0.15) + 1500;
-    livState.revo += (shortage + fee);
-    livState.cash = 0;
-    livState.mood -= 1;
-    extraAlert = `<br><strong style="color:var(--pink-dark)">🚨 現金が足りず「クレジットカードのリボ払い」を利用しました！（不足分 ${shortage.toLocaleString()}円 ＋ 手数料 ${fee.toLocaleString()}円 が借金残高に追加）</strong>`;
-  }
-
-  updateLivingDash();
+  document.getElementById('livMoney').textContent = `${livState.money.toLocaleString()}円`;
+  document.getElementById('livRevo').textContent = `${livState.revo.toLocaleString()}円`;
 
   const fb = document.getElementById('livTurnFeedback');
   fb.style.display = 'block';
   fb.innerHTML = `
-    <strong>${ch.msg}</strong>${extraAlert}
+    <strong>結果：</strong>${opt.fb}
     <div style="text-align:right;margin-top:10px">
-      <button class="btn btn-secondary" onclick="nextLivingWeek()">${livState.week < 3 ? '次の週へ進む ➔ 👆' : '🏁 1ヶ月の結果を見る！'}</button>
+      <button class="btn btn-primary" style="padding:8px 18px;font-size:13px" onclick="nextLivingWeek()">
+        ${livState.week + 1 >= livingWeekEvents.length ? '1ヶ月の決算結果を見る 🏆' : '次の週へ進む ➔'}
+      </button>
     </div>
   `;
 }
 
 function nextLivingWeek(){
   livState.week++;
-  if(livState.week >= 4) showLivingResult();
-  else renderLivingWeek();
+  if(livState.week >= livingWeekEvents.length){
+    showLivingResult();
+  } else {
+    renderLivingWeek();
+  }
 }
 
 function showLivingResult(){
   document.getElementById('livingPlayBox').style.display = 'none';
   document.getElementById('livingResultBox').style.display = 'block';
+  const netSave = livState.money - livState.revo;
 
-  document.getElementById('livResCash').textContent = `${livState.cash.toLocaleString()}円`;
+  document.getElementById('livResCash').textContent = `${livState.money.toLocaleString()}円`;
   document.getElementById('livResRevo').textContent = `${livState.revo.toLocaleString()}円`;
-  const netSave = livState.cash - livState.revo;
-  document.getElementById('livResSave').textContent = `${netSave >= 0 ? '+' : ''}${netSave.toLocaleString()}円`;
+  document.getElementById('livResSave').textContent = `${netSave.toLocaleString()}円`;
 
+  let emoji = '🎉', title = '黒字達成！一人暮らしマスター！', desc = '';
   if(livState.revo > 0){
-    document.getElementById('livEndEmoji').textContent = '💳';
-    document.getElementById('livEndTitle').textContent = 'リボ払い借金が発生してしまいました…！';
-    document.getElementById('livEndDesc').textContent = '家賃・スマホ代・サブスクなどの「固定費」が高すぎると、急な病気や家電の故障に対応できずリボ払いに頼る羽目になります。固定費を月2万円下げるだけで年間24万円もの余裕が生まれます！';
-  } else if(livState.cash >= 15000){
-    document.getElementById('livEndEmoji').textContent = '👑';
-    document.getElementById('livEndTitle').textContent = '黒字達成！一人暮らしやりくりマスター！';
-    document.getElementById('livEndDesc').textContent = 'お見事！固定費をしっかり抑えたおかげで、急な病院代や付き合いも乗り切り、来月への貯金まで残せました！この余裕資金をNISAなどで積み立てていけば未来はバッチリです！';
+    emoji = '💳'; title = '要注意！リボ払い借金残りフィニッシュ';
+    desc = `リボ払いの残高が ${livState.revo.toLocaleString()}円 残ってしまいました。急な出費に備えて、最初の「家賃・スマホ代などの固定費」を下げて現金余力を作ることが重要です！`;
+  } else if(livState.money < 0){
+    emoji = '💸'; title = '予算オーバー！赤字フィニッシュ';
+    desc = `月末に ${Math.abs(livState.money).toLocaleString()}円 の赤字になってしまいました。家賃やサブスクなどの固定費を見直すと、我慢を減らして黒字化できます！`;
+  } else if(livState.money >= 25000){
+    emoji = '👑'; title = 'お見事！しっかり貯金もできた理想のやりくり！';
+    desc = `急な出費もリボ払いを使わずに乗り切り、月末に ${livState.money.toLocaleString()}円 の黒字（貯金）を残せました！固定費コントロールの勝利です！`;
   } else {
-    document.getElementById('livEndEmoji').textContent = '😅';
-    document.getElementById('livEndTitle').textContent = 'ギリギリ黒字！でも来月はピンチかも？';
-    document.getElementById('livEndDesc').textContent = 'なんとかリボ払いは回避しましたが、手元に残ったお金はわずかです。スマホを格安SIMに変えたり、家賃を少し見直すと心にゆとりが生まれます！';
+    emoji = '👍'; title = 'ギリギリ黒字！1ヶ月サバイバル完走！';
+    desc = `リボ払いを使わず ${livState.money.toLocaleString()}円 のプラスで1ヶ月を乗り切りました！固定費をもう少し下げるとさらに貯金ペースが上がります。`;
   }
 
+  document.getElementById('livEndEmoji').textContent = emoji;
+  document.getElementById('livEndTitle').textContent = title;
+  document.getElementById('livEndDesc').textContent = desc;
   markStampCleared('guard');
 }
 
 function resetLivingGame(){
-  document.getElementById('livingSetupBox').style.display = 'block';
-  document.getElementById('livingPlayBox').style.display = 'none';
   document.getElementById('livingResultBox').style.display = 'none';
+  document.getElementById('livingSetupBox').style.display = 'block';
 }
 
+/* 7. DICTIONARY MODAL (32 TERMS) */
+const dictionaryTerms = [
+  { term: '額面と手取り', cat: 'tax', tag: '基本・税金', desc: '額面は会社から支給される総支給額、手取りはそこから税金や社会保険料が引かれて実際に銀行口座に振り込まれる金額です。', ex: '例：額面25万円でも、実際の手取りは約20万円前後になります。' },
+  { term: '住民税', cat: 'tax', tag: '基本・税金', desc: '住んでいる都道府県や市区町村に納める税金。前年の1月〜12月の所得をもとに計算され、翌年6月から天引きされます。', ex: '例：新卒1年目は0円ですが、2年目の6月から急に引かれ始めます。' },
+  { term: 'インフレ（インフレーション）', cat: 'tax', tag: '基本・税金', desc: 'モノやサービスの値段が継続的に上がり、相対的にお金の価値が下がること。', ex: '例：100円で買えていたジュースが130円になると、現金の価値が目減りします。' },
+  { term: '金利（きんり）', cat: 'tax', tag: '基本・税金', desc: 'お金を貸し借りするときの「レンタル料」の割合。預金ではもらえる利息、ローンでは支払う利息になります。', ex: '例：普通預金金利は年0.1%前後ですが、リボ払いの金利は年15%前後と非常に高いです。' },
+  { term: '先取り貯金', cat: 'tax', tag: '基本・税金', desc: 'お給料が入ったら、生活費として使う前にまず貯金・投資用のお金を別口座へ移し、残りのお金で生活する貯蓄法。', ex: '例：「収入 − 貯蓄 ＝ 支出」の順番にすることで確実に貯まります。' },
+  { term: '固定費と変動費', cat: 'tax', tag: '基本・税金', desc: '固定費は家賃やスマホ代など毎月決まってかかる支出、変動費は食費や交際費など月によって変わる支出です。', ex: '例：節約はまず固定費から見直すとストレスなく効果が長続きします。' },
+  { term: '生活防衛資金', cat: 'tax', tag: '基本・税金', desc: '病気・ケガ・失業など万が一の事態が起きても当面生活できるように、投資には回さず現金で確保しておくお金。', ex: '例：会社員は生活費の3〜6ヶ月分、フリーランスは6ヶ月〜1年分が目安です。' },
+  { term: '複利（ふくり）', cat: 'invest', tag: '投資・NISA', desc: '運用で得た利益を元本にプラスして再投資することで、利益がさらに新しい利益を生む仕組み。', ex: '例：運用期間が20年、30年と長くなるほど雪だるま式に効果が高まります。' },
+  { term: 'ドルコスト平均法', cat: 'invest', tag: '投資・NISA', desc: '価格が変動する金融商品を、毎回「決まった金額」で定期的に買い続ける投資手法。', ex: '例：価格が高いときは少なく、暴落して安いときは多くの口数を自動で買い付けます。' },
+  { term: 'インデックスファンド', cat: 'invest', tag: '投資・NISA', desc: '日経平均株価やS&P500、全世界株式など、市場全体の動きを表す指数と同じ値動きを目指す投資信託。', ex: '例：手数料が安く、1本で何百〜何千もの企業に分散投資できるのが特徴です。' },
+  { term: '投資信託（とうししんたく）', cat: 'invest', tag: '投資・NISA', desc: '多くの投資家から集めたお金をひとつの大きな資金にまとめ、運用のプロが株式や債券などに分散投資する商品。', ex: '例：ネット証券なら100円という少額からでも購入できます。' },
+  { term: 'NISA（ニーサ）', cat: 'invest', tag: '投資・NISA', desc: '少額投資非課税制度の愛称。NISA口座内で投資して得た利益や配当金にかかる約20.315%の税金が非課税（0円）になる国の制度。', ex: '例：つみたて投資枠と成長投資枠を合わせて生涯1,800万円まで非課税で運用できます。' },
+  { term: '分散投資', cat: 'invest', tag: '投資・NISA', desc: '投資先を1つに絞らず、複数の国・地域・資産（株・債券・金など）や購入時期を分けてリスクを抑える考え方。', ex: '例：「卵を1つのカゴに盛るな」という投資の有名な格言に基づきます。' },
+  { term: '元本割れ（がんぽんわれ）', cat: 'invest', tag: '投資・NISA', desc: '購入した金融商品の価格が値下がりし、最初に投資した金額（元本）を下回ってしまうこと。', ex: '例：投資信託や株式には元本割れリスクがあるため、余剰資金で行うことが大切です。' },
+  { term: '信託報酬（しんたくほうしゅう）', cat: 'invest', tag: '投資・NISA', desc: '投資信託を保有している間、管理・運用の経費として毎日少しずつ差し引かれる手数料のこと。', ex: '例：長期投資では信託報酬が年0.1%前後の低コストな商品を選ぶのが鉄則です。' },
+  { term: '株式（かぶしき）', cat: 'invest', tag: '投資・NISA', desc: '企業が事業資金を集めるために発行する証券。株主になると値上がり益や配当金、株主優待を受け取れることがあります。', ex: '例：企業の業績が伸びると株価も上がりやすい一方、倒産すると価値がゼロになるリスクもあります。' },
+  { term: '債券（さいけん）', cat: 'invest', tag: '投資・NISA', desc: '国や企業にお金を貸す代わりに発行される有価証券。定期的に利息を受け取り、満期日には元本が返還されます。', ex: '例：日本国が発行する「個人向け国債」は安全性が高い守りの資産として知られます。' },
+  { term: 'REIT（リート・不動産投資信託）', cat: 'invest', tag: '投資・NISA', desc: '投資家から集めた資金でオフィスビルやマンションなどを購入し、その家賃収入や売買益を分配する金融商品。', ex: '例：数万円の少額から間接的に不動産オーナーのような家賃分配を受け取れます。' },
+  { term: 'FX（外国為替証拠金取引）', cat: 'invest', tag: '投資・NISA', desc: '円と米ドルなど2つの通貨の為替レートの変動を予測して売買し、差額を狙う取引。手元資金の最大25倍の取引（レバレッジ）が可能。', ex: '例：短期で大きな利益が出ることもありますが、逆行すると一瞬で大きな損失や追証が発生します。' },
+  { term: 'レバレッジ', cat: 'invest', tag: '投資・投機', desc: '「てこの原理」の意味。手元の資金（証拠金）を担保にして、その2倍〜25倍もの大きな金額を動かす仕組みです。FXや信用取引などで使われます。', ex: '例：10万円で10倍のレバレッジをかけると100万円分の取引ができます。予想が当たれば利益も10倍になりますが、逆に10%値下がりしただけで手元の10万円が全額消滅します。' },
+  { term: '強制ロスカット', cat: 'invest', tag: '投資・投機', desc: 'レバレッジ取引などで損失が一定ラインを超えたとき、さらなる借金を防ぐために証券会社が強制的に取引を終了させて損失を確定させる仕組み。', ex: '例：「もう少し待てば戻るかも」と思っていても強制的に決済され、その瞬間に元本がほぼゼロになります。' },
+  { term: '追証（おいしょう）', cat: 'invest', tag: '投資・投機', desc: '追加保証金（ついかほしょうきん）の略。相場の急変で強制ロスカットが間に合わず、最初に預けたお金以上の損失が出たときに「不足分の借金」として追加で請求されるお金。', ex: '例：10万円しか預けていないのに、相場が急落して「あと30万円払ってください」と借金が発生することがあります。' },
+  { term: 'ビギナーズラック', cat: 'invest', tag: '心理・注意', desc: '初心者（ビギナー）が知識や経験がないまま運だけで最初に大勝ちしてしまう現象。「自分には才能がある」と錯覚して賭け金を増やし、次の失敗で全財産を失う典型的な罠です。', ex: '例：最初の1回で運良く利益が出ても、仕組みを理解せずに金額を増やすのは非常に危険です。' },
+  { term: 'リボ払い（リボルビング払い）', cat: 'credit', tag: 'カード・契約', desc: 'クレジットカードの利用金額や件数にかかわらず、毎月の支払額を一定に抑える支払い方式。年15%前後の高い手数料がかかります。', ex: '例：残高がなかなか減らず利息が膨らみ続けるため、原則「1回払い」が安全です。' },
+  { term: '成年年齢（18歳成人）', cat: 'credit', tag: 'カード・契約', desc: '2022年4月から成人年齢が18歳に引き下げられ、18歳から親の同意なしでクレジットカード作成やローン・高額契約が可能になりました。', ex: '例：同時に「未成年者取消権」が使えなくなるため、悪質商法への注意が必要です。' },
+  { term: 'クーリング・オフ', cat: 'credit', tag: 'カード・契約', desc: '訪問販売や電話勧誘販売など特定の取引で契約した後、一定期間（8日間〜20日間）内であれば無条件で契約を解除できる制度。', ex: '例：自分からネット通販で注文した買い物などは原則クーリング・オフ対象外です。' },
+  { term: '信用情報（クレヒス）', cat: 'credit', tag: 'カード・契約', desc: 'クレジットカードやローンの契約内容・支払い履歴などの個人の信用記録。延滞すると傷がつき、数年間ローンやカードが作れなくなります。', ex: '例：スマホ本体代の分割払いの延滞でも信用情報に傷がつくので注意が必要です。' },
+  { term: '消費者ホットライン「188」', cat: 'credit', tag: 'カード・契約', desc: '商品やサービスの契約トラブル、悪質商法、詐欺の疑いがあるときに全国どこからでも最寄りの消費生活センターにつながる電話番号。', ex: '例：「188（いやや！）」と覚えて、怪しい契約をしたらすぐに相談しましょう。' },
+  { term: '高額療養費制度', cat: 'life', tag: '社会保障', desc: '1ヶ月の医療費の自己負担額が年齢や所得に応じた上限額を超えた場合、超えた分が公的医療保険から支給される制度。', ex: '例：医療費が100万円かかっても、一般的な収入なら自己負担は約8〜9万円で済みます。' },
+  { term: '傷病手当金', cat: 'life', tag: '社会保障', desc: '会社員などが業務外の病気やケガで連続3日以上休み、4日目以降も働けず給与が出ない場合に給料の約3分の2が支給される制度。', ex: '例：最長1年6ヶ月間支給されるため、休職中の生活を支える大きな柱になります。' },
+  { term: '学生納付特例制度', cat: 'life', tag: '社会保障', desc: '20歳以上の学生が申請することで、在学中の国民年金保険料の支払いを猶予してもらえる制度。', ex: '例：未納放置と違い、猶予期間中の病気やケガでも障害基礎年金の対象になります。' },
+  { term: '雇用保険（基本手当）', cat: 'life', tag: '社会保障', desc: '労働者が失業した際に再就職するまでの生活費を支給したり、スキルアップの教育訓練費用を補助したりする公的保険制度。', ex: '例：ハローワークで求職申し込みを行うことで、前職給与の約50〜80%が支給されます。' },
+  { term: '障害年金・遺族年金', cat: 'life', tag: '社会保障', desc: '公的年金の保障機能。病気やケガで障害が残ったときの「障害年金」と、一家の働き手が亡くなったときに家族を支える「遺族年金」があります。', ex: '例：年金は老後だけでなく現役世代の万が一を守る公的な保険でもあります。' },
+  { term: '育児休業給付金', cat: 'life', tag: '社会保障', desc: '原則1歳未満の子どもを育てるために育児休業を取得した際、雇用保険から休業前賃金の67%（半年後は50%）が支給される制度。', ex: '例：育休中は社会保険料も免除されるため、実質手取りの約8割が維持されます。' },
+  { term: '確定申告・年末調整', cat: 'life', tag: '社会保障', desc: '1年間の所得と納めるべき所得税額を精算する手続き。会社員は会社が年末調整を行い、自営業者や医療費控除を受ける人は確定申告を行います。', ex: '例：年間の医療費が10万円を超えたときは確定申告で税金が戻ってくることがあります。' }
+];
+
+let curDictCat = 'all';
+
+function openDictModal(){
+  const overlay = document.getElementById('dictModalOverlay');
+  if(overlay) overlay.classList.add('active');
+  renderDictCards();
+}
+
+function openDictTerm(keyword){
+  const overlay = document.getElementById('dictModalOverlay');
+  const input = document.getElementById('dictSearchInput');
+  curDictCat = 'all';
+  document.querySelectorAll('.dict-cat-pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+  if(input) input.value = keyword;
+  if(overlay) overlay.classList.add('active');
+  renderDictCards();
+}
+
+function closeDictModal(){
+  const overlay = document.getElementById('dictModalOverlay');
+  if(overlay) overlay.classList.remove('active');
+}
+
+function closeDictOnOverlay(e){
+  if(e.target.id === 'dictModalOverlay') closeDictModal();
+}
+
+function filterDictCat(cat, btn){
+  curDictCat = cat;
+  document.querySelectorAll('.dict-cat-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderDictCards();
+}
+
+function filterDict(){
+  renderDictCards();
+}
+
+function renderDictCards(){
+  const container = document.getElementById('dictGridContainer');
+  if(!container) return;
+  const keyword = (document.getElementById('dictSearchInput')?.value || '').trim().toLowerCase();
+
+  const filtered = dictionaryTerms.filter(item => {
+    const matchCat = (curDictCat === 'all' || item.cat === curDictCat);
+    const matchKey = !keyword || item.term.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword) || item.ex.toLowerCase().includes(keyword);
+    return matchCat && matchKey;
+  });
+
+  if(filtered.length === 0){
+    container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);font-weight:800">該当する用語が見つかりませんでした。別の言葉で検索してみてね！</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => `
+    <div class="dict-card">
+      <div class="dict-term">
+        <span>${item.term}</span>
+        <span class="dict-tag">${item.tag}</span>
+      </div>
+      <p class="dict-desc">${item.desc}</p>
+      <div class="dict-example">${item.ex}</div>
+    </div>
+  `).join('');
+}
 </script>
 </body>
 </html>
-コードで処理、分析しました
+分析しています
